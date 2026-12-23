@@ -29,3 +29,9 @@
 `node scripts/stage.mjs A11 hood carbon frontLeft rear45 exhaust wheel` 通过。实测 Carbon1 边长与 UV 比的中位数为 37.36 mm/重复，保留原方向与镜像中缝，每束约 2.34 mm。降低树脂灰反光，按像素足迹衰减微法线和粗糙度起伏。外露前唇、侧裙、顶面、扩散器、镜壳与内舱碳件沿用原分区。镜面镀铬、银饰拉丝、尾管暖钛色及徽标分开。不能由图集判断真实合金，机舱和内饰金属留给 A15–16。
 
 [浏览器证据](../reference/refinement/A11/)
+
+## A12 轮胎橡胶、轮圈与刹车摩擦带
+
+`node scripts/model-check.mjs` 与 `node scripts/stage.mjs A12 tread wheel caliper low side` 通过。四轮最低点对地偏差 0–0.0022 mm。胎肩和轮辐保留源轮廓与原有中心锁，未移动轮心。提升暗部及原胎纹、胎字对比，按轮轴距离给盘面增加滤波的环切高光。盘孔及胎纹深度为原图集法线，侧壁小字和中心图案受原图分辨率限制。
+
+[浏览器证据](../reference/refinement/A12/)

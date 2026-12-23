@@ -1,3 +1,4 @@
+import {rollingSurface} from './wheels.js'
 import { Color, DoubleSide, MeshPhysicalMaterial, MeshStandardMaterial, Vector2 } from 'three'
 import { createFinish } from './finish.js'
 import { loadTextures } from './textures.js'
@@ -84,7 +85,7 @@ function glazing(color, opacity, roughness) {
 
 function machinedRim(wheel) {
   const rim = physical({
-    ...wheel, normalScale: scale(0.66), color: gray(3.1), metalness: 0.92, roughness: 0.3,
+    ...wheel, normalScale: scale(0.66), color: gray(3.56), metalness: 0.92, roughness: 0.3,
     anisotropy: 0.23, clearcoat: 0.34, clearcoatRoughness: 0.17,
   })
   // The original atlas samples a single swatch across barrel and spokes. Use
@@ -102,7 +103,7 @@ function machinedRim(wheel) {
       '#include <roughnessmap_fragment>', `
         #include <roughnessmap_fragment>
         float face = smoothstep(-0.028, 0.019, rimFinish.x);
-        diffuseColor.rgb *= mix(0.17, 1.0, face);
+        diffuseColor.rgb *= mix(0.24, 1.0, face);
         float brush = rimFinish.y * 13600.0;
         float aa = 1.0 - smoothstep(1.0, 4.0, fwidth(brush));
         roughnessFactor += mix(0.26, -0.025, face) + 0.022 * sin(brush) * aa;
@@ -174,12 +175,8 @@ function catalogue(t, paint) {
     [/2014ManufacturerPlateA_/, 'badges', standard({
       map: t.plate, color: 0xdadada, metalness: 0.2, roughness: 0.39,
     })],
-    [/_Tyre$/, 'tires', standard({
-      ...wheel, normalScale: scale(0.81), metalness: 0, roughness: 0.76, color: gray(0.75),
-    })],
-    [/_Disc$/, 'discs', standard({
-      ...wheel, normalScale: scale(0.5), metalness: 0.68, roughness: 0.47, color: gray(0.73),
-    })],
+    [/_Tyre$/, 'tires', rollingSurface(wheel,true)],
+    [/_Disc$/, 'discs', rollingSurface(wheel,false)],
     [/3DWheel1D_Material1$/, 'rims', machinedRim(wheel)],
     [/2014CalliperBadgeA_/, 'calipers', standard({
       map: t.caliperBadge, alphaTest: 0.4, metalness: 0.23, roughness: 0.38,
@@ -189,7 +186,7 @@ function catalogue(t, paint) {
       aoMap: t.caliperAO, metalness: 0.62, roughness: 0.35,
     })],
     [/^Caliper_Color$/, 'calipers', physical({
-      color: 0xad1813, normalMap: t.caliperNormal, normalScale: scale(0.65), aoMap: t.caliperAO,
+      color: 0xc92619, normalMap: t.caliperNormal, normalScale: scale(0.65), aoMap: t.caliperAO,
       metalness: 0.33, roughness: 0.34, clearcoat: 0.74, clearcoatRoughness: 0.18,
     })],
   ]
