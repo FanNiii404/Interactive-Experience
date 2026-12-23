@@ -1,3 +1,4 @@
+import {bayFinish} from './engine.js'
 import {switchgear} from './instruments.js'
 import {upholstery} from './leather.js'
 import {rollingSurface} from './wheels.js'
@@ -158,10 +159,7 @@ function catalogue(t, paint) {
     [/2014InteriorA_/, 'interior', switchgear(t,scale(.68))],
     [/^int_Color$/, 'interior', upholstery(physical({ ...leather, color: 0x695044 }))],
     [/^int_Color_2$/, 'interior', upholstery(physical({ ...leather, color: 0x95867b }))],
-    [/2014EngineA_/, 'engine', standard({
-      map: t.engine, normalMap: t.engineNormal, normalScale: scale(0.68),
-      metalness: 0.75, roughness: 0.34, alphaTest: 0.32,
-    })],
+    [/2014EngineA_/, 'engine', bayFinish(t)],
     [/_Exhaust$/, 'exhaust', physical({ map:t.trim, color:new Color(1.32,1.23,1.14), metalness:.94, roughness:.31, anisotropy:.36 })],
     [/_Mirror$/, 'mirrors', standard({ color: 0xd9dee1, metalness: 1, roughness: 0.042 })],
     [/2014Coloured_/, 'trim', standard({ map: t.trim, metalness: 0.56, roughness: 0.27 })],

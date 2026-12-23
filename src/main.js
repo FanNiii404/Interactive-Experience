@@ -1,3 +1,4 @@
+import {addBay} from "./vehicle/bay.js"
 import {addHardware} from "./vehicle/hardware.js"
 import {addGlass} from './vehicle/dials.js'
 import {addSeats} from './vehicle/seat.js'
@@ -39,6 +40,7 @@ async function boot(){
     car.details.push(addSeats(car))
     car.details.push(addGlass(car))
     car.details.push(addHardware(car))
+    car.details.push(addBay(car))
     studio=await createStudio(context,car)
     if(disposed) { car.dispose(); studio.dispose(); return }
   } catch(error) {

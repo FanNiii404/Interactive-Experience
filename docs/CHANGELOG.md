@@ -53,3 +53,9 @@
 `node scripts/details-check.mjs hardware` 及 `node scripts/stage.mjs A15` 按 shots.json 九图通过。降低首拍金属过亮的反弹光，复拍仪表、握把、六处紧固件、脚舱与优化后的双座缝线。表针和图标静态，原图集微小文字未重绘。详见 [座舱表](COCKPIT.md)。
 
 [浏览器证据](../reference/refinement/A15/)
+
+## A16 后窗机械件、管接头与机舱材质
+
+`node scripts/details-check.mjs hardware bay`、`node scripts/stage.mjs A16 engine exhaust rear45 rear top` 通过。按模型点位添加 17 个紧固件及四个管线套圈，共 2,884 面，分开暖色肋板和冷色支架。[机械审计](MECHANICAL.md)标明翼片连通域和门盖候选方向。无枢轴与行程证据，保留闭合车身与原翼片姿态。
+
+[浏览器证据](../reference/refinement/A16/)
