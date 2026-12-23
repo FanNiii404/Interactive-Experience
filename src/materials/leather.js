@@ -24,6 +24,13 @@ export function upholstery(material) {
       float tension=roll*(1.-smoothstep(.001,.006,texel));
       diffuseColor.rgb=diffuseColor.rgb*1.5+vec3(.010,.008,.007);
       diffuseColor.rgb*=1.+.31*pore+.017*tension;
+      // A saddle stitch along the inner radius of the two leather grips.
+      vec2 spoke=hidePoint.xy-vec2(.323,.68);
+      float arm=1.-smoothstep(.031,.049,abs(hidePoint.z-.451-.24*spoke.y));
+      float thread=1.-smoothstep(.00032,.00066+texel*.28,abs(length(spoke)-.152));
+      float stepAlong=fract(atan(spoke.y,abs(spoke.x))*29.);
+      float loop=thread*smoothstep(.12,.22,stepAlong)*(1.-smoothstep(.78,.9,stepAlong));
+      diffuseColor.rgb+=vec3(.136,.114,.096)*loop*arm*(1.-smoothstep(.0008,.002,texel));
       roughnessFactor+=.134*pore+.016*tension;
     `).replace('#include <normal_fragment_maps>',`
       #include <normal_fragment_maps>

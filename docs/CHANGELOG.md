@@ -47,3 +47,9 @@
 `node scripts/details-check.mjs` 三次生成、挂载和回收，新增 29,320 面，退化及反向为零。`node scripts/stage.mjs A14` 按 shots.json 的八个参数复拍，含两张分离图。座椅双线和包边可见，门板与带扣保留原色。见 [拆检表](COCKPIT.md)，导轨、座底和卷收器不能独立确认。
 
 [浏览器证据](../reference/refinement/A14/)
+
+## A15 仪表镜片、机械换挡座和中控金属
+
+`node scripts/details-check.mjs hardware` 及 `node scripts/stage.mjs A15` 按 shots.json 九图通过。降低首拍金属过亮的反弹光，复拍仪表、握把、六处紧固件、脚舱与优化后的双座缝线。表针和图标静态，原图集微小文字未重绘。详见 [座舱表](COCKPIT.md)。
+
+[浏览器证据](../reference/refinement/A15/)

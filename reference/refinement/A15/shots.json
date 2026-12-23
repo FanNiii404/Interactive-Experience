@@ -1,0 +1,144 @@
+{
+  "device": {
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+  },
+  "records": [
+    {
+      "command": "gauges",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.318,
+        0.824,
+        0.294
+      ],
+      "meshes": 27,
+      "error": 0
+    },
+    {
+      "command": "steering",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.292,
+        0.736,
+        -0.023
+      ],
+      "meshes": 27,
+      "error": 0
+    },
+    {
+      "command": "console",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        -0.145,
+        0.694,
+        0.27
+      ],
+      "meshes": 27,
+      "error": 0
+    },
+    {
+      "command": "shifter",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        -0.277,
+        0.533,
+        0.336
+      ],
+      "meshes": 27,
+      "error": 0
+    },
+    {
+      "command": "pedals",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.252,
+        0.367,
+        0.532
+      ],
+      "meshes": 27,
+      "error": 0
+    },
+    {
+      "command": "cockpit",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0,
+        0.904,
+        -0.32
+      ],
+      "meshes": 27,
+      "error": 0
+    },
+    {
+      "command": "firstPerson",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.323,
+        0.91,
+        -0.153
+      ],
+      "meshes": 27,
+      "error": 0
+    },
+    {
+      "command": "stitching",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.018,
+        0.762,
+        0.234
+      ],
+      "meshes": 27,
+      "error": 0
+    },
+    {
+      "command": "driver",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        -0.211,
+        0.833,
+        0.587
+      ],
+      "meshes": 27,
+      "error": 0
+    }
+  ]
+}

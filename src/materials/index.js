@@ -1,3 +1,4 @@
+import {switchgear} from './instruments.js'
 import {upholstery} from './leather.js'
 import {rollingSurface} from './wheels.js'
 import { Color, DoubleSide, MeshPhysicalMaterial, MeshStandardMaterial, Vector2 } from 'three'
@@ -28,7 +29,7 @@ function useBakedOcclusion(material) {
         float visibility = vColor.r;
         #ifdef CABIN_BOUNCE
           visibility=mix(visibility,sqrt(visibility),.64);
-          reflectedLight.indirectDiffuse+=diffuseColor.rgb*.31;
+          reflectedLight.indirectDiffuse+=diffuseColor.rgb*mix(.31,.014,step(.1,metalnessFactor));
         #endif
         reflectedLight.indirectDiffuse *= visibility;
         reflectedLight.indirectSpecular *= visibility;
@@ -154,11 +155,7 @@ function catalogue(t, paint) {
     [/^Light_glass$/, 'lights', glazing(0x1c2c39, 0.18, 0.047)],
     [/^red_glass$/, 'lights', rearLens],
     [/2014LightA_/, 'lights', lightAssembly(t)],
-    [/2014InteriorA_/, 'interior', standard({
-      map: t.interior, normalMap: t.interiorNormal, normalScale: scale(0.68), alphaTest: 0.28,
-      metalness: 0.53, roughness: 0.32, emissive: 0xffffff,
-      emissiveMap: t.interiorEmission, emissiveIntensity: 0.65,
-    })],
+    [/2014InteriorA_/, 'interior', switchgear(t,scale(.68))],
     [/^int_Color$/, 'interior', upholstery(physical({ ...leather, color: 0x695044 }))],
     [/^int_Color_2$/, 'interior', upholstery(physical({ ...leather, color: 0x95867b }))],
     [/2014EngineA_/, 'engine', standard({
