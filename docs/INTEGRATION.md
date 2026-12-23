@@ -45,6 +45,8 @@ const cancel = api.onVehicleReady(() => c.requestView('frontLeft', 0.8))
 ```sh
 npm run test:browser
 node scripts/camera-check.mjs
+node scripts/override-check.mjs
+node scripts/post-check.mjs
 node scripts/integration-check.mjs
 npm run build
 ```
@@ -53,4 +55,4 @@ npm run build
 
 检查 A 独立、A+B、A+C 和 A+B+C 模拟，覆盖延迟 GLB、重复挂卸、同时覆盖、控制权切换和整页退出。真实团队模块的 GPU 成本需要在正式代码接入后另行实测。正式分支整合与发布由负责人决定。不要推送未核实分发许可的车辆资产。
 
-[接口签名](VEHICLE_API.md) · [事件契约](API_CONTRACT.md) · [B 指南](B_HANDOFF.md) · [C 指南](C_HANDOFF.md) · [场景坐标](SCENE_COORDINATES.md)
+[联调测试记录](INTEGRATION_TESTS.md) · [接口签名](VEHICLE_API.md) · [事件契约](API_CONTRACT.md) · [B 指南](B_HANDOFF.md) · [C 指南](C_HANDOFF.md) · [场景坐标](SCENE_COORDINATES.md)

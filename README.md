@@ -78,3 +78,7 @@ p.onVehicleReady(() => {
 ```
 
 [运行与测试](AGENTS.md) · [兼容协议](docs/API_CONTRACT.md) · [B 接入](docs/B_HANDOFF.md) · [C 接入](docs/C_HANDOFF.md) · [性能](docs/PERFORMANCE.md) · [已知限制](docs/KNOWN_ISSUES.md) · [续跑](docs/RESUME.md)
+
+## 实拍与比对
+
+解压后可直接打开 [交互式对照图册](reference/refinement/A21/index.html)。[三十个标准角度](reference/refinement/A21/views.jpg)、[七色、车衣和棚灯](reference/refinement/A21/options.jpg)、[分项差异](docs/VISUAL_ACCEPTANCE.md)与[视频对照](reference/refinement/A21/README.md)均来自本地实时渲染。

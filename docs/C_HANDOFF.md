@@ -51,4 +51,4 @@ api.setLightsEnabled(true)
 
 在第二终端执行 `npm test`、`node scripts/camera-check.mjs` 和 `node scripts/integration-check.mjs`。缺测试浏览器时执行 `npx playwright install chromium`。检查进度早订阅、重复切章、镜头打断、屏幕投影与反复挂卸。联调脚本使用最小示例，真实 UI 的布局、触摸与负载仍需另测。
 
-[接口与全部机位](VEHICLE_API.md) · [事件契约](API_CONTRACT.md) · [摄影说明](CAMERA_REFINEMENT.md) · [协作归属](TEAM_ROLES.md)
+[联调测试记录](INTEGRATION_TESTS.md) · [接口与全部机位](VEHICLE_API.md) · [事件契约](API_CONTRACT.md) · [摄影说明](CAMERA_REFINEMENT.md) · [协作归属](TEAM_ROLES.md)

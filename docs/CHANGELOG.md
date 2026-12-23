@@ -83,3 +83,9 @@
 新增深度、后期、投影、进度、环境组和卸载保护。`npm test`、`npm run test:browser`、`node scripts/integration-check.mjs`、`node scripts/post-check.mjs`、`node scripts/assets-check.mjs`、干净安装与生产实拍通过。[接入结果](INTEGRATION_TESTS.md)包含模拟性能及详细命令。真实 B/C、Windows 与远端状态尚未验证。
 
 [浏览器证据](../reference/refinement/A20/)
+
+## A21 三十机位、车漆棚光和等幅视频对照图册
+
+生产预览 `node scripts/views-delivery.mjs` 完成 30 个标准角度、7 色、2 款车衣、3 套精修候选与 29 组等幅对照。最大机位误差 2.59e−12，无浏览器错误。[差异表](VISUAL_ACCEPTANCE.md)。交接示例核对后补入加载时序与路径检查，`node scripts/assets-check.mjs` 通过。保留实车外链与 B/C 限制。
+
+[浏览器证据](../reference/refinement/A21/)

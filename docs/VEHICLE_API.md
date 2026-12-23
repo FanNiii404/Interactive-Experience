@@ -48,7 +48,7 @@
 | `getDepthInfo()` | `{ near, far, texture }`。按当前相机读取，缺深度纹理时停用依赖它的效果 |
 | `registerPostPass(name, pass, priority = 0)` | 返回 `off`。宿主借用后期 Pass，数字小的先执行。注销后由提供者自行释放 |
 | `getEnvironmentGroup()` | 返回与车辆根分离的环境容器，供道路和配角车挂载。容器本身由 A 持有 |
-| `getVehicleAnchors()` | 就绪后返回世界 Vector3 字典，键不存在时跳过相应标注 |
+| `getVehicleAnchors()` | 就绪前为 `null`。就绪后返回 `center` 及四轮的世界 Vector3 副本字典，键不存在时跳过相应标注 |
 | `projectToScreen(worldVector3)` | 返回 `{ x, y, visible }`，单位为视口 CSS 像素。详见[场景坐标](SCENE_COORDINATES.md) |
 | `onVehicleLoadProgress(fn)` | 返回 `off`。回调接收 `{ id, progress }`，进度为 0 到 1。用就绪回调决定何时可写车辆 |
 

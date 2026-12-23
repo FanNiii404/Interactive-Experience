@@ -43,6 +43,6 @@ const stopB = api.registerEffect('mock-b', b)
 
 ## 自检
 
-开发服运行时在第二终端执行 `npm test`、`node scripts/override-check.mjs` 和 `node scripts/integration-check.mjs`。首次缺少测试浏览器时执行 `npx playwright install chromium`。检查重复挂载、同优先级覆盖、覆盖期间切色换衣、反复注销、加载中退出及销毁后资源计数。测试中的 B/C 是模拟模块。正式负载和移动端表现需另外验证。
+开发服运行时在第二终端执行 `npm test`、`node scripts/override-check.mjs`、`node scripts/post-check.mjs` 和 `node scripts/integration-check.mjs`。首次缺少测试浏览器时执行 `npx playwright install chromium`。检查重复挂载、同优先级覆盖、覆盖期间切色换衣、反复注销、加载中退出及销毁后资源计数。测试中的 B/C 是模拟模块。正式负载和移动端表现需另外验证。
 
-[完整接口](VEHICLE_API.md) · [事件与错误](API_CONTRACT.md) · [材质组](MATERIAL_MAP.md) · [协作归属](TEAM_ROLES.md)
+[联调测试记录](INTEGRATION_TESTS.md) · [完整接口](VEHICLE_API.md) · [事件与错误](API_CONTRACT.md) · [材质组](MATERIAL_MAP.md) · [协作归属](TEAM_ROLES.md)

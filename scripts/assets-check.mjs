@@ -66,11 +66,11 @@ const possibleSecrets = {
 }
 const credentialName = /(^|\/)(\.env(?:\..+)?|\.npmrc|id_rsa|id_ed25519|[^/]+\.(?:pem|p12|pfx|key))$/i
 const text = /\.(?:[cm]?js|tsx?|html?|css|svg|json|md|txt|sh|command|py|yml|yaml|ini|toml)$|(^|\/)\.git(?:ignore|attributes)$/i
-const hits = {workingFiles:0, historyObjects:0, suspiciousFileNames:candidates.filter(f=>credentialName.test(f)).length}
+const hits = {workingFiles:0, historyObjects:0, suspiciousFileNames:candidates.filter(f=>credentialName.test(f) && posix.basename(f)!=='.env.example').length}
 const suspicious = body => Object.values(possibleSecrets).some(pattern => pattern.test(body))
 const sourcePaths = new Set(candidates)
 for (const path of candidates) {
-  if (!text.test(path) || !disk.has(path.normalize('NFC'))) continue
+  if ((!text.test(path) && !credentialName.test(path)) || !disk.has(path.normalize('NFC'))) continue
   const body = read(path)
   if (suspicious(body)) hits.workingFiles++
   if (/\.(sh|command)$/.test(path) && body.includes('\r\n')) paths.crlfShellScripts++
@@ -109,6 +109,7 @@ if (hasGit) {
       read(path).startsWith('version https://git-lfs.github.com/spec/v1')).length,
   }
   requireCheck(!ignored.length && !tracked.some(archive), 'source archive or ignored file tracked')
+  requireCheck(!repository.unignoredProbes.length, 'one or more ignore probes failed')
 }
 requireCheck(!Object.values(hits).some(Boolean), 'possible credentials detected, inspect privately')
 const assets = [...disk].filter(f=>f.startsWith('public/')).sort()
