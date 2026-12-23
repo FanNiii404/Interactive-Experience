@@ -1,3 +1,4 @@
+import { fairPanels } from './surface.js'
 import { Box3, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
@@ -18,6 +19,7 @@ export async function loadVehicle() {
   root.traverse(obj => {
     if (!obj.isMesh) return
     meshes.push(obj)
+    if (obj.name === "Paint") obj.userData.panelNormals = fairPanels(obj.geometry)
     geometries.add(obj.geometry)
     originals.add(obj.material)
   })

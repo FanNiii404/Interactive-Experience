@@ -11,3 +11,9 @@
 执行 node scripts/measure.mjs --check 和 node scripts/stage.mjs A08 side front rear top cockpit engine。新增 18 个旧版同机位诊断拍摄，复核 30 个部件定位。保留源比例，长度差 +2.86 mm，轴距差 −2.98 mm，含镜宽差 +28.41 mm。未确证离地测点和铰链，详见 [实车来源](REAL_CAR_REFERENCE.md)。
 
 [浏览器证据](../reference/refinement/A08/)
+
+## A09 连续漆面局部法线校正与反射巡检
+
+`node scripts/surface-check.mjs` 通过。只在解码副本更新 616/5525 个漆面顶点法线，最大 0.631° 以内。保留 UV、接缝、硬边、四翼姿态与原 GLB。`node scripts/stage.mjs A09 side~A~cyan~yaw-0.32 frontLeft~A~cyan~yaw0.25 rear45 hood exhaust frontRight~A~cyan~yaw0.65` 六图通过。检查保险杠、前唇、盖板、进气道、轮拱、镜座、顶面、门缝、徽章、扩散器与排气。未发现需要全局重拓扑的破口，近看镜杆和翼边仍有原网格棱角。前盖大面积灰反光留 A11。
+
+[浏览器证据](../reference/refinement/A09/)
