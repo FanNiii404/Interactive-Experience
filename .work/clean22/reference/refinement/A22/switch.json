@@ -1,0 +1,842 @@
+{
+  "realVehicle": "pagani-huayra-2014",
+  "syntheticFixtures": {
+    "long": {
+      "width": 1.8,
+      "height": 1.15,
+      "length": 6.4
+    },
+    "tall": {
+      "width": 2.5,
+      "height": 2.65,
+      "length": 4.1
+    }
+  },
+  "limitation": "Synthetic glTF blocks only. No second real vehicle or production B/C implementation tested.",
+  "initialMarksMs": {
+    "vehicle-ready": 194,
+    "vehicle-first-submit": 481
+  },
+  "events": [
+    {
+      "type": "start",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "operation": "preload",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 0,
+      "operation": "preload",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 0.55,
+      "operation": "preload",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 0.85,
+      "operation": "preload",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 1,
+      "operation": "preload",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "complete",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "operation": "preload",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "start",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 0,
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 0.85,
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "change",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 1,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "complete",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "start",
+      "id": "empty",
+      "previousId": "long",
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "empty",
+      "previousId": "long",
+      "progress": 0,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "error",
+      "id": "empty",
+      "previousId": "long",
+      "operation": "switch",
+      "error": "Error",
+      "active": "long"
+    },
+    {
+      "type": "start",
+      "id": "slow",
+      "previousId": "long",
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "slow",
+      "previousId": "long",
+      "progress": 0,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "start",
+      "id": "tall",
+      "previousId": "long",
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "tall",
+      "previousId": "long",
+      "progress": 0,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "tall",
+      "previousId": "long",
+      "progress": 0.55,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "tall",
+      "previousId": "long",
+      "progress": 0.85,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "change",
+      "id": "tall",
+      "previousId": "long",
+      "operation": "switch",
+      "active": "tall"
+    },
+    {
+      "type": "progress",
+      "id": "tall",
+      "previousId": "long",
+      "progress": 1,
+      "operation": "switch",
+      "active": "tall"
+    },
+    {
+      "type": "complete",
+      "id": "tall",
+      "previousId": "long",
+      "operation": "switch",
+      "active": "tall"
+    },
+    {
+      "type": "error",
+      "id": "slow",
+      "previousId": "long",
+      "operation": "switch",
+      "error": "AbortError",
+      "active": "tall"
+    },
+    {
+      "type": "start",
+      "id": "long",
+      "previousId": "tall",
+      "operation": "switch",
+      "active": "tall"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "tall",
+      "progress": 0,
+      "operation": "switch",
+      "active": "tall"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "tall",
+      "progress": 0.55,
+      "operation": "switch",
+      "active": "tall"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "tall",
+      "progress": 0.85,
+      "operation": "switch",
+      "active": "tall"
+    },
+    {
+      "type": "change",
+      "id": "long",
+      "previousId": "tall",
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "tall",
+      "progress": 1,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "complete",
+      "id": "long",
+      "previousId": "tall",
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "start",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "progress": 0,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "progress": 0.55,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "progress": 0.85,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "change",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "progress": 1,
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "complete",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "start",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 0,
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 0.55,
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 0.85,
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "change",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 1,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "complete",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "start",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "progress": 0,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "progress": 0.85,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "change",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "progress": 1,
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "complete",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "start",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 0,
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 0.55,
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 0.85,
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "change",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "progress": 1,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "complete",
+      "id": "long",
+      "previousId": "pagani-huayra-2014",
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "start",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "progress": 0,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "progress",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "progress": 0.85,
+      "operation": "switch",
+      "active": "long"
+    },
+    {
+      "type": "change",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "progress",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "progress": 1,
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    },
+    {
+      "type": "complete",
+      "id": "pagani-huayra-2014",
+      "previousId": "long",
+      "operation": "switch",
+      "active": "pagani-huayra-2014"
+    }
+  ],
+  "frames": {
+    "initial": {
+      "width": 0.6505261746011632,
+      "height": 0.31272623636654523,
+      "position": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "dimensions": {
+        "width": 2.384413957595825,
+        "height": 1.1515382528305054,
+        "length": 4.607859134674072,
+        "wheelbase": 2.7920168
+      }
+    },
+    "long": {
+      "width": 0.6500000000000001,
+      "height": 0.2103205407728858,
+      "position": [
+        14.182588235541324,
+        1.3251003167520912,
+        8.684330643140296e-16
+      ],
+      "dimensions": {
+        "width": 1.8,
+        "height": 1.15,
+        "length": 6.4,
+        "wheelbase": null
+      }
+    },
+    "tall": {
+      "width": 0.45500714186402413,
+      "height": 0.5197005749152558,
+      "position": [
+        13.471577589618162,
+        2.0115415211865795,
+        8.248962187295549e-16
+      ],
+      "dimensions": {
+        "width": 2.5,
+        "height": 2.65,
+        "length": 4.1,
+        "wheelbase": null
+      }
+    },
+    "returned": {
+      "width": 0.6505261746011632,
+      "height": 0.31272623636654523,
+      "position": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "dimensions": {
+        "width": 2.384413957595825,
+        "height": 1.1515382528305054,
+        "length": 4.607859134674072,
+        "wheelbase": 2.7920168
+      }
+    }
+  },
+  "memory": [
+    {
+      "label": "initial",
+      "geometries": 28,
+      "textures": 31,
+      "programs": 23
+    },
+    {
+      "label": "long",
+      "geometries": 29,
+      "textures": 31,
+      "programs": 27
+    },
+    {
+      "label": "tall",
+      "geometries": 5,
+      "textures": 9,
+      "programs": 6
+    },
+    {
+      "label": "returned-1",
+      "geometries": 28,
+      "textures": 31,
+      "programs": 25
+    },
+    {
+      "label": "returned-2",
+      "geometries": 28,
+      "textures": 31,
+      "programs": 25
+    },
+    {
+      "label": "returned-3",
+      "geometries": 28,
+      "textures": 31,
+      "programs": 25
+    },
+    {
+      "label": "without-examples",
+      "geometries": 28,
+      "textures": 31,
+      "programs": 24
+    },
+    {
+      "label": "disposed",
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    }
+  ],
+  "cache": [
+    {
+      "label": "preload",
+      "active": "pagani-huayra-2014",
+      "limit": 1,
+      "idle": [
+        "long"
+      ],
+      "pending": []
+    },
+    {
+      "label": "long",
+      "active": "long",
+      "limit": 1,
+      "idle": [
+        "pagani-huayra-2014"
+      ],
+      "pending": []
+    },
+    {
+      "label": "long",
+      "active": "long",
+      "limit": 1,
+      "idle": [
+        "pagani-huayra-2014"
+      ],
+      "pending": []
+    },
+    {
+      "label": "in-flight",
+      "active": "long",
+      "limit": 1,
+      "idle": [
+        "pagani-huayra-2014"
+      ],
+      "pending": [
+        "slow"
+      ]
+    },
+    {
+      "label": "tall",
+      "active": "tall",
+      "limit": 1,
+      "idle": [
+        "long"
+      ],
+      "pending": [
+        "slow"
+      ]
+    },
+    {
+      "label": "evicted",
+      "active": "tall",
+      "limit": 1,
+      "idle": [],
+      "pending": []
+    },
+    {
+      "label": "long",
+      "active": "long",
+      "limit": 1,
+      "idle": [
+        "tall"
+      ],
+      "pending": []
+    },
+    {
+      "label": "pagani-huayra-2014",
+      "active": "pagani-huayra-2014",
+      "limit": 1,
+      "idle": [
+        "long"
+      ],
+      "pending": []
+    },
+    {
+      "label": "evicted",
+      "active": "pagani-huayra-2014",
+      "limit": 1,
+      "idle": [],
+      "pending": []
+    },
+    {
+      "label": "long",
+      "active": "long",
+      "limit": 1,
+      "idle": [
+        "pagani-huayra-2014"
+      ],
+      "pending": []
+    },
+    {
+      "label": "pagani-huayra-2014",
+      "active": "pagani-huayra-2014",
+      "limit": 1,
+      "idle": [
+        "long"
+      ],
+      "pending": []
+    },
+    {
+      "label": "evicted",
+      "active": "pagani-huayra-2014",
+      "limit": 1,
+      "idle": [],
+      "pending": []
+    },
+    {
+      "label": "long",
+      "active": "long",
+      "limit": 1,
+      "idle": [
+        "pagani-huayra-2014"
+      ],
+      "pending": []
+    },
+    {
+      "label": "pagani-huayra-2014",
+      "active": "pagani-huayra-2014",
+      "limit": 1,
+      "idle": [
+        "long"
+      ],
+      "pending": []
+    },
+    {
+      "label": "evicted",
+      "active": "pagani-huayra-2014",
+      "limit": 1,
+      "idle": [],
+      "pending": []
+    },
+    {
+      "label": "final",
+      "active": "pagani-huayra-2014",
+      "limit": 1,
+      "idle": [],
+      "pending": []
+    }
+  ],
+  "changes": [
+    {
+      "id": "long",
+      "name": "Synthetic block long",
+      "paint": true,
+      "rootMatches": true
+    },
+    {
+      "id": "tall",
+      "name": "Synthetic block tall",
+      "paint": false,
+      "rootMatches": true
+    },
+    {
+      "id": "long",
+      "name": "Synthetic block long",
+      "paint": true,
+      "rootMatches": true
+    },
+    {
+      "id": "pagani-huayra-2014",
+      "name": "Huayra",
+      "paint": true,
+      "rootMatches": true
+    },
+    {
+      "id": "long",
+      "name": "Synthetic block long",
+      "paint": true,
+      "rootMatches": true
+    },
+    {
+      "id": "pagani-huayra-2014",
+      "name": "Huayra",
+      "paint": true,
+      "rootMatches": true
+    },
+    {
+      "id": "long",
+      "name": "Synthetic block long",
+      "paint": true,
+      "rootMatches": true
+    },
+    {
+      "id": "pagani-huayra-2014",
+      "name": "Huayra",
+      "paint": true,
+      "rootMatches": true
+    }
+  ],
+  "rollback": {
+    "error": "Error",
+    "wrapDelta": 9.838686342592593,
+    "afterErrorDelta": 0,
+    "cameraDelta": 0,
+    "oldRoot": true,
+    "samePane": true
+  },
+  "superseded": "AbortError",
+  "mockFrames": {
+    "b": 62,
+    "c": 77
+  },
+  "gpu": {
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+  },
+  "requests": {
+    "long.gltf": 4,
+    "film.svg": 5,
+    "empty.gltf": 1,
+    "slow.gltf": 1,
+    "tall.gltf": 1
+  },
+  "errors": []
+}

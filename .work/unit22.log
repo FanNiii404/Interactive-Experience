@@ -1,0 +1,44 @@
+
+> pagani-huayra-experience@1.0.0 test
+> node --test tests/*.test.js && node scripts/model-check.mjs && node scripts/material-check.mjs
+
+✔ c079255 facade, controls and studio API remain available before first model (0.928125ms)
+✔ 20 original preset identifiers, palettes, film and historic evidence (0.591084ms)
+✔ removed updates and destroyed hosts cannot reactivate (0.157958ms)
+✔ shutdown inside a module or frame prevents later updates (0.611625ms)
+✔ generic GLTF keeps PBR inputs, isolates mapped slots and preserves borrowed resources (2.714375ms)
+✔ generic features without suitable materials are disabled (0.440375ms)
+✔ generic wrap aliases share a load and failed preparation unwinds its own resources (2.029916ms)
+✔ early chapter, readiness, copies and cancellation (1.062416ms)
+✔ one clock, idempotent removal, reverse teardown and duplicate detection (0.218833ms)
+✔ releases failed registration before reusing its name (0.09975ms)
+✔ only the real Huayra is registered by default, returned data is immutable and detached (0.775458ms)
+✔ invalid metadata and unsafe asset paths are rejected before load (1.5585ms)
+✔ actual GLB preserves exact transforms, measured wheel positions and all source slots (34.887334ms)
+✔ group ancestry, multiple meshes, repeated slots, deliberate overrides and live materials (0.856666ms)
+✔ rotation, unit conversion and centre correction also transform wheel centres and annotations (0.32925ms)
+✔ only four independently mapped wheels permit inferred wheel positions (0.345125ms)
+✔ missing optional capabilities are disabled, invalid geometry and wheel coordinates are rejected (0.529208ms)
+✔ different shell dimensions, disconnected instances and hidden helpers are measured in world space (0.445209ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.852958
+{
+  meshes: 24,
+  vertices: 147656,
+  triangles: 160438,
+  maxNormalError: 4.848220425124339e-8,
+  contacts: {
+    frontLeft: 3.469446951953614e-18,
+    frontRight: 3.469446951953614e-18,
+    rearLeft: 0,
+    rearRight: 0.00000219231219489302
+  },
+  digest: 'c9c2c29c365c55a5ca5c6fb3ef18a952a8b63edd9c5f4f991b482c14657045e6'
+}
+OK: 7 finishes, 2 wraps, smooth interruptions, optical invariants, 3 looks, caller ownership.

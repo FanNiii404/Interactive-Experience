@@ -1,0 +1,1241 @@
+{
+  "date": "2026-12-23T07:44:42.114Z",
+  "url": "http://127.0.0.1:4185/",
+  "mode": "simulated",
+  "simulation": "A+B+C examples",
+  "realIntegration": "not measured",
+  "baseline": {
+    "cpu": "Apple M5",
+    "width": 1920,
+    "height": 1080,
+    "approximateFps": 60
+  },
+  "host": {
+    "cpu": "Apple M5",
+    "arch": "arm64",
+    "memoryBytes": 17179869184,
+    "node": "v24.18.1",
+    "os": "macOS 26.5.2"
+  },
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "deviceScaleFactor": 1,
+  "packages": {
+    "gsap": "3.13.0",
+    "three": "0.180.0",
+    "gltfpack": "1.3.0",
+    "playwright": "1.66.1",
+    "vite": "7.3.8"
+  },
+  "asset": {
+    "glbBytes": 3954788,
+    "extensions": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "method": {
+    "lifecycle": "Same page and browser context, three navigations. Later loads can use the HTTP cache.",
+    "interactive": "First onVehicleReady callback where an enabled controls request is accepted, measured from navigation.",
+    "frames": "Host update through submit, wall-clock intervals between completed submissions. No GPU queries in FPS stages.",
+    "gpu": "Separate EXT_disjoint_timer_query_webgl2 passes around reflection and post-render commands. Disjoint samples discarded.",
+    "vsync": "Unknown. Cadence close to 60 Hz does not establish spare GPU capacity.",
+    "heap": "Optional Chromium JS heap estimate, no forced GC. Renderer counters are not driver memory."
+  },
+  "runs": [
+    {
+      "requestedQuality": "normal",
+      "load": {
+        "vehicleReadyMs": 122.69999998807907,
+        "interactiveMs": 127.39999997615814,
+        "firstSubmitMs": 298,
+        "initialQuality": "normal",
+        "resourcesEncodedBytes": 8348606,
+        "models": [
+          {
+            "file": "/models/pagani/huayra.glb",
+            "durationMs": 4.399999976158142,
+            "encodedBytes": 3954788,
+            "transferBytes": 3955088
+          }
+        ],
+        "script": [
+          "/assets/index-Crwf6T1c.js"
+        ]
+      },
+      "quality": "normal",
+      "graphics": {
+        "meshes": 24,
+        "triangles": 160438,
+        "vertices": 147656,
+        "uniqueMaterials": 24,
+        "uniqueGeometries": 24,
+        "geometryArrayBufferBytes": 6643628,
+        "directMaterialTextures": 23,
+        "mipmappedTextures": 23,
+        "maxSamples": 8,
+        "maxTextureSize": 16384,
+        "context": {
+          "alpha": false,
+          "antialias": false,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "gpuTimer": true,
+        "memory": {
+          "geometries": 28,
+          "textures": 31,
+          "programs": 24,
+          "jsHeapBytes": 56800000,
+          "width": 1920,
+          "height": 1080,
+          "cssWidth": 1920,
+          "cssHeight": 1080,
+          "pixelRatio": 1,
+          "effectivePixelRatio": 1
+        }
+      },
+      "stages": {
+        "idle": {
+          "name": "idle",
+          "actions": [],
+          "intervals": 145,
+          "durationMs": 2417,
+          "fps": 59.991725279271826,
+          "frameMs": {
+            "min": 13.900000035762787,
+            "median": 16.799999952316284,
+            "p95": 18.5,
+            "p99": 18.900000035762787,
+            "max": 19
+          },
+          "over25ms": 0,
+          "near60HzFraction": 0.9448275862068966,
+          "calls": {
+            "min": 28,
+            "median": 28,
+            "p95": 28,
+            "p99": 28,
+            "max": 28
+          },
+          "triangles": {
+            "min": 160445,
+            "median": 160445,
+            "p95": 160445,
+            "p99": 160445,
+            "max": 160445
+          },
+          "dimensions": {
+            "1920x1080": 146
+          },
+          "maxCameraTravel": 2.220717083251841e-16,
+          "memory": {
+            "geometries": 28,
+            "textures": 31,
+            "programs": 24,
+            "jsHeapBytes": 56800000,
+            "width": 1920,
+            "height": 1080,
+            "cssWidth": 1920,
+            "cssHeight": 1080,
+            "pixelRatio": 1,
+            "effectivePixelRatio": 1
+          }
+        },
+        "orbit": {
+          "name": "orbit",
+          "actions": [],
+          "intervals": 151,
+          "durationMs": 2516.199999988079,
+          "fps": 60.01112789154892,
+          "frameMs": {
+            "min": 13.699999988079071,
+            "median": 16.69999998807907,
+            "p95": 19,
+            "p99": 19.399999976158142,
+            "max": 19.5
+          },
+          "over25ms": 0,
+          "near60HzFraction": 0.8741721854304636,
+          "calls": {
+            "min": 28,
+            "median": 52,
+            "p95": 52,
+            "p99": 52,
+            "max": 52
+          },
+          "triangles": {
+            "min": 160445,
+            "median": 320883,
+            "p95": 320883,
+            "p99": 320883,
+            "max": 320883
+          },
+          "dimensions": {
+            "1920x1080": 152
+          },
+          "maxCameraTravel": 16.7386241475481,
+          "memory": {
+            "geometries": 28,
+            "textures": 31,
+            "programs": 24,
+            "jsHeapBytes": 56800000,
+            "width": 1920,
+            "height": 1080,
+            "cssWidth": 1920,
+            "cssHeight": 1080,
+            "pixelRatio": 1,
+            "effectivePixelRatio": 1
+          }
+        },
+        "zoom": {
+          "name": "zoom",
+          "actions": [],
+          "intervals": 136,
+          "durationMs": 2264,
+          "fps": 60.07067137809187,
+          "frameMs": {
+            "min": 12.100000023841858,
+            "median": 16.600000023841858,
+            "p95": 18.80000001192093,
+            "p99": 19.69999998807907,
+            "max": 19.80000001192093
+          },
+          "over25ms": 0,
+          "near60HzFraction": 0.8823529411764706,
+          "calls": {
+            "min": 28,
+            "median": 28,
+            "p95": 52,
+            "p99": 52,
+            "max": 52
+          },
+          "triangles": {
+            "min": 160445,
+            "median": 160445,
+            "p95": 320883,
+            "p99": 320883,
+            "max": 320883
+          },
+          "dimensions": {
+            "1920x1080": 137
+          },
+          "maxCameraTravel": 1.5968733359931109,
+          "memory": {
+            "geometries": 28,
+            "textures": 31,
+            "programs": 24,
+            "jsHeapBytes": 56800000,
+            "width": 1920,
+            "height": 1080,
+            "cssWidth": 1920,
+            "cssHeight": 1080,
+            "pixelRatio": 1,
+            "effectivePixelRatio": 1
+          }
+        },
+        "paints": {
+          "name": "paints",
+          "actions": [
+            {
+              "value": "cyan",
+              "ms": 0
+            },
+            {
+              "value": "olive",
+              "ms": 530.5
+            },
+            {
+              "value": "silver",
+              "ms": 1063.9000000357628
+            },
+            {
+              "value": "mauve",
+              "ms": 1597.4000000357628
+            },
+            {
+              "value": "pink",
+              "ms": 2130.300000011921
+            },
+            {
+              "value": "orange",
+              "ms": 2663.600000023842
+            },
+            {
+              "value": "yellow",
+              "ms": 3180.300000011921
+            }
+          ],
+          "intervals": 232,
+          "durationMs": 3865.5,
+          "fps": 60.018108912171776,
+          "frameMs": {
+            "min": 14.199999988079071,
+            "median": 16.600000023841858,
+            "p95": 18.599999964237213,
+            "p99": 19,
+            "max": 19.099999964237213
+          },
+          "over25ms": 0,
+          "near60HzFraction": 0.9224137931034483,
+          "calls": {
+            "min": 28,
+            "median": 52,
+            "p95": 52,
+            "p99": 52,
+            "max": 52
+          },
+          "triangles": {
+            "min": 160445,
+            "median": 320883,
+            "p95": 320883,
+            "p99": 320883,
+            "max": 320883
+          },
+          "dimensions": {
+            "1920x1080": 233
+          },
+          "maxCameraTravel": 2.220717083251841e-16,
+          "memory": {
+            "geometries": 28,
+            "textures": 31,
+            "programs": 24,
+            "jsHeapBytes": 56800000,
+            "width": 1920,
+            "height": 1080,
+            "cssWidth": 1920,
+            "cssHeight": 1080,
+            "pixelRatio": 1,
+            "effectivePixelRatio": 1
+          }
+        },
+        "wraps": {
+          "name": "wraps",
+          "actions": [
+            {
+              "value": "wrap1",
+              "ms": 0
+            },
+            {
+              "value": "wrap2",
+              "ms": 802.5
+            },
+            {
+              "value": null,
+              "ms": 1600.800000011921
+            }
+          ],
+          "intervals": 145,
+          "durationMs": 2401.800000011921,
+          "fps": 60.371388125272844,
+          "frameMs": {
+            "min": 0.30000001192092896,
+            "median": 16.80000001192093,
+            "p95": 18.599999964237213,
+            "p99": 18.899999976158142,
+            "max": 63.700000047683716
+          },
+          "over25ms": 1,
+          "near60HzFraction": 0.896551724137931,
+          "calls": {
+            "min": 28,
+            "median": 28,
+            "p95": 28,
+            "p99": 52,
+            "max": 52
+          },
+          "triangles": {
+            "min": 160445,
+            "median": 160445,
+            "p95": 160445,
+            "p99": 320883,
+            "max": 320883
+          },
+          "dimensions": {
+            "1920x1080": 146
+          },
+          "maxCameraTravel": 2.220717083251841e-16,
+          "memory": {
+            "geometries": 28,
+            "textures": 33,
+            "programs": 24,
+            "jsHeapBytes": 56800000,
+            "width": 1920,
+            "height": 1080,
+            "cssWidth": 1920,
+            "cssHeight": 1080,
+            "pixelRatio": 1,
+            "effectivePixelRatio": 1
+          }
+        },
+        "transitions": {
+          "name": "transitions",
+          "actions": [
+            {
+              "value": "frontLeft",
+              "ms": 0
+            },
+            {
+              "value": "front",
+              "ms": 613.5999999642372
+            },
+            {
+              "value": "rear45",
+              "ms": 1213.699999988079
+            },
+            {
+              "value": "radarWide",
+              "ms": 1812.300000011921
+            },
+            {
+              "value": "wheel",
+              "ms": 2413.300000011921
+            },
+            {
+              "value": "side",
+              "ms": 3012.199999988079
+            }
+          ],
+          "intervals": 226,
+          "durationMs": 3763.399999976158,
+          "fps": 60.05208056582658,
+          "frameMs": {
+            "min": 13.300000011920929,
+            "median": 16.69999998807907,
+            "p95": 18.30000001192093,
+            "p99": 18.900000035762787,
+            "max": 20.200000047683716
+          },
+          "over25ms": 0,
+          "near60HzFraction": 0.9513274336283186,
+          "calls": {
+            "min": 28,
+            "median": 52,
+            "p95": 52,
+            "p99": 52,
+            "max": 52
+          },
+          "triangles": {
+            "min": 160445,
+            "median": 320883,
+            "p95": 320883,
+            "p99": 320883,
+            "max": 320883
+          },
+          "dimensions": {
+            "1920x1080": 227
+          },
+          "maxCameraTravel": 29.549161303415232,
+          "memory": {
+            "geometries": 28,
+            "textures": 33,
+            "programs": 24,
+            "jsHeapBytes": 56800000,
+            "width": 1920,
+            "height": 1080,
+            "cssWidth": 1920,
+            "cssHeight": 1080,
+            "pixelRatio": 1,
+            "effectivePixelRatio": 1
+          }
+        },
+        "cabin": {
+          "name": "cabin",
+          "actions": [
+            {
+              "value": "cockpit",
+              "ms": 0
+            },
+            {
+              "value": "driver",
+              "ms": 1214.699999988079
+            },
+            {
+              "value": "side",
+              "ms": 2414.300000011921
+            }
+          ],
+          "intervals": 233,
+          "durationMs": 3916.099999964237,
+          "fps": 59.49796991959547,
+          "frameMs": {
+            "min": 0.30000001192092896,
+            "median": 16.700000047683716,
+            "p95": 18.5,
+            "p99": 19,
+            "max": 66.5
+          },
+          "over25ms": 2,
+          "near60HzFraction": 0.9399141630901288,
+          "calls": {
+            "min": 27,
+            "median": 28,
+            "p95": 30,
+            "p99": 52,
+            "max": 55
+          },
+          "triangles": {
+            "min": 160445,
+            "median": 180433,
+            "p95": 184029,
+            "p99": 320883,
+            "max": 367817
+          },
+          "dimensions": {
+            "1920x1080": 234
+          },
+          "maxCameraTravel": 9.912831513516975,
+          "memory": {
+            "geometries": 32,
+            "textures": 33,
+            "programs": 25,
+            "jsHeapBytes": 56800000,
+            "width": 1920,
+            "height": 1080,
+            "cssWidth": 1920,
+            "cssHeight": 1080,
+            "pixelRatio": 1,
+            "effectivePixelRatio": 1
+          }
+        }
+      },
+      "gpu": {
+        "idle": {
+          "supported": true,
+          "submitted": 72,
+          "valid": 72,
+          "disjoints": 0,
+          "gpuMs": {
+            "min": 3.824375,
+            "median": 6.802999,
+            "p95": 12.540958,
+            "p99": 15.693249,
+            "max": 15.693249
+          },
+          "sizes": [
+            "1920x1080"
+          ]
+        },
+        "motion": {
+          "supported": true,
+          "submitted": 72,
+          "valid": 72,
+          "disjoints": 0,
+          "gpuMs": {
+            "min": 3.674125,
+            "median": 6.847875,
+            "p95": 12.3635,
+            "p99": 14.650833,
+            "max": 14.650833
+          },
+          "sizes": [
+            "1920x1080"
+          ]
+        }
+      },
+      "simulation": {
+        "directory": "/examples/",
+        "changedMeshes": 1,
+        "projectedPoint": {
+          "x": 796.1632305049224,
+          "y": 663.0093401608318
+        },
+        "materialsRestored": true,
+        "updatesAfterRemoval": 0,
+        "mountsRestored": true,
+        "effects": {
+          "B": {
+            "init": 1,
+            "updates": 1503,
+            "dispose": 1,
+            "frames": 1503
+          },
+          "C": {
+            "init": 1,
+            "updates": 1503,
+            "dispose": 1,
+            "frames": 1503
+          }
+        }
+      },
+      "cleanup": {
+        "before": {
+          "geometries": 32,
+          "textures": 33,
+          "programs": 25,
+          "jsHeapBytes": 56800000,
+          "width": 1920,
+          "height": 1080,
+          "cssWidth": 1920,
+          "cssHeight": 1080,
+          "pixelRatio": 1,
+          "effectivePixelRatio": 1
+        },
+        "after": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "jsHeapBytes": 56800000,
+          "width": 1920,
+          "height": 1080,
+          "cssWidth": 1920,
+          "cssHeight": 1080,
+          "pixelRatio": 1,
+          "effectivePixelRatio": 1
+        },
+        "sceneChildren": 0,
+        "callbacksAfterShutdown": 0,
+        "globalDetached": true,
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    {
+      "requestedQuality": "high",
+      "load": {
+        "vehicleReadyMs": 115.5,
+        "interactiveMs": 121.30000001192093,
+        "firstSubmitMs": 277.5,
+        "initialQuality": "normal",
+        "resourcesEncodedBytes": 5123262,
+        "models": [
+          {
+            "file": "/models/pagani/huayra.glb",
+            "durationMs": 12,
+            "encodedBytes": 3954788,
+            "transferBytes": 300
+          }
+        ],
+        "script": [
+          "/assets/index-Crwf6T1c.js"
+        ]
+      },
+      "quality": "high",
+      "graphics": {
+        "meshes": 24,
+        "triangles": 160438,
+        "vertices": 147656,
+        "uniqueMaterials": 24,
+        "uniqueGeometries": 24,
+        "geometryArrayBufferBytes": 6643628,
+        "directMaterialTextures": 23,
+        "mipmappedTextures": 23,
+        "maxSamples": 8,
+        "maxTextureSize": 16384,
+        "context": {
+          "alpha": false,
+          "antialias": false,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "gpuTimer": true,
+        "memory": {
+          "geometries": 28,
+          "textures": 31,
+          "programs": 24,
+          "jsHeapBytes": 56800000,
+          "width": 1920,
+          "height": 1080,
+          "cssWidth": 1920,
+          "cssHeight": 1080,
+          "pixelRatio": 1,
+          "effectivePixelRatio": 1
+        }
+      },
+      "stages": {
+        "idle": {
+          "name": "idle",
+          "actions": [],
+          "intervals": 145,
+          "durationMs": 2417.599999964237,
+          "fps": 59.97683653298517,
+          "frameMs": {
+            "min": 14.300000011920929,
+            "median": 16.700000047683716,
+            "p95": 18.399999976158142,
+            "p99": 18.600000023841858,
+            "max": 18.899999976158142
+          },
+          "over25ms": 0,
+          "near60HzFraction": 0.9586206896551724,
+          "calls": {
+            "min": 28,
+            "median": 28,
+            "p95": 28,
+            "p99": 28,
+            "max": 28
+          },
+          "triangles": {
+            "min": 160445,
+            "median": 160445,
+            "p95": 160445,
+            "p99": 160445,
+            "max": 160445
+          },
+          "dimensions": {
+            "1920x1080": 146
+          },
+          "maxCameraTravel": 2.220717083251841e-16,
+          "memory": {
+            "geometries": 28,
+            "textures": 31,
+            "programs": 24,
+            "jsHeapBytes": 56800000,
+            "width": 1920,
+            "height": 1080,
+            "cssWidth": 1920,
+            "cssHeight": 1080,
+            "pixelRatio": 1,
+            "effectivePixelRatio": 1
+          }
+        },
+        "orbit": {
+          "name": "orbit",
+          "actions": [],
+          "intervals": 151,
+          "durationMs": 2518,
+          "fps": 59.968228752978554,
+          "frameMs": {
+            "min": 13.699999988079071,
+            "median": 16.69999998807907,
+            "p95": 18.5,
+            "p99": 19,
+            "max": 19.100000023841858
+          },
+          "over25ms": 0,
+          "near60HzFraction": 0.9403973509933775,
+          "calls": {
+            "min": 28,
+            "median": 52,
+            "p95": 52,
+            "p99": 52,
+            "max": 52
+          },
+          "triangles": {
+            "min": 160445,
+            "median": 320883,
+            "p95": 320883,
+            "p99": 320883,
+            "max": 320883
+          },
+          "dimensions": {
+            "1920x1080": 152
+          },
+          "maxCameraTravel": 16.72507778107958,
+          "memory": {
+            "geometries": 28,
+            "textures": 31,
+            "programs": 24,
+            "jsHeapBytes": 56800000,
+            "width": 1920,
+            "height": 1080,
+            "cssWidth": 1920,
+            "cssHeight": 1080,
+            "pixelRatio": 1,
+            "effectivePixelRatio": 1
+          }
+        },
+        "zoom": {
+          "name": "zoom",
+          "actions": [],
+          "intervals": 136,
+          "durationMs": 2263.400000035763,
+          "fps": 60.086595386520784,
+          "frameMs": {
+            "min": 12.800000011920929,
+            "median": 16.69999998807907,
+            "p95": 18.5,
+            "p99": 18.899999976158142,
+            "max": 18.900000035762787
+          },
+          "over25ms": 0,
+          "near60HzFraction": 0.9191176470588235,
+          "calls": {
+            "min": 28,
+            "median": 28,
+            "p95": 52,
+            "p99": 52,
+            "max": 52
+          },
+          "triangles": {
+            "min": 160445,
+            "median": 160445,
+            "p95": 320883,
+            "p99": 320883,
+            "max": 320883
+          },
+          "dimensions": {
+            "1920x1080": 137
+          },
+          "maxCameraTravel": 1.5968733359931109,
+          "memory": {
+            "geometries": 28,
+            "textures": 31,
+            "programs": 24,
+            "jsHeapBytes": 56800000,
+            "width": 1920,
+            "height": 1080,
+            "cssWidth": 1920,
+            "cssHeight": 1080,
+            "pixelRatio": 1,
+            "effectivePixelRatio": 1
+          }
+        },
+        "paints": {
+          "name": "paints",
+          "actions": [
+            {
+              "value": "cyan",
+              "ms": 0
+            },
+            {
+              "value": "olive",
+              "ms": 532.1000000238419
+            },
+            {
+              "value": "silver",
+              "ms": 1064.8999999761581
+            },
+            {
+              "value": "mauve",
+              "ms": 1597.699999988079
+            },
+            {
+              "value": "pink",
+              "ms": 2132
+            },
+            {
+              "value": "orange",
+              "ms": 2665.300000011921
+            },
+            {
+              "value": "yellow",
+              "ms": 3180.100000023842
+            }
+          ],
+          "intervals": 232,
+          "durationMs": 3864.600000023842,
+          "fps": 60.03208611462214,
+          "frameMs": {
+            "min": 13.600000023841858,
+            "median": 16.69999998807907,
+            "p95": 18.30000001192093,
+            "p99": 19,
+            "max": 19.100000023841858
+          },
+          "over25ms": 0,
+          "near60HzFraction": 0.9655172413793104,
+          "calls": {
+            "min": 28,
+            "median": 52,
+            "p95": 52,
+            "p99": 52,
+            "max": 52
+          },
+          "triangles": {
+            "min": 160445,
+            "median": 320883,
+            "p95": 320883,
+            "p99": 320883,
+            "max": 320883
+          },
+          "dimensions": {
+            "1920x1080": 233
+          },
+          "maxCameraTravel": 2.220717083251841e-16,
+          "memory": {
+            "geometries": 28,
+            "textures": 31,
+            "programs": 24,
+            "jsHeapBytes": 56800000,
+            "width": 1920,
+            "height": 1080,
+            "cssWidth": 1920,
+            "cssHeight": 1080,
+            "pixelRatio": 1,
+            "effectivePixelRatio": 1
+          }
+        },
+        "wraps": {
+          "name": "wraps",
+          "actions": [
+            {
+              "value": "wrap1",
+              "ms": 0
+            },
+            {
+              "value": "wrap2",
+              "ms": 804.6999999880791
+            },
+            {
+              "value": null,
+              "ms": 1604.5999999642372
+            }
+          ],
+          "intervals": 145,
+          "durationMs": 2404.7999999523163,
+          "fps": 60.29607451882699,
+          "frameMs": {
+            "min": 0.2999999523162842,
+            "median": 16.600000023841858,
+            "p95": 18.5,
+            "p99": 19,
+            "max": 62.69999998807907
+          },
+          "over25ms": 1,
+          "near60HzFraction": 0.9172413793103448,
+          "calls": {
+            "min": 28,
+            "median": 28,
+            "p95": 28,
+            "p99": 52,
+            "max": 52
+          },
+          "triangles": {
+            "min": 160445,
+            "median": 160445,
+            "p95": 160445,
+            "p99": 320883,
+            "max": 320883
+          },
+          "dimensions": {
+            "1920x1080": 146
+          },
+          "maxCameraTravel": 2.220717083251841e-16,
+          "memory": {
+            "geometries": 28,
+            "textures": 33,
+            "programs": 24,
+            "jsHeapBytes": 56800000,
+            "width": 1920,
+            "height": 1080,
+            "cssWidth": 1920,
+            "cssHeight": 1080,
+            "pixelRatio": 1,
+            "effectivePixelRatio": 1
+          }
+        },
+        "transitions": {
+          "name": "transitions",
+          "actions": [
+            {
+              "value": "frontLeft",
+              "ms": 0
+            },
+            {
+              "value": "front",
+              "ms": 610.8999999761581
+            },
+            {
+              "value": "rear45",
+              "ms": 1210.699999988079
+            },
+            {
+              "value": "radarWide",
+              "ms": 1811.3999999761581
+            },
+            {
+              "value": "wheel",
+              "ms": 2409.7999999523163
+            },
+            {
+              "value": "side",
+              "ms": 3009.2999999523163
+            }
+          ],
+          "intervals": 226,
+          "durationMs": 3761.699999988079,
+          "fps": 60.07921950201138,
+          "frameMs": {
+            "min": 12.299999952316284,
+            "median": 16.69999998807907,
+            "p95": 18.700000047683716,
+            "p99": 19,
+            "max": 19.799999952316284
+          },
+          "over25ms": 0,
+          "near60HzFraction": 0.8893805309734514,
+          "calls": {
+            "min": 28,
+            "median": 52,
+            "p95": 52,
+            "p99": 52,
+            "max": 52
+          },
+          "triangles": {
+            "min": 160445,
+            "median": 320883,
+            "p95": 320883,
+            "p99": 320883,
+            "max": 320883
+          },
+          "dimensions": {
+            "1920x1080": 227
+          },
+          "maxCameraTravel": 29.554407857094095,
+          "memory": {
+            "geometries": 28,
+            "textures": 33,
+            "programs": 24,
+            "jsHeapBytes": 56800000,
+            "width": 1920,
+            "height": 1080,
+            "cssWidth": 1920,
+            "cssHeight": 1080,
+            "pixelRatio": 1,
+            "effectivePixelRatio": 1
+          }
+        },
+        "cabin": {
+          "name": "cabin",
+          "actions": [
+            {
+              "value": "cockpit",
+              "ms": 0
+            },
+            {
+              "value": "driver",
+              "ms": 1216
+            },
+            {
+              "value": "side",
+              "ms": 2416.399999976158
+            }
+          ],
+          "intervals": 234,
+          "durationMs": 3901.199999988079,
+          "fps": 59.981544140447824,
+          "frameMs": {
+            "min": 1.100000023841858,
+            "median": 16.69999998807907,
+            "p95": 18.799999952316284,
+            "p99": 19.30000001192093,
+            "max": 30.399999976158142
+          },
+          "over25ms": 1,
+          "near60HzFraction": 0.9017094017094017,
+          "calls": {
+            "min": 27,
+            "median": 28,
+            "p95": 30,
+            "p99": 52,
+            "max": 55
+          },
+          "triangles": {
+            "min": 160445,
+            "median": 180433,
+            "p95": 184029,
+            "p99": 320883,
+            "max": 367817
+          },
+          "dimensions": {
+            "1920x1080": 235
+          },
+          "maxCameraTravel": 9.912831513516975,
+          "memory": {
+            "geometries": 32,
+            "textures": 33,
+            "programs": 25,
+            "jsHeapBytes": 56800000,
+            "width": 1920,
+            "height": 1080,
+            "cssWidth": 1920,
+            "cssHeight": 1080,
+            "pixelRatio": 1,
+            "effectivePixelRatio": 1
+          }
+        }
+      },
+      "gpu": {
+        "idle": {
+          "supported": true,
+          "submitted": 72,
+          "valid": 72,
+          "disjoints": 0,
+          "gpuMs": {
+            "min": 3.936833,
+            "median": 7.115916,
+            "p95": 11.139124,
+            "p99": 15.8735,
+            "max": 15.8735
+          },
+          "sizes": [
+            "1920x1080"
+          ]
+        },
+        "motion": {
+          "supported": true,
+          "submitted": 72,
+          "valid": 72,
+          "disjoints": 0,
+          "gpuMs": {
+            "min": 3.591291,
+            "median": 6.104333,
+            "p95": 10.023083,
+            "p99": 14.032833,
+            "max": 14.032833
+          },
+          "sizes": [
+            "1920x1080"
+          ]
+        }
+      },
+      "simulation": {
+        "directory": "/examples/",
+        "changedMeshes": 1,
+        "projectedPoint": {
+          "x": 796.1632305049224,
+          "y": 663.0093401608318
+        },
+        "materialsRestored": true,
+        "updatesAfterRemoval": 0,
+        "mountsRestored": true,
+        "effects": {
+          "B": {
+            "init": 1,
+            "updates": 1504,
+            "dispose": 1,
+            "frames": 1504
+          },
+          "C": {
+            "init": 1,
+            "updates": 1504,
+            "dispose": 1,
+            "frames": 1504
+          }
+        }
+      },
+      "cleanup": {
+        "before": {
+          "geometries": 32,
+          "textures": 33,
+          "programs": 25,
+          "jsHeapBytes": 56800000,
+          "width": 1920,
+          "height": 1080,
+          "cssWidth": 1920,
+          "cssHeight": 1080,
+          "pixelRatio": 1,
+          "effectivePixelRatio": 1
+        },
+        "after": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "jsHeapBytes": 56800000,
+          "width": 1920,
+          "height": 1080,
+          "cssWidth": 1920,
+          "cssHeight": 1080,
+          "pixelRatio": 1,
+          "effectivePixelRatio": 1
+        },
+        "sceneChildren": 0,
+        "callbacksAfterShutdown": 0,
+        "globalDetached": true,
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    {
+      "requestedQuality": null,
+      "load": {
+        "vehicleReadyMs": 116.09999996423721,
+        "interactiveMs": 123.09999996423721,
+        "firstSubmitMs": 279.80000001192093,
+        "initialQuality": "normal",
+        "resourcesEncodedBytes": 5123262,
+        "models": [
+          {
+            "file": "/models/pagani/huayra.glb",
+            "durationMs": 5.699999988079071,
+            "encodedBytes": 3954788,
+            "transferBytes": 300
+          }
+        ],
+        "script": [
+          "/assets/index-Crwf6T1c.js"
+        ]
+      },
+      "quality": "normal",
+      "simulation": {
+        "directory": "/examples/",
+        "changedMeshes": 1,
+        "projectedPoint": {
+          "x": 582.5967326051457,
+          "y": 644.9878596839801
+        },
+        "materialsRestored": true,
+        "updatesAfterRemoval": 0,
+        "mountsRestored": true,
+        "effects": {
+          "B": {
+            "init": 1,
+            "updates": 4,
+            "dispose": 1,
+            "frames": 4
+          },
+          "C": {
+            "init": 1,
+            "updates": 4,
+            "dispose": 1,
+            "frames": 4
+          }
+        }
+      },
+      "cleanup": {
+        "before": {
+          "geometries": 28,
+          "textures": 31,
+          "programs": 23,
+          "jsHeapBytes": 56800000,
+          "width": 1920,
+          "height": 1080,
+          "cssWidth": 1920,
+          "cssHeight": 1080,
+          "pixelRatio": 1,
+          "effectivePixelRatio": 1
+        },
+        "after": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "jsHeapBytes": 56800000,
+          "width": 1920,
+          "height": 1080,
+          "cssWidth": 1920,
+          "cssHeight": 1080,
+          "pixelRatio": 1,
+          "effectivePixelRatio": 1
+        },
+        "sceneChildren": 0,
+        "callbacksAfterShutdown": 0,
+        "globalDetached": true,
+        "glError": 0,
+        "contextLost": false
+      }
+    }
+  ],
+  "errors": [],
+  "browser": "161.0.8219.4",
+  "device": {
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+  },
+  "passed": true,
+  "durationSeconds": 51.469744917
+}

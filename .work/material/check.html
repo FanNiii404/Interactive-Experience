@@ -1,0 +1,27 @@
+<!doctype html><meta charset="UTF-8"><style>* {margin:0;} </style><canvas width="1440" height="720"></canvas>
+<script type="module">
+import { createContext } from '/src/engine/context.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { PMREMGenerator, Color, DirectionalLight, Vector3 } from 'three'
+import { createMaterials } from '/src/materials/index.js'
+const { renderer, scene, camera } = createContext(document.querySelector('canvas'))
+const model = (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/models/pagani/huayra.glb')).scene
+scene.environment = new PMREMGenerator(renderer).fromScene(new RoomEnvironment()).texture
+scene.environmentIntensity = 0.72
+scene.background = new Color(0x0b0d10)
+camera.aspect = 2
+camera.updateProjectionMatrix()
+scene.add(model)
+const finish = await createMaterials(model)
+window.finish = finish
+window.snap = (eye,target = [0,.58,0],wrap = null) => {
+ camera.position.fromArray(eye)
+ camera.lookAt(...target)
+ finish.setWrap(wrap)
+ renderer.render(scene,camera)
+}
+window.snap([7.3,0.89,0])
+window.loaded = true
+</script>

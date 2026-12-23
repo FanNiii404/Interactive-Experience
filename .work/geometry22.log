@@ -1,0 +1,19 @@
+{
+  sha256: 'c9c2c29c365c55a5ca5c6fb3ef18a952a8b63edd9c5f4f991b482c14657045e6',
+  dimensions: {
+    length: 4.607859134674072,
+    widthWithMirrors: 2.384413957595825,
+    height: 1.1515382528305054,
+    widthWithoutMirrors: 2.04498827457428,
+    bodyWithoutMirrorsOrWheels: 2.0292158126831055,
+    paintWidth: 2.0292158126831055,
+    wheelbase: 2.7920168,
+    frontOverhang: 1.0423601673370362,
+    rearOverhang: 0.7734821673370362,
+    trackFront: 1.66,
+    trackRear: 1.68,
+    minimumNonWheelY: 0.05629563704133034,
+    lowestNonWheelNode: 'Carbon1'
+  },
+  parts: 30
+}

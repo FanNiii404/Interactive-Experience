@@ -1,0 +1,591 @@
+{
+  "script": "local-layout-fixture",
+  "hardware": null,
+  "quality": "high",
+  "referenceRevision": "c079255",
+  "counts": {
+    "views": 30,
+    "paints": 7,
+    "wraps": 2,
+    "lighting": 3,
+    "pairs": 29
+  },
+  "maxPoseError": 0,
+  "errors": [],
+  "crop": {
+    "source": [
+      1280,
+      662
+    ],
+    "viewport": [
+      1280,
+      640
+    ],
+    "browserBar": 22,
+    "top": 56,
+    "bottom": 4,
+    "panel": [
+      1280,
+      580
+    ]
+  },
+  "records": [
+    {
+      "file": "views/01_side.jpg",
+      "label": "首页正侧面",
+      "preset": "side",
+      "before": "../../../../reference/refinement/before/side.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/02_frontLeft.jpg",
+      "label": "前 45°",
+      "preset": "frontLeft",
+      "before": "../../../../reference/refinement/before/frontLeft.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/03_front.jpg",
+      "label": "正前",
+      "preset": "front",
+      "before": "../../../../reference/refinement/before/front.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/04_rear45.jpg",
+      "label": "后 45°",
+      "preset": "rear45",
+      "before": "../../../../reference/refinement/before/rear45.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/05_rear.jpg",
+      "label": "正后",
+      "preset": "rear",
+      "before": "../../../../reference/refinement/before/rear.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/06_top.jpg",
+      "label": "顶视",
+      "preset": "top",
+      "before": "../../../../reference/refinement/before/top.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/07_hood.jpg",
+      "label": "前盖",
+      "preset": "hood",
+      "before": "../../../../reference/refinement/before/hood.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/08_paintMacro.jpg",
+      "label": "车漆颗粒",
+      "preset": "paintMacro",
+      "before": "../../../../reference/refinement/before/paintMacro.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/09_carbon.jpg",
+      "label": "碳纤维",
+      "preset": "carbon",
+      "before": "../../../../reference/refinement/before/carbon.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/10_headlight.jpg",
+      "label": "前灯",
+      "preset": "headlight",
+      "before": "../../../../reference/refinement/before/headlight.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/11_taillight.jpg",
+      "label": "尾灯",
+      "preset": "taillight",
+      "before": "../../../../reference/refinement/before/taillight.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/12_wheel.jpg",
+      "label": "轮毂",
+      "preset": "wheel",
+      "before": "../../../../reference/refinement/before/wheel.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/13_tread.jpg",
+      "label": "胎纹",
+      "preset": "tread",
+      "before": "../../../../reference/refinement/before/tread.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/14_caliper.jpg",
+      "label": "刹车卡钳",
+      "preset": "caliper",
+      "before": "../../../../reference/refinement/before/caliper.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/15_exhaust.jpg",
+      "label": "排气管",
+      "preset": "exhaust",
+      "before": "../../../../reference/refinement/before/exhaust.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/16_glass.jpg",
+      "label": "玻璃反射",
+      "preset": "glass",
+      "before": "../../../../reference/refinement/before/glass.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/17_reflection.jpg",
+      "label": "地面倒影",
+      "preset": "reflection",
+      "before": "../../../../reference/refinement/before/reflection.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/18_cockpit.jpg",
+      "label": "驾驶舱全景",
+      "preset": "cockpit",
+      "before": "../../../../reference/refinement/before/cockpit.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/19_driver.jpg",
+      "label": "驾驶座",
+      "preset": "driver",
+      "before": "../../../../reference/refinement/before/driver.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/20_passenger.jpg",
+      "label": "副驾驶座",
+      "preset": "passenger",
+      "before": "../../../../reference/refinement/before/passenger.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/21_stitching.jpg",
+      "label": "皮革缝线",
+      "preset": "stitching",
+      "before": "../../../../reference/refinement/before/stitching.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/22_steering.jpg",
+      "label": "方向盘",
+      "preset": "steering",
+      "before": "../../../../reference/refinement/before/steering.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/23_gauges.jpg",
+      "label": "仪表",
+      "preset": "gauges",
+      "before": "../../../../reference/refinement/before/gauges.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/24_console.jpg",
+      "label": "中控",
+      "preset": "console",
+      "before": "../../../../reference/refinement/before/console.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/25_shifter.jpg",
+      "label": "机械挡杆",
+      "preset": "shifter",
+      "before": "../../../../reference/refinement/before/shifter.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/26_seatbelt.jpg",
+      "label": "安全带",
+      "preset": "seatbelt",
+      "before": "../../../../reference/refinement/before/seatbelt.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/27_door.jpg",
+      "label": "门内饰",
+      "preset": "door",
+      "before": "../../../../reference/refinement/before/door.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/28_pedals.jpg",
+      "label": "踏板",
+      "preset": "pedals",
+      "before": "../../../../reference/refinement/before/pedals.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/29_engine.jpg",
+      "label": "发动机可见区域",
+      "preset": "engine",
+      "before": "../../../../reference/refinement/before/engine.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "views/30_firstPerson.jpg",
+      "label": "第一人称",
+      "preset": "firstPerson",
+      "before": "../../../../reference/refinement/before/firstPerson.jpg",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "finishes/cyan.jpg",
+      "label": "青蓝",
+      "preset": "side",
+      "finish": "cyan",
+      "before": "../../../../reference/finishes/cyan.png",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "finishes/olive.jpg",
+      "label": "橄榄绿",
+      "preset": "side",
+      "finish": "olive",
+      "before": "../../../../reference/finishes/olive.png",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "finishes/silver.jpg",
+      "label": "银灰",
+      "preset": "side",
+      "finish": "silver",
+      "before": "../../../../reference/finishes/silver.png",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "finishes/mauve.jpg",
+      "label": "灰紫",
+      "preset": "side",
+      "finish": "mauve",
+      "before": "../../../../reference/finishes/mauve.png",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "finishes/pink.jpg",
+      "label": "浅粉",
+      "preset": "side",
+      "finish": "pink",
+      "before": "../../../../reference/finishes/pink.png",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "finishes/orange.jpg",
+      "label": "橙色",
+      "preset": "side",
+      "finish": "orange",
+      "before": "../../../../reference/finishes/orange.png",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "finishes/yellow.jpg",
+      "label": "黄色",
+      "preset": "side",
+      "finish": "yellow",
+      "before": "../../../../reference/finishes/yellow.png",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "finishes/wrap1.jpg",
+      "label": "车衣一",
+      "preset": "side",
+      "finish": "wrap1",
+      "before": "../../../../reference/finishes/wrap1.png",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "finishes/wrap2.jpg",
+      "label": "车衣二",
+      "preset": "side",
+      "finish": "wrap2",
+      "before": "../../../../reference/finishes/wrap2.png",
+      "look": "A",
+      "poseError": 0
+    },
+    {
+      "file": "lighting/reference.jpg",
+      "label": "视频参考",
+      "preset": "frontLeft",
+      "look": "reference",
+      "before": "../../../../reference/refinement/before/frontLeft.jpg",
+      "poseError": 0
+    },
+    {
+      "file": "lighting/studio.jpg",
+      "label": "写实棚拍",
+      "preset": "frontLeft",
+      "look": "studio",
+      "before": "../../../../reference/refinement/before/frontLeft.jpg",
+      "poseError": 0
+    },
+    {
+      "file": "lighting/balanced.jpg",
+      "label": "折中方案",
+      "preset": "frontLeft",
+      "look": "balanced",
+      "before": "../../../../reference/refinement/before/frontLeft.jpg",
+      "poseError": 0
+    },
+    {
+      "file": "video/01_front.jpg",
+      "preset": "front",
+      "second": 40,
+      "label": "近正前，比较玻璃与光带",
+      "look": "A"
+    },
+    {
+      "file": "video/02_side.jpg",
+      "preset": "side",
+      "second": 1,
+      "label": "首页左侧与车辆占比",
+      "look": "A"
+    },
+    {
+      "file": "video/03_rear.jpg",
+      "preset": "rear",
+      "second": 32,
+      "label": "原片为后侧，检查尾灯与轮廓",
+      "look": "A"
+    },
+    {
+      "file": "video/04_front45.jpg",
+      "preset": "frontLeft",
+      "second": 33,
+      "label": "左前方，比较轮拱和侧面高光",
+      "look": "A"
+    },
+    {
+      "file": "video/05_rear45.jpg",
+      "preset": "rear45",
+      "second": 30,
+      "label": "左后方，比较后肩与地面",
+      "look": "A"
+    },
+    {
+      "file": "video/06_top.jpg",
+      "preset": "top",
+      "second": 24,
+      "label": "原片车头向上，右侧为横向检查视图",
+      "look": "A"
+    },
+    {
+      "file": "video/07_paint_detail.jpg",
+      "preset": "paint",
+      "second": 86,
+      "label": "检查侧漆，从整车参考取色",
+      "look": "A"
+    },
+    {
+      "file": "video/08_carbon_detail.jpg",
+      "preset": "carbon",
+      "second": 32,
+      "label": "原片无同款碳壳，检查后部明暗",
+      "look": "A"
+    },
+    {
+      "file": "video/09_wheel_detail.jpg",
+      "preset": "wheel",
+      "second": 37,
+      "label": "轮圈、轮胎接地与制动结构",
+      "look": "A"
+    },
+    {
+      "file": "video/10_glass_detail.jpg",
+      "preset": "glass",
+      "second": 40,
+      "label": "风挡与内饰可见度",
+      "look": "A"
+    },
+    {
+      "file": "video/11_headlight_detail.jpg",
+      "preset": "headlight",
+      "second": 36,
+      "label": "灯罩与独立灯芯",
+      "look": "A"
+    },
+    {
+      "file": "video/12_reflection.jpg",
+      "preset": "reflection",
+      "second": 32,
+      "label": "后侧，检查地面模糊与衰减",
+      "look": "A"
+    },
+    {
+      "file": "video/13_front_right.jpg",
+      "preset": "frontRight",
+      "second": 36,
+      "label": "右前侧",
+      "look": "A"
+    },
+    {
+      "file": "video/14_radar_top.jpg",
+      "preset": "radarTop",
+      "second": 24,
+      "label": "正俯视与竖向占比",
+      "look": "A"
+    },
+    {
+      "file": "video/15_low.jpg",
+      "preset": "low",
+      "second": 3,
+      "label": "低机位，原片正开始转场",
+      "look": "A"
+    },
+    {
+      "file": "video/16_exhaust.jpg",
+      "preset": "exhaust",
+      "second": 30,
+      "label": "原片无四出排气，检查尾部亮度",
+      "look": "A"
+    },
+    {
+      "file": "video/17_dimensions.jpg",
+      "preset": "dimensions",
+      "second": 42,
+      "label": "尺寸章节取景，不含标注",
+      "look": "A"
+    },
+    {
+      "file": "video/18_aerodynamics.jpg",
+      "preset": "aerodynamics",
+      "second": 48,
+      "label": "空气动力学取景，不含流线",
+      "look": "A"
+    },
+    {
+      "file": "video/19_radar.jpg",
+      "preset": "radar",
+      "second": 72,
+      "label": "雷达章节取景，不含道路",
+      "look": "A"
+    },
+    {
+      "file": "video/20_radar_wide.jpg",
+      "preset": "radarWide",
+      "second": 81,
+      "label": "雷达远景，不含扫描效果",
+      "look": "A"
+    },
+    {
+      "file": "video/cyan.jpg",
+      "preset": "side",
+      "second": 86,
+      "label": "青蓝",
+      "finish": "cyan",
+      "look": "A"
+    },
+    {
+      "file": "video/olive.jpg",
+      "preset": "side",
+      "second": 88,
+      "label": "橄榄绿",
+      "finish": "olive",
+      "look": "A"
+    },
+    {
+      "file": "video/silver.jpg",
+      "preset": "side",
+      "second": 90,
+      "label": "银灰",
+      "finish": "silver",
+      "look": "A"
+    },
+    {
+      "file": "video/mauve.jpg",
+      "preset": "side",
+      "second": 91,
+      "label": "灰紫",
+      "finish": "mauve",
+      "look": "A"
+    },
+    {
+      "file": "video/pink.jpg",
+      "preset": "side",
+      "second": 93,
+      "label": "浅粉",
+      "finish": "pink",
+      "look": "A"
+    },
+    {
+      "file": "video/orange.jpg",
+      "preset": "side",
+      "second": 94,
+      "label": "橙色",
+      "finish": "orange",
+      "look": "A"
+    },
+    {
+      "file": "video/yellow.jpg",
+      "preset": "side",
+      "second": 96,
+      "label": "黄色",
+      "finish": "yellow",
+      "look": "A"
+    },
+    {
+      "file": "video/wrap1.jpg",
+      "preset": "side",
+      "second": 97,
+      "label": "车衣一",
+      "finish": "wrap1",
+      "look": "A"
+    },
+    {
+      "file": "video/wrap2.jpg",
+      "preset": "side",
+      "second": 99,
+      "label": "车衣二",
+      "finish": "wrap2",
+      "look": "A"
+    }
+  ]
+}

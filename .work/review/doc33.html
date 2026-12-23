@@ -1,0 +1,198 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>车辆接口速查</h1>
+<p>调试入口为 <code>window.pagani</code>，应用装配时可从 <a href="../src/main.js">src/main.js</a> 导入 <code>api</code> 并传给扩展。车辆下载期间入口已存在。除特别说明外，写操作都在 <code>onVehicleReady</code> 后执行，成功返回 <code>undefined</code>。下列调用均同步，转场和加载通过回调通知。<code>off</code> 表示可重复调用的注销函数，不要对它调用 <code>await</code> 来等待加载。</p>
+<h2>A7 保留的 17 个方法</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>返回、时机及资源归属</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>getScene()</code></td>
+<td>借用唯一的 Three.js Scene。扩展只管理自己挂入的对象</td>
+</tr>
+<tr>
+<td><code>getRenderer()</code></td>
+<td>借用 WebGLRenderer，可读取画布和统计。仅宿主提交渲染</td>
+</tr>
+<tr>
+<td><code>getCamera()</code></td>
+<td>借用 PerspectiveCamera。按只读使用，转场期间位置、FOV 和裁剪面会变</td>
+</tr>
+<tr>
+<td><code>getVehicle()</code></td>
+<td>就绪前为 <code>null</code>，随后为当前车辆根节点引用</td>
+</tr>
+<tr>
+<td><code>getVehicleBounds()</code></td>
+<td>就绪前为 <code>null</code>，随后为世界坐标 Box3 副本，含外镜，不含摄影棚</td>
+</tr>
+<tr>
+<td><code>getVehicleMeshes()</code></td>
+<td>就绪前为 <code>[]</code>，随后为新数组，内部 Mesh 为借用引用，可能含已隐藏的近景细件</td>
+</tr>
+<tr>
+<td><code>getWheelPositions()</code></td>
+<td>就绪前为 <code>null</code>，随后为以 <code>frontLeft</code>、<code>frontRight</code>、<code>rearLeft</code>、<code>rearRight</code> 为键的世界 Vector3 副本字典</td>
+</tr>
+<tr>
+<td><code>getVehicleMaterials()</code></td>
+<td>就绪前为 <code>null</code>，随后为 <code>组名 → Material[]</code> 的借用字典，保留 A 的基础材质</td>
+</tr>
+<tr>
+<td><code>setCarColor(color, seconds = 0.65)</code></td>
+<td>颜色键、sRGB 十六进制字符串或整数、Three.js Color。只过渡主漆，同时淡出车衣。<code>0</code> 表示立即定格</td>
+</tr>
+<tr>
+<td><code>setWrap(texture)</code></td>
+<td><code>&#39;wrap1&#39;</code>、<code>&#39;wrap2&#39;</code>、外部 Three.js Texture 或 <code>null</code>。清空后露出当前底色，外部纹理的创建者负责释放</td>
+</tr>
+<tr>
+<td><code>setChapter(chapter)</code></td>
+<td>可在加载期间设置。<code>hero</code>、<code>dimensions</code>、<code>aerodynamics</code>、<code>radar</code> 四选一，重复值不派发</td>
+</tr>
+<tr>
+<td><code>setCameraPreset(name, seconds = 1.2)</code></td>
+<td>请求机位，打断上一次未结束的转场。<code>0</code> 表示同步定格</td>
+</tr>
+<tr>
+<td><code>setControlsEnabled(enabled)</code></td>
+<td>开关用户旋转与缩放。转场期间由相机系统接管，结束后使用最近一次设置</td>
+</tr>
+<tr>
+<td><code>registerUpdate(fn)</code></td>
+<td>返回 <code>off</code>。回调 <code>fn(deltaTime, elapsed)</code> 接收共享模拟秒数</td>
+</tr>
+<tr>
+<td><code>registerEffect(name, effect)</code></td>
+<td>返回 <code>off</code>。唯一名称，生命周期为 <code>init(api)</code>、<code>update(deltaTime)</code>、<code>dispose()</code></td>
+</tr>
+<tr>
+<td><code>onVehicleReady(fn)</code></td>
+<td>返回 <code>off</code>。一次性传入车辆根节点，已就绪时在返回前立即执行</td>
+</tr>
+<tr>
+<td><code>onChapterChange(fn)</code></td>
+<td>返回 <code>off</code>。仅后续变化触发 <code>fn(next, previous)</code>，初值从 <code>getChapter()</code> 读取</td>
+</tr>
+</tbody></table>
+<h2>既有附加控制</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>返回或行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>getChapter()</code></td>
+<td>当前章节，初值 <code>hero</code></td>
+</tr>
+<tr>
+<td><code>getElapsedTime()</code></td>
+<td>共享模拟总秒数。后台暂停时间不会一次补齐</td>
+</tr>
+<tr>
+<td><code>getLook()</code>、<code>setLook(key)</code></td>
+<td>读取或选择整套材质与棚景。保留 <code>A</code>、<code>B</code>、<code>C</code>，新增 <code>reference</code>、<code>studio</code>、<code>balanced</code>，初值 <code>A</code>。这些名称与团队分工无关</td>
+</tr>
+<tr>
+<td><code>setLightingPreset(name)</code></td>
+<td><code>studio</code>、<code>speed</code>、<code>flow</code>、<code>radar</code>，只调整灯光，下一次实际切章时按章节重设</td>
+</tr>
+<tr>
+<td><code>dispose()</code></td>
+<td>仅宿主整页卸载使用，幂等。扩展退出调用自己的 <code>off()</code></td>
+</tr>
+</tbody></table>
+<h2>精修与协作接口</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>返回或行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>getCameraPresets()</code></td>
+<td>就绪前为空数组，随后为可用机位标识。应先查询再显示入口</td>
+</tr>
+<tr>
+<td><code>onCameraTransition(fn)</code></td>
+<td>返回 <code>off</code>。事件含 <code>type</code>、<code>id</code>、<code>from</code>、<code>to</code>、<code>duration</code>、<code>reason</code>，顺序见<a href="API_CONTRACT.md">契约</a></td>
+</tr>
+<tr>
+<td><code>getQuality()</code>、<code>setQuality(value)</code></td>
+<td><code>normal</code> 或 <code>high</code>。初值 <code>normal</code>。更改漆面细节参数，独立于动态渲染分辨率</td>
+</tr>
+<tr>
+<td><code>getDetailLevel()</code></td>
+<td>数字 <code>0</code> 为近景和座舱，<code>1</code> 为常规，<code>2</code> 为远景。当前按距离切换附加细件，外壳与轮心不变</td>
+</tr>
+<tr>
+<td><code>getLightsEnabled()</code>、<code>setLightsEnabled(enabled)</code></td>
+<td>就绪后读写车辆灯芯自发光开关，初值为开。棚景光照另行设置</td>
+</tr>
+<tr>
+<td><code>getOriginalMaterial(mesh)</code></td>
+<td>当前 A 基础材质或材质数组的借用引用。临时覆盖期间仍可读取</td>
+</tr>
+<tr>
+<td><code>overrideVehicleMaterials(groups, priority = 0)</code></td>
+<td>输入 <code>组名 → Material</code> 字典和有限数字，返回 <code>off</code>。数值大的优先，同值后注册的优先</td>
+</tr>
+<tr>
+<td><code>getDepthInfo()</code></td>
+<td><code>{ near, far, texture }</code>。按当前相机读取，缺深度纹理时停用依赖它的效果</td>
+</tr>
+<tr>
+<td><code>registerPostPass(name, pass, priority = 0)</code></td>
+<td>返回 <code>off</code>。宿主借用后期 Pass，数字小的先执行。注销后由提供者自行释放</td>
+</tr>
+<tr>
+<td><code>getEnvironmentGroup()</code></td>
+<td>返回与车辆根分离的环境容器，供道路和配角车挂载。容器本身由 A 持有</td>
+</tr>
+<tr>
+<td><code>getVehicleAnchors()</code></td>
+<td>就绪前为 <code>null</code>。就绪后返回 <code>center</code> 及四轮的世界 Vector3 副本字典，键不存在时跳过相应标注</td>
+</tr>
+<tr>
+<td><code>projectToScreen(worldVector3)</code></td>
+<td>返回 <code>{ x, y, visible }</code>，单位为视口 CSS 像素。详见<a href="SCENE_COORDINATES.md">场景坐标</a></td>
+</tr>
+<tr>
+<td><code>onVehicleLoadProgress(fn)</code></td>
+<td>返回 <code>off</code>。回调接收 <code>{ id, progress }</code>，进度为 0 到 1。用就绪回调决定何时可写车辆</td>
+</tr>
+</tbody></table>
+<h2>可用值</h2>
+<p>七色键依次为 <code>cyan</code>、<code>olive</code>、<code>silver</code>、<code>mauve</code>、<code>pink</code>、<code>orange</code>、<code>yellow</code>。外部车衣走 UV0，sRGB，<code>flipY = false</code>。贴图、分组和输入色值见<a href="MATERIAL_MAP.md">材质表</a>。</p>
+<table>
+<thead>
+<tr>
+<th>机位分类</th>
+<th>Huayra 标识</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原 14 个全景</td>
+<td><code>side</code>、<code>frontLeft</code>、<code>frontRight</code>、<code>front</code>、<code>rear</code>、<code>rear45</code>、<code>top</code>、<code>low</code>、<code>reflection</code>、<code>dimensions</code>、<code>aerodynamics</code>、<code>radar</code>、<code>radarTop</code>、<code>radarWide</code></td>
+</tr>
+<tr>
+<td>原 6 个特写</td>
+<td><code>paint</code>、<code>carbon</code>、<code>exhaust</code>、<code>wheel</code>、<code>glass</code>、<code>headlight</code></td>
+</tr>
+<tr>
+<td>新增外部</td>
+<td><code>hood</code>、<code>paintMacro</code>、<code>taillight</code>、<code>tread</code>、<code>caliper</code>、<code>engine</code></td>
+</tr>
+<tr>
+<td>新增座舱</td>
+<td><code>cockpit</code>、<code>driver</code>、<code>passenger</code>、<code>stitching</code>、<code>steering</code>、<code>gauges</code>、<code>console</code>、<code>shifter</code>、<code>seatbelt</code>、<code>door</code>、<code>pedals</code>、<code>firstPerson</code></td>
+</tr>
+</tbody></table>
+<p><a href="API_CONTRACT.md">事件与错误</a> · <a href="INTEGRATION.md">快速启动</a> · <a href="B_HANDOFF.md">B 示例</a> · <a href="C_HANDOFF.md">C 示例</a></p>
+<h2>A22 新增方法</h2>
+<p><a href="VEHICLE_SWITCHING.md">车型读取、载入、卸载、缓存及所有事件的签名与例子</a>。表内同步规则仅适用于 A20 及之前的接口。读取车型能力用 <code>getVehicleFeatures()</code>，缺失角色返回空数组。控制当前车前等待 onVehicleReady，以后每次 onVehicleChange 重新取得车辆引用。</p>

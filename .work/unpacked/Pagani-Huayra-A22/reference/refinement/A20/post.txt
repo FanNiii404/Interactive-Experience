@@ -1,0 +1,19 @@
+{
+  ordered: [ 'first', 'middle', 'late' ],
+  partial: [ 'first', 'late' ],
+  final: [],
+  duplicate: true,
+  sizes: [
+    [ 'late', 960, 540 ],
+    [ 'first', 960, 540 ],
+    [ 'middle', 960, 540 ]
+  ],
+  depth: [
+    [ true, true, 960, 540 ],
+    [ true, true, 960, 540 ],
+    [ true, true, 960, 540 ],
+    [ true, true, 960, 540 ],
+    [ true, true, 960, 540 ]
+  ],
+  gl: 0
+}

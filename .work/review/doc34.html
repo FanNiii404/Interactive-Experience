@@ -1,0 +1,122 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>车型配置 v1</h1>
+<p><a href="../examples/vehicle-template.json">可复制 JSON 模板</a>仅演示结构，所有 <code>REPLACE</code> 名称和占位路径都要更换。正式样例为 <a href="../src/vehicle/huayra.js">huayra.js</a>。<a href="../src/vehicle/registry.js">registry.js</a> 的 <code>validateVehicleConfig(input)</code> 同步补齐默认值，复制并递归冻结结果。只使用 JSON 数据，不传 Three.js 对象、函数、循环引用、非有限数值或原型保留键。</p>
+<h2>顶层字段</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>约束、单位和默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>schemaVersion</code></td>
+<td>必填，数字 <code>1</code></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>必填，唯一。小写拉丁字母或数字组成的段，可用单个连字符或下划线分隔</td>
+</tr>
+<tr>
+<td><code>brand</code>、<code>name</code></td>
+<td>必填，非空字符串。使用核实过的品牌和车型名称</td>
+</tr>
+<tr>
+<td><code>year</code>、<code>version</code></td>
+<td>年份为 1 至 9999 的整数，版本为非空字符串。未知时分别为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>必填，项目同源的 <code>.glb</code> 或 <code>.gltf</code> 路径</td>
+</tr>
+<tr>
+<td><code>thumbnail</code></td>
+<td>同源缩略图路径。默认 <code>null</code>，C 可用文字占位</td>
+</tr>
+<tr>
+<td><code>textures</code></td>
+<td>贴图用途到相对路径的字典，默认 <code>{}</code>。供清单核对。通用车的 PBR 槽位由 glTF 自身绑定</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>有限正数，默认 1。统一缩放至米，禁止按轴拉伸</td>
+</tr>
+<tr>
+<td><code>rotation</code></td>
+<td>三个有限数，XYZ 欧拉角，弧度，默认 <code>[0,0,0]</code></td>
+</tr>
+<tr>
+<td><code>centerOffset</code></td>
+<td>自动居中和接地后再加的世界位移，米，默认 <code>[0,0,0]</code></td>
+</tr>
+<tr>
+<td><code>dimensions</code></td>
+<td><code>length</code>、<code>width</code>、<code>height</code>、<code>wheelbase</code> 各为正米数或 <code>null</code>。默认均未知。注明测量口径，避免把模型值列作厂商数据</td>
+</tr>
+<tr>
+<td><code>wheels</code></td>
+<td>默认 <code>{}</code>。填写时须同时给出 <code>frontLeft</code>、<code>frontRight</code>、<code>rearLeft</code>、<code>rearRight</code>，各为源场景中的三维点</td>
+</tr>
+<tr>
+<td><code>anchors</code></td>
+<td>标注名到源场景三维点的字典，默认 <code>{}</code>。坐标与轮心共用变换</td>
+</tr>
+<tr>
+<td><code>materials</code></td>
+<td>语义到选择器数组的字典，默认 <code>{}</code>。详见<a href="VEHICLE_ADAPTER.md">零件适配</a></td>
+</tr>
+<tr>
+<td><code>paints</code></td>
+<td>颜色键到六位 sRGB 色值的字典，例如 <code>{&quot;silver&quot;:&quot;#d9dada&quot;}</code>。默认 <code>{}</code></td>
+</tr>
+<tr>
+<td><code>wraps</code></td>
+<td>车衣键到同源图片路径的字典。默认 <code>{}</code>。只对具备车衣能力的车型装载</td>
+</tr>
+<tr>
+<td><code>camera</code></td>
+<td>默认 <code>{&quot;details&quot;:{}}</code>。共享机位由注册表自动补齐</td>
+</tr>
+<tr>
+<td><code>features</code></td>
+<td><code>paint</code>、<code>wrap</code>、<code>interior</code>、<code>doors</code>、<code>lights</code>、<code>activeAero</code> 六个布尔值，默认全关</td>
+</tr>
+<tr>
+<td><code>lod</code></td>
+<td>默认 <code>[]</code>。各项为 <code>{ &quot;distance&quot;: 正数, &quot;model&quot;: 相对路径 }</code>。当前只描述备选文件，不会自动请求第二套几何</td>
+</tr>
+<tr>
+<td><code>license</code></td>
+<td>默认 <code>{&quot;source&quot;:null,&quot;status&quot;:&quot;unverified&quot;,&quot;redistribution&quot;:null}</code>。显式填写时三项齐全。来源为文字或 <code>null</code>，状态为非空文字，再分发为布尔或 <code>null</code></td>
+</tr>
+</tbody></table>
+<p>程序内的字典是内联对象。若团队分别维护映射、机位、授权 JSON，注册前先读取并合并为上述字段。当前注册器不会自动解析文件名形式的 <code>materials</code> 或 <code>camera</code>。</p>
+<h2>路径规则</h2>
+<p>配置中的路径从 <code>public/</code> 下一级开始，例如 <code>models/pagani/huayra.glb</code>。统一使用正斜线。不能带协议、盘符、前导斜线、空路径段、<code>.</code> 或 <code>..</code> 目录段、反斜线、百分号转义、查询、片段、控制字符或首尾空白。Vite 运行时拼接部署基路径。glTF 内部引用另按模型文件所在目录解析，外部请求限同源。详见<a href="VEHICLE_IMPORT_GUIDE.md">导入流程</a>。</p>
+<h2>选择器和机位</h2>
+<pre><code class="language-json">{
+  &quot;materials&quot;: {
+    &quot;body&quot;: [{ &quot;node&quot;: &quot;Shell&quot; }, { &quot;node&quot;: &quot;Bonnet&quot; }],
+    &quot;paint&quot;: [{ &quot;node&quot;: &quot;Shell&quot;, &quot;material&quot;: &quot;Clearcoat&quot;, &quot;slot&quot;: 1 }]
+  },
+  &quot;features&quot;: { &quot;paint&quot;: true, &quot;wrap&quot;: false }
+}
+</code></pre>
+<p>以上只是字段片段。把名称换成导入后实际名称。选择器至少有 <code>node</code> 或 <code>material</code> 之一，可选 <code>slot</code> 为非负安全整数。一个对象内必须全部匹配，同一数组内结果取并集。<code>paint: true</code> 要求有非空车漆映射，<code>wrap: true</code> 必须同时声明 <code>paint: true</code>。最终可用功能由几何、材质和 UV 实测决定。只有命名或固定姿态时不能开启车门与主动翼片。</p>
+<p><code>camera.details</code> 的键为新增机位 ID，不能占用已有 20 个共享标识。以下节选自 Huayra 的实测机位。新车需独立标定。</p>
+<pre><code class="language-json">{
+  &quot;camera&quot;: {
+    &quot;details&quot;: {
+      &quot;cockpit&quot;: {
+        &quot;position&quot;: [0, 0.904, -0.32],
+        &quot;target&quot;: [0, 0.584, 0.643],
+        &quot;fov&quot;: 54,
+        &quot;near&quot;: 0.012,
+        &quot;interior&quot;: true
+      }
+    }
+  }
+}
+</code></pre>
+<p><code>position</code> 和 <code>target</code> 使用完成校正后的世界米制坐标。<code>fov</code> 为垂直角度，严格在 0 至 120 度之间。<code>near</code> 可省略，默认 0.012 米，必须大于零、小于 1 米且小于眼点至目标距离。<code>interior</code> 为可选布尔值。省略 <code>camera.presets</code> 可自动生成完整列表，手写时必须完整包含共享和新增 ID 且不得重复。共享机位名见<a href="VEHICLE_API.md">车辆接口</a>。</p>
+<h2>错误边界</h2>
+<p>配置格式错误抛 <code>TypeError</code>，消息中指出字段。注册重复或查询未知 ID 抛 <code>RangeError</code>。路径通过校验仅说明格式符合要求。文件缺失、跨源依赖、解析失败或无效轮心需要在加载测试中检查。授权字段是登记信息，未核实的素材不得公开发布。</p>

@@ -1,0 +1,10 @@
+
+> pagani-huayra-experience@1.0.0 capture
+> node scripts/capture.mjs
+
+{
+  webgl: 'WebGL 2.0 (OpenGL ES 3.0 Chromium)',
+  gpu: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)',
+  ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36'
+}
+69 browser captures. Errors: 0

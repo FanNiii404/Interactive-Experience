@@ -1,0 +1,159 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>Pagani Huayra 2014 模型审计</h1>
+<p>浏览器使用 <a href="../public/models/pagani/huayra.glb">huayra.glb</a> 和 <a href="../public/models/pagani/vehicle.json">vehicle.json</a>。源包保留在本地 <code>reference/2014-pagani-huayra(2).zip</code>，内部路径为 <code>source/FINAL_MODEL_14.zip → FINAL_MODEL_14.fbx</code>。本次完全沿用用户提供的几何。模型保持原有的前、后四片主动翼板抬起姿态。</p>
+<h2>数量与层级</h2>
+<p>用 <a href="../scripts/model-source.py">FBX 二进制检查脚本</a> 直接读取控制点和多边形结束索引，并与 Blender 5.2.2 LTS 的导入结果交叉核对。逐对象统计、原始材质名称、贴图像素尺寸、坐标范围、父子关系、修正记录和文件指纹均见 <a href="model-data.json">model-data.json</a>。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th align="right">源 FBX</th>
+<th align="right">浏览器副本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>格式</td>
+<td align="right">Kaydara Binary FBX 7700</td>
+<td align="right">glTF 2.0 GLB，EXT_meshopt_compression</td>
+</tr>
+<tr>
+<td>文件字节数</td>
+<td align="right">7,353,296</td>
+<td align="right">3,954,788</td>
+</tr>
+<tr>
+<td>Mesh</td>
+<td align="right">39 个节点，27 个带面</td>
+<td align="right">24 个静态 Mesh，各 1 个 primitive</td>
+</tr>
+<tr>
+<td>顶点</td>
+<td align="right">144,906 个控制点</td>
+<td align="right">147,656 个索引顶点</td>
+</tr>
+<tr>
+<td>原始多边形</td>
+<td align="right">160,204</td>
+<td align="right">全部三角化</td>
+</tr>
+<tr>
+<td>三角形</td>
+<td align="right">160,442</td>
+<td align="right">160,438</td>
+</tr>
+<tr>
+<td>材质</td>
+<td align="right">20</td>
+<td align="right">24</td>
+</tr>
+<tr>
+<td>纹理</td>
+<td align="right">20 个引用，18 个唯一 PNG</td>
+<td align="right">材质与贴图由 JS 加载，GLB 无嵌入图片</td>
+</tr>
+</tbody></table>
+<p>源文件另含 6 个 LimbNode。Blender 将其表示为 1 个 Armature 和 6 根骨骼。13 个车身及灯组对象直接位于场景根，车轮、停车卡钳、行车卡钳及标记分布在 Armature 下。其中 12 个 Mesh 节点仅有父子变换。Blender 对 6 个 Short 类型的自定义属性提示不支持，网格统计与 FBX 直接解析一致。没有导入可播放的动作、形态键或独立翼板骨骼，未推断关闭角度。</p>
+<p>优化副本烘焙静态世界变换，合并同材质几何，保留车漆接缝、分离法线、UV 岛与次级 UV。按法线、UV、遮蔽属性分裂顶点，所以 GPU 顶点数可高于原始控制点数。未启用减面。去掉的 4 面均退化为零面积，来自车牌与安全带各 2 面。车轮共用一个原始图集，按轮轴半径和 UV 区域拆出轮胎、制动盘。另从 Coloured 分出排气金属外壁和镜片，共增加 4 种材质。</p>
+<p>同属性的未压缩 GLB 为 6,644,980 字节，Meshopt 节省 40.5%。未对位置、UV 和法线执行有损量化。全车 21 组非玻璃几何通过 <a href="../scripts/material_ao.py">material_ao.py</a> 离线计算顶点环境遮蔽，以归一化 RGBA8 的 COLOR_0 保存，Alpha 恒为 1。每个顶点使用朝向所在半球的确定性采样方向，最大探测距离 0.62 m。遮蔽不随部件运动更新。玻璃及透明灯罩不写这层数据。</p>
+<h2>尺寸、比例与姿态</h2>
+<p>Blender 默认导入后的纵向跨度约为 0.0461 m。按整车与轮胎共同尺度统一乘 100，避免单轴拉伸。将 Blender 世界坐标映射为 <code>(X, Z, -Y)</code>，绕新 X 轴整体旋转 −0.040493° 校正前后轮最低点的高度差，再以整车外包盒的中心投影归零。实测值来自模型，不能用作厂家技术规格。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th align="right">米</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长 × 宽 × 高，含镜片与外壳</td>
+<td align="right">4.607859 × 2.384414 × 1.151538</td>
+</tr>
+<tr>
+<td>车身主漆面最大横向跨度</td>
+<td align="right">2.029216</td>
+</tr>
+<tr>
+<td>前轮轴心</td>
+<td align="right">(±0.830000, 0.332921, 1.261569)</td>
+</tr>
+<tr>
+<td>后轮轴心</td>
+<td align="right">(±0.840000, 0.355948, −1.530447)</td>
+</tr>
+<tr>
+<td>轴距，取轮心 Z 差</td>
+<td align="right">2.792017</td>
+</tr>
+</tbody></table>
+<p>+X 为驾驶员左侧，+Y 向上，+Z 指向前车头。解码后检查四轮胎最低点，左前、右前、左后在数值精度内为 0，右后距地面约 0.0022 mm。没有整体悬空或用地板切掉轮胎。四轮的轴心取自原模型的轮组变换，未按包围盒猜测。</p>
+<h2>部件定位</h2>
+<p>下表使用 GLB 节点名。原文件以材质组织，多组共用几何的零件不能直接按名称单独动画。若要做轮圈转动、车门开启或翼板驱动，需要从源文件重新划分活动对象、确认转轴并更新静态遮蔽。</p>
+<table>
+<thead>
+<tr>
+<th>部件</th>
+<th>可核对的几何与边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>车身外壳、前后保险杠</td>
+<td>Paint、C2、Carbon1、Grille1A、Coloured，主漆面 6,440 面，C2 侧边窄条 407 面。前后杠与外壳共用网格</td>
+</tr>
+<tr>
+<td>前舱盖、后发动机盖、车门</td>
+<td>Paint 的前后左右面板与 Carbon1 内外结构，后舱中部有 Window 透明件。前后活动翼板随原车身输出</td>
+</tr>
+<tr>
+<td>后视镜</td>
+<td>Carbon1 支架和外壳、BadgeA 标记、Coloured_Mirror 两块镜片合计 44 面</td>
+</tr>
+<tr>
+<td>挡风玻璃、侧窗、后部玻璃</td>
+<td>外侧 Window 与源 WindowInside 合并为 Window 共 692 面，保留朝向</td>
+</tr>
+<tr>
+<td>前大灯、尾灯</td>
+<td>LightA 892 面、Light_glass 848 面、red_glass 624 面。发光面与透明罩分开，保留双色灯组和 UV1</td>
+</tr>
+<tr>
+<td>轮毂、轮胎、刹车盘</td>
+<td>Wheel1D_3D_3DWheel1D 及其 _Tyre、_Disc 后缀。四轮合计分别 15,924、3,120、480 面。胎壁文字、胎纹和盘面开孔依赖原贴图</td>
+</tr>
+<tr>
+<td>刹车卡钳</td>
+<td>CalliperGloss、Caliper_Color、CalliperBadgeA 包括四个行车卡钳及两后轮的停车卡钳结构</td>
+</tr>
+<tr>
+<td>排气管</td>
+<td>Coloured_Exhaust 为四根尾管的金属外壁，816 面。深色内管保留在 Coloured，与 EngineA 和 Carbon1 邻接</td>
+</tr>
+<tr>
+<td>碳纤维零件</td>
+<td>Carbon1 共 39,993 面，覆盖车身中段、底部、镜壳、舱内饰板等位置。属于独立材质</td>
+</tr>
+<tr>
+<td>座椅、方向盘、仪表盘、中控台</td>
+<td>InteriorA、int_Color、int_Color_2 共 45,115 面，另有 Carbon1 与 Coloured 的扶手、轮缘及装饰。实测可见双座、仪表指针、出风口、换挡机构、实体按键与安全带扣</td>
+</tr>
+</tbody></table>
+<h3>座舱核对</h3>
+<p>下图在 Chromium 中加载优化后的 GLB 与项目贴图，临时将审计视点放在座舱内，使用中性检查灯光。它用于确认仪表、方向盘和中控结构，不参与网页渲染。仪表字符与屏幕图案已烘焙在原图集，未发现独立可驱动的仪表动画或逐针缝线零件。</p>
+<p><img src="model-cockpit.png" alt="内饰模型核对，方向盘、仪表与中控"></p>
+<h2>UV、材质与纹理</h2>
+<ul>
+<li>27 个带面网格中 26 个有 UV0，覆盖 160,019 个源三角形。Base 的 423 面没有 UV，使用纯色底材。Interior 和 LightEmissive 另有 uvSet，导出为 TEXCOORD_1。</li>
+<li>源 UV0 的三角形中，48,734 个 UV 行列式绝对值小于 1e−12。主要集中在 Engine、Interior、Coloured 的单色取样区和玻璃、轮圈小面。这些位置可取图集中固定颜色，不宜假定支持连续贴花。主漆面的 6,847 面和发光网格两套 UV 均无此类退化。碳纤维 UV 超出 0–1，使用重复采样。</li>
+<li>源 20 个材质槽全部有名称和面引用，18 个唯一纹理文件全部存在。内部 ZIP 有 47 个 PNG，外层另有 21 个同用途 PNG。运行时取内部 ZIP，避免混合不同版本。逐图尺寸见 <a href="model-data.json">textures 字段</a>，应用关系见 <a href="MATERIAL_MAP.md">MATERIAL_MAP.md</a>。</li>
+<li>内饰、车标、引擎与车轮主色图为 800×800，车牌 512×256，灯组色图 256×256、发光图 128×128，内饰发光图 512×512，碳纤维色图 128×128、法线 256×256，格栅色图 100×50、法线 64×32。车身细节与近距离文字受源图集分辨率限制。</li>
+</ul>
+<h2>法线、重合与相交</h2>
+<p>27 个可见源网格均带分离法线。导出时按逆转置矩阵变换法线，并检查负行列式。源数据有 12 个零长度角法线，均随前述 4 个退化面移除。以几何叉积与三角面平均角法线点积低于 −1e−12 为筛查条件，最初有 908 个可疑面。其中 polySurface318 和 polySurface341 的 492 面属整块镜像卡钳绕序颠倒，已修正。polySurface292、polySurface293 的标志面也已调至朝外。余下 416 个局部方向差异分散在平滑转角和薄片，未批量翻转。车漆与玻璃无该类警报。运行时法线长度最大误差约 4.85×10⁻⁸，此检查只核对单位长度。</p>
+<p>对 24 个材质组做两两 BVH 相交筛查，56 对存在相交记录。相邻接缝和嵌入式装配也会命中。轮胎仅与轮圈相交，没有与漆面、碳纤维或底板相交。卡钳与刹车盘、玻璃与框架、舱内板与外壳等处有接触。按同组内三顶点坐标完全相同且忽略绕序检查，Coloured 有 12 个重复面，Carbon1 有 4 个，EngineA 有 1 个。保留了可能属于双面薄片或重叠装饰的面，没有自动焊接或重造接缝。结果为静态视觉模型审计，无法排除所有隐藏交叠，也未验证运动时的机械间隙。</p>
+<h2>重建与验证</h2>
+<p>日常运行使用已交付 GLB。只有重新转换才需要在项目根目录放置上述原始压缩包并安装 Blender。执行重建会覆盖导出副本和对应审计数据。最后一条命令根据 GLB 重新生成地面接触遮蔽。</p>
+<pre><code class="language-sh">npm ci
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P scripts/model.py
+python3 scripts/model-source.py
+node scripts/model-check.mjs
+node scripts/contact.mjs
+</code></pre>
+<p>实测通过 FBX 直接解析和 GLTFLoader 配合 MeshoptDecoder 的二次解码检查。后者校验哈希、每组索引边界、顶点属性、单位法线、遮蔽通道、包围盒和四轮最低点。原始外层压缩包 SHA-256 为 <code>b77fd02ec70c3a85113fc7f418111775e95dc0d21aefe7a5e79bda4f5404a300</code>。</p>

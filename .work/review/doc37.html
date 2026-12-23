@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>A22 · 车型与兼容性测试</h1>
+<p><a href="../reference/refinement/A22/switch.json">原始切换记录</a> · <a href="../reference/refinement/A22/visual-regression.json">71 组回归</a> · <a href="../reference/refinement/A22/metrics.md">A 实测</a> · <a href="../reference/refinement/A22/simulated.md">A+B+C 模拟计时</a></p>
+<p>默认列表只有一辆真实 Huayra。开发测试页拦截本地 glTF 请求提供几何夹具，没有写入生产资源或正式注册表。报告中的长、高指测试尺寸，不是其他车型。</p>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原车初始与回切</td>
+<td>页面宽占比两次均 65.0526%。相同主相机、渲染器及场景。<a href="../reference/refinement/A22/huayra-returned.png">回切实拍</a></td>
+</tr>
+<tr>
+<td><a href="../reference/refinement/A22/fixture-long.png">长 6.4 米夹具</a></td>
+<td>宽占比 65%。两块可换色槽、车衣、灯光与前挡角色，双预载至首次激活仅请求一次</td>
+</tr>
+<tr>
+<td><a href="../reference/refinement/A22/fixture-tall.png">高 2.65 米夹具</a></td>
+<td>高占比 51.97%，以高度限制画幅。缺漆、车衣、灯与座舱时禁用，B 停止旧玻璃更新，C 从当前锚点投影</td>
+</tr>
+<tr>
+<td><a href="../reference/refinement/A22/fixture-wrap-after-rollback.png">失败回滚</a></td>
+<td>空场景加载失败保留原根、相机、玻璃效果与当时车衣，失败前后采样像素均差 0，相机差 0</td>
+</tr>
+<tr>
+<td>快速选择</td>
+<td>人为延迟的请求晚于最新车型完成，拒绝为 AbortError，没有覆盖当前选择</td>
+</tr>
+<tr>
+<td>缓存和回收</td>
+<td>活动车拒绝卸载，空闲限制 1，显式卸载后重复操作返回 false。三次回切模拟 B/C 时几何、纹理、程序分别稳定 28/31/25。注销示例后 28/31/24，销毁后 0/0/0。首次跨车会缓存额外的地板着色器变体</td>
+</tr>
+<tr>
+<td>视觉一致性</td>
+<td>A22 首轮通用地板变换使 10 组图中的极少像素出现至多 2/255 差异。默认车恢复原着色器地面坐标路径后重拍，71 项逐字节 SHA-256 及解码 RGB 均与 A21 一致。复用 A21 文件，无重复大图</td>
+</tr>
+<tr>
+<td>已知范围</td>
+<td>通用材质逻辑对合成槽和自带材质实测。未用第二辆独立实车验证设计、贴图和轻量化策略。真实 B/C、Windows 与移动端仍须另验</td>
+</tr>
+</tbody></table>
+<h2>重跑</h2>
+<p>先运行 <code>npm ci</code>、<code>npm test</code>、<code>node scripts/camera-check.mjs</code>、<code>node scripts/details-check.mjs hardware bay</code> 和 <code>node scripts/assets-check.mjs</code>。启动开发服后，另开终端执行以下命令。切换脚本会写入 A22 测试证据，请在独立副本复测。</p>
+<pre><code class="language-sh">npm run test:browser
+node scripts/integration-check.mjs
+node scripts/override-check.mjs
+node scripts/post-check.mjs
+node scripts/vehicle-switch-check.mjs
+</code></pre>
+<p>执行 <code>npm run build</code> 和 <code>npm run preview</code> 后，在另一个终端按顺序执行。需要 ffmpeg。</p>
+<pre><code class="language-sh">OUT=.work/visual COMPARE=reference/refinement/A21 node scripts/views-delivery.mjs
+OUT=.work/metrics.json node scripts/measure-performance.mjs
+node scripts/performance-report.mjs .work/metrics.json
+</code></pre>
+<p>模拟计时将 dist 与 examples 合并到临时目录并通过本机 4185 提供。保持生产文件不变。环境变量设置见 <a href="INTEGRATION_TESTS.md">接入测试</a>。</p>

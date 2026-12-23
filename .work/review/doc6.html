@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>B 接入指南</h1>
+<p>B 负责光轨、等高线、气流、透视、轮廓、雷达和粒子。计划分支为 <code>feature/effects</code>。先检查 <code>git status</code>、<code>git branch -a</code> 与 <code>git remote -v</code>，不要覆盖 A、C 的工作。使用完整仓库，保留 <code>public</code> 资产。Node 24 下在根目录执行 <code>npm ci</code> 和 <code>npm run dev</code>，浏览器打开终端输出的开发地址，默认 <a href="http://127.0.0.1:5173/">5173</a>。</p>
+<h2>先运行玻璃覆盖示例</h2>
+<p>在开发页面控制台执行以下代码。<a href="../examples/b.js">examples/b.js</a> 只克隆玻璃材质、覆盖基础组并统计共享时钟更新。正式业务保持独立目录，不需要复制宿主。</p>
+<pre><code class="language-js">const api = window.pagani
+const { createB } = await import(&#39;/examples/b.js&#39;)
+const b = createB()
+const stopB = api.registerEffect(&#39;mock-b&#39;, b)
+</code></pre>
+<p>车辆显示后检查 <code>b.frames</code> 递增。执行 <code>stopB()</code>，玻璃应恢复，记录值不再增长。再次执行 <code>stopB()</code> 不会重复释放。整页 <code>api.dispose()</code> 由宿主负责。</p>
+<h2>获取表面与范围</h2>
+<p><code>init(api)</code> 可以早于 GLB 完成。先订阅 <code>onVehicleReady</code>，在回调里捕获当前数据。<code>update(dt)</code> 使用秒，累计相位用 <code>getElapsedTime()</code>。两者由 A 驱动，禁止自行启动帧循环、渲染或修改相机。</p>
+<table>
+<thead>
+<tr>
+<th>需要</th>
+<th>读取与缺失处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>车辆根、表面</td>
+<td><code>getVehicle()</code> 和 <code>getVehicleMeshes()</code>。按需要过滤 <code>visible</code> 与 <code>userData.detail</code>，跳过缺位置属性的网格</td>
+</tr>
+<tr>
+<td>外包和轮心</td>
+<td><code>getVehicleBounds()</code> 与 <code>getWheelPositions()</code> 都给副本。按长宽高和车轮位置确定光轨、气流、雷达及粒子范围。缺轮心时关闭依赖轮轴的效果</td>
+</tr>
+<tr>
+<td>基础用途</td>
+<td><code>getOriginalMaterial(mesh)</code> 的 <code>userData.group</code>。多槽材质按槽遍历。<code>getVehicleMaterials()</code> 返回基础分组，常用 <code>paint</code>、<code>carbon</code>、<code>glass</code>、<code>lights</code>。缺组时跳过对应覆盖</td>
+</tr>
+<tr>
+<td>相机与深度</td>
+<td><code>getCamera()</code> 只读。<code>getDepthInfo()</code> 返回当前 <code>near</code>、<code>far</code> 和借用深度纹理。纹理不可用时关闭深度相关分支</td>
+</tr>
+<tr>
+<td>场景与更新</td>
+<td>特效挂到 <code>getScene()</code> 下自己的组。普通图层为 0，图层 1 留给车身倒影。单独使用 <code>registerUpdate(fn)</code> 时记住注销，避免与同一模块的 <code>update</code> 重复</td>
+</tr>
+</tbody></table>
+<p>表面顶点属于网格局部空间。用 <code>mesh.localToWorld(local.clone())</code> 或当前 <code>matrixWorld</code> 转到世界空间，单位为米，地面 Y=0，车头 +Z，左侧 +X。外包盒包含镜子，不要以包围盒面替代真实漆面。采样时保留索引、法线及多材质组的绘制范围，避免硬编码节点序号。<a href="SCENE_COORDINATES.md">坐标与投影</a></p>
+<h2>覆盖和恢复</h2>
+<p><code>api.overrideVehicleMaterials({ glass: replacement }, 10)</code> 返回释放函数。组值是 B 提供的材质实例。每个槽优先采用数字最大的有效覆盖，同值取最新注册者。撤销上层后自动回到下一层或 A 持有的基础材质。不要把挂载时拍下的颜色、车衣或灯光快照写回车辆。A 在覆盖期间仍可切色、换车衣与切灯，退出透视后应直接看到最新状态。</p>
+<p>替换项由 B 持有。按“撤销覆盖、移除自有对象、释放自有几何和材质”执行。克隆材质可能共享 A 的贴图，禁止遍历并销毁这些贴图。要读取车灯开关使用 <code>getLightsEnabled()</code>，临时视觉遮罩用覆盖层处理。</p>
+<h2>深度与后期</h2>
+<p><code>registerPostPass(name, pass, priority = 0)</code> 接收具备 <code>render</code>、<code>setSize</code> 的 Three.js 兼容 Pass。插入位置在场景 RenderPass 之后、最终 OutputPass 之前。优先级小的先执行，同值按注册顺序。注册名唯一。宿主负责调整尺寸与调用，注销后 B 负责 <code>pass.dispose?.()</code>。保持中间结果在线性空间，最终显示转换由 A 统一处理。</p>
+<p>依赖场景深度时在 Pass 的 <code>render</code> 内重新读取 <code>api.getDepthInfo()</code>，不要跨帧缓存渲染目标。透视深度需结合当前近远裁剪面解读，后处理交换缓冲、画布缩放和座舱变焦均可能改变读数。透明表面未必写入深度，不能以深度纹理断言透视玻璃后的可见性。</p>
+<h2>自检</h2>
+<p>开发服运行时在第二终端执行 <code>npm test</code>、<code>node scripts/override-check.mjs</code>、<code>node scripts/post-check.mjs</code> 和 <code>node scripts/integration-check.mjs</code>。首次缺少测试浏览器时执行 <code>npx playwright install chromium</code>。检查重复挂载、同优先级覆盖、覆盖期间切色换衣、反复注销、加载中退出及销毁后资源计数。测试中的 B/C 是模拟模块。正式负载和移动端表现需另外验证。</p>
+<p><a href="INTEGRATION_TESTS.md">联调测试记录</a> · <a href="VEHICLE_API.md">完整接口</a> · <a href="API_CONTRACT.md">事件与错误</a> · <a href="MATERIAL_MAP.md">材质组</a> · <a href="TEAM_ROLES.md">协作归属</a></p>
+<h2>换车后重新绑定</h2>
+<p><a href="../examples/b.js">示例 B</a> 以 root 身份去重。onVehicleReady 首次绑定，之后监听 onVehicleChange。先撤销借出的覆盖、移除本模块产生的几何、取消旧粒子采样，再读新车。旧车释放后不得继续读其 geometry。effect.dispose 还应注销这两个监听。</p>
+<ul>
+<li>光轨、等高线、流线、透视与雷达位置取自当前包围盒、语义槽、世界变换和轮心。缺少轮心时关闭依赖轮轴的效果。缺少独立挡风或门板语义时不按节点序号猜测。</li>
+<li>必须在当前车上重新申请 overrideVehicleMaterials。getVehiclePartByRole 返回槽引用。透视覆盖中的源材质用 getOriginalMaterial，遇数组再取 materialIndex。支持组级覆盖，合批材质没有自动拆分能力。</li>
+<li>切换失败时旧效果继续，AbortError 表示该请求已被取代。请按 <a href="VEHICLE_SWITCHING.md">完整时序</a> 处理，复测命令为 <code>node scripts/vehicle-switch-check.mjs</code>。夹具不等价于第二辆真实车。</li>
+</ul>

@@ -1,0 +1,81 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>Pagani Huayra Interactive Experience</h1>
+<p>A 项目交付版。主车来自用户提供的 2014 Huayra FBX，运行时用 Three.js 和 WebGL 2 实时绘制。打开页面后拖动旋转，滚轮缩放。默认青蓝漆、左向侧视、候选棚灯 A。页面仅有车与摄影棚，导航、色板、章节按钮、特效和配角场景留给 B、C。</p>
+<p><a href="docs/DELIVERY_A22.md">A22 交付报告</a> · <a href="reference/refinement/A21/index.html">实拍滑动对照</a> · <a href="docs/RESUME.md">接手进度</a></p>
+<p><img src="reference/refinement/A22/frontLeft.png" alt="Pagani Huayra 左前机位"></p>
+<h2>启动</h2>
+<p>本机服务仍在运行时可直接打开 <a href="http://127.0.0.1:4173/">生产预览</a>。交接包内附已构建的 dist。在安装了 Python 3 的 Mac 上解压后双击「启动预览.command」可自动选用空闲端口并打开本地网页，关闭终端即可停服。也可在项目根目录运行以下命令，无需重新构建。</p>
+<pre><code class="language-sh">python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
+</code></pre>
+<p>开发环境使用 Node 24.18.1 和 npm 11.16.0，版本见 package-lock.json。</p>
+<pre><code class="language-sh">npm ci
+npm run dev
+</code></pre>
+<p>访问终端输出的本地地址。需要支持 WebGL 2 及半浮点渲染目标的浏览器。模型、贴图、HDR 和解码器均随项目提供。直接双击 index.html 会受到浏览器模块与跨源加载限制。</p>
+<h2>试用接口</h2>
+<p>加载后可在浏览器控制台逐句运行，或从入口导入 api。选色、车衣和章节由公开接口驱动，下面各行是独立示例。</p>
+<pre><code class="language-js">window.pagani.setCameraPreset(&#39;frontLeft&#39;)
+window.pagani.setCarColor(&#39;orange&#39;)
+window.pagani.setWrap(&#39;wrap1&#39;)
+window.pagani.setWrap(null)
+window.pagani.setLook(&#39;B&#39;)
+window.pagani.setChapter(&#39;dimensions&#39;)
+window.pagani.setCameraPreset(&#39;radarTop&#39;)
+</code></pre>
+<h2>交接索引</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>入口与结构</td>
+<td><a href="src/main.js">源码</a> · <a href="docs/PROJECT_STRUCTURE.md">目录</a> · <a href="docs/INTEGRATION.md">接入指南</a> · <a href="docs/VEHICLE_API.md">API</a></td>
+</tr>
+<tr>
+<td>几何和材质</td>
+<td><a href="public/models/pagani/huayra.glb">优化 GLB</a> · <a href="docs/MODEL_AUDIT.md">模型审计</a> · <a href="docs/MATERIAL_MAP.md">贴图与材质</a> · <a href="docs/SCENE_COORDINATES.md">坐标</a></td>
+</tr>
+<tr>
+<td>镜头与灯光</td>
+<td><a href="docs/CAMERA.md">20 个机位</a> · <a href="docs/LIGHTING.md">灯光与节奏</a> · <a href="reference/candidates.jpg">三套候选</a></td>
+</tr>
+<tr>
+<td>视觉验收</td>
+<td><a href="reference/screenshots/">高清机位</a> · <a href="reference/colorways.jpg">七色和两款车衣</a> · <a href="reference/comparison/README.md">并排核对</a> · <a href="docs/DIFFERENCES.md">差异清单</a></td>
+</tr>
+<tr>
+<td>测试</td>
+<td><a href="docs/INTERACTIONS.md">交互</a> · <a href="docs/PERFORMANCE.md">性能</a> · <a href="reference/captures.json">截图记录</a></td>
+</tr>
+</tbody></table>
+<p>GLB 保存几何、法线、UV、遮蔽与材质槽。完整外观需要使用配套的 src/materials、public/textures 和棚灯。将 GLB 单独拖入通用查看器不会得到网页的最终材质。原始 ZIP 和 MP4 只在本地 reference 中保留，不随交接包和站点分发。</p>
+<h2>原基线复验（重新生成图片会覆盖原记录，请用副本）</h2>
+<pre><code class="language-sh">npm test
+npm run build
+npm run preview
+# 在另一个终端，按顺序运行
+URL=http://127.0.0.1:4173/ npm run test:browser
+npm run benchmark
+node scripts/gpu.mjs
+npm run capture
+npm run compare
+</code></pre>
+<p>浏览器复测需要与锁文件配套的 Playwright Chromium。对照图脚本还需要 ffmpeg。现有帧已附在 reference/frames 内。如需重提取，在原片放入 reference 后执行 <code>sh scripts/frames.sh reference/*.mp4</code>。模型离线转换见审计报告。</p>
+<h2>A7–A20 精修接入</h2>
+<p>原始 24 个网格保留，运行时叠加四组局部细节，近距离显示。新增 18 个机位和三种棚光。历史截图、性能和网格数以对应提交为准。操作示例在浏览器控制台执行。</p>
+<pre><code class="language-js">const p = window.pagani
+p.onVehicleReady(() =&gt; {
+  p.setQuality(&#39;high&#39;)
+  p.setLook(&#39;balanced&#39;)
+  p.setCameraPreset(&#39;cockpit&#39;, .95)
+})
+// 返回用 p.setCameraPreset(&#39;side&#39;)，恢复旧棚灯用 p.setLook(&#39;A&#39;)
+</code></pre>
+<p><a href="AGENTS.md">运行与测试</a> · <a href="docs/API_CONTRACT.md">兼容协议</a> · <a href="docs/B_HANDOFF.md">B 接入</a> · <a href="docs/C_HANDOFF.md">C 接入</a> · <a href="docs/PERFORMANCE.md">性能</a> · <a href="docs/KNOWN_ISSUES.md">已知限制</a> · <a href="docs/RESUME.md">续跑</a></p>
+<h2>实拍与比对</h2>
+<p>解压后可直接打开 <a href="reference/refinement/A21/index.html">交互式对照图册</a>。<a href="reference/refinement/A21/views.jpg">三十个标准角度</a>、<a href="reference/refinement/A21/options.jpg">七色、车衣和棚灯</a>、<a href="docs/VISUAL_ACCEPTANCE.md">分项差异</a>与<a href="reference/refinement/A21/README.md">视频对照</a>均来自本地实时渲染。</p>
+<h2>A22 · 多车型</h2>
+<p>默认只有 2014 Pagani Huayra。浏览器就绪后通过 <code>pagani.getVehicleList()</code> 查看配置，<code>pagani.getVehicleFeatures()</code> 查看当前车实际能力。扩展沿用当前引擎、摄影棚与控制器。新增资源不需要修改以往车型。</p>
+<p><a href="docs/DELIVERY_A22.md">交付报告</a> · <a href="docs/MULTI_VEHICLE_ARCHITECTURE.md">架构图</a> · <a href="docs/ADD_NEW_VEHICLE.md">新增车型</a> · <a href="docs/VEHICLE_SWITCHING.md">切换和回滚</a> · <a href="docs/VEHICLE_TEST_REPORT.md">联调测试</a></p>

@@ -1,0 +1,379 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>A8 · Huayra 模型尺寸与定位</h1>
+<p>以下均为<a href="../public/models/pagani/huayra.glb">原有部署 GLB</a> 的静态测量。单位为米，坐标及包围盒跨度按 X、Y、Z 排列，左侧 +X，向上 +Y，车头 +Z。实车规格应另查厂商资料，尤其不能用带外镜的宽度替代厂家车宽。完整边界及资产 SHA-256 见 <a href="model-measurements.json">JSON</a>。</p>
+<h2>外包尺寸</h2>
+<table>
+<thead>
+<tr>
+<th>测项</th>
+<th align="right">模型值 m</th>
+<th>测量依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全长</td>
+<td align="right">4.607859</td>
+<td>最前端与最后端 Z 差，包含前唇、车牌</td>
+</tr>
+<tr>
+<td>含镜宽</td>
+<td align="right">2.384414</td>
+<td>全部顶点 X 跨度</td>
+</tr>
+<tr>
+<td>去镜宽，含轮胎</td>
+<td align="right">2.044988</td>
+<td>以空间区域排除外镜总成后求 X 跨度</td>
+</tr>
+<tr>
+<td>去镜、去轮组宽</td>
+<td align="right">2.029216</td>
+<td>再排除轮圈、轮胎、盘及卡钳</td>
+</tr>
+<tr>
+<td>主漆面宽</td>
+<td align="right">2.029216</td>
+<td>仅 Paint 节点 X 跨度</td>
+</tr>
+<tr>
+<td>高度</td>
+<td align="right">1.151538</td>
+<td>最高点与轮胎最低点 Y 差</td>
+</tr>
+<tr>
+<td>轴距</td>
+<td align="right">2.792017</td>
+<td>左右轮心平均 Z，前轴减后轴</td>
+</tr>
+<tr>
+<td>前悬</td>
+<td align="right">1.042360</td>
+<td>最前端 Z 减前轴 Z</td>
+</tr>
+<tr>
+<td>后悬</td>
+<td align="right">0.773482</td>
+<td>后轴 Z 减最后端 Z</td>
+</tr>
+<tr>
+<td>前 / 后轮距</td>
+<td align="right">1.660000 / 1.680000</td>
+<td>各轴左右轮心 X 差</td>
+</tr>
+<tr>
+<td>静态非轮组最低点</td>
+<td align="right">0.056296</td>
+<td>Carbon1 的最低顶点距 Y=0，包含前唇与底板，不代表实车离地间隙</td>
+</tr>
+</tbody></table>
+<h2>车轮</h2>
+<table>
+<thead>
+<tr>
+<th>车轮</th>
+<th>轮心 XYZ</th>
+<th align="right">胎宽</th>
+<th align="right">胎高</th>
+<th align="right">轮圈外高</th>
+<th align="right">盘外高</th>
+<th align="right">最低点 mm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>frontLeft</td>
+<td>0.8300, 0.3329, 1.2616</td>
+<td align="right">0.291152</td>
+<td align="right">0.665675</td>
+<td align="right">0.540485</td>
+<td align="right">0.380710</td>
+<td align="right">0.0000</td>
+</tr>
+<tr>
+<td>frontRight</td>
+<td>-0.8300, 0.3329, 1.2616</td>
+<td align="right">0.291152</td>
+<td align="right">0.665675</td>
+<td align="right">0.540836</td>
+<td align="right">0.380710</td>
+<td align="right">0.0000</td>
+</tr>
+<tr>
+<td>rearLeft</td>
+<td>0.8400, 0.3559, -1.5304</td>
+<td align="right">0.363519</td>
+<td align="right">0.711627</td>
+<td align="right">0.567018</td>
+<td align="right">0.380533</td>
+<td align="right">0.0000</td>
+</tr>
+<tr>
+<td>rearRight</td>
+<td>-0.8400, 0.3559, -1.5304</td>
+<td align="right">0.363519</td>
+<td align="right">0.711623</td>
+<td align="right">0.565941</td>
+<td align="right">0.380530</td>
+<td align="right">0.0022</td>
+</tr>
+</tbody></table>
+<p>轮心取自 <a href="../public/models/pagani/vehicle.json">FBX 轮轴变换导出值</a>。轮胎、轮圈和刹车盘分别按语义节点与 X、Z 象限分组，胎宽取 X 跨度，外高取 Y 跨度。轮胎包围盒中心与轴心的差值另存于 centerOffset。轮圈边缘、胎肩和多边形近似使外高与标称轮辋直径不同，不能反推出轮胎规格或真实受载挠度。</p>
+<h2>车体和座舱检查点</h2>
+<p>以下中心是选中表面连通块的合并包围盒中心，仅用于定位。前挡、侧窗和后舱盖透窗计入内外层，双踏板面为两块踏板合并值。座椅主垫和头枕分别测量，不代表座椅基准 H 点。翼板仍保持模型原始抬起姿态，中心不等于转轴。</p>
+<table>
+<thead>
+<tr>
+<th>表面</th>
+<th>节点</th>
+<th align="right">块数</th>
+<th align="right">三角面</th>
+<th>中心 XYZ</th>
+<th>跨度 XYZ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>左座主垫和靠背</td>
+<td>int_Color</td>
+<td align="right">1</td>
+<td align="right">670</td>
+<td>0.3228, 0.4565, 0.1124</td>
+<td>0.4121, 0.6088, 0.8431</td>
+</tr>
+<tr>
+<td>左头枕</td>
+<td>int_Color_2</td>
+<td align="right">1</td>
+<td align="right">286</td>
+<td>0.3228, 0.8677, -0.3230</td>
+<td>0.2197, 0.2228, 0.1241</td>
+</tr>
+<tr>
+<td>左车门漆面</td>
+<td>Paint</td>
+<td align="right">1</td>
+<td align="right">576</td>
+<td>0.7857, 0.4999, 0.3346</td>
+<td>0.3615, 0.7760, 1.4300</td>
+</tr>
+<tr>
+<td>左门板上饰面</td>
+<td>int_Color_2</td>
+<td align="right">1</td>
+<td align="right">714</td>
+<td>0.6950, 0.6262, 0.3152</td>
+<td>0.1615, 0.2931, 0.9552</td>
+</tr>
+<tr>
+<td>左外镜镜片</td>
+<td>Coloured_Mirror</td>
+<td align="right">1</td>
+<td align="right">22</td>
+<td>1.0617, 0.9149, 1.0883</td>
+<td>0.2536, 0.0948, 0.1196</td>
+</tr>
+<tr>
+<td>左侧窗</td>
+<td>Window</td>
+<td align="right">2</td>
+<td align="right">57</td>
+<td>0.5834, 0.9266, 0.2186</td>
+<td>0.1996, 0.3093, 0.9752</td>
+</tr>
+<tr>
+<td>左车顶玻璃</td>
+<td>Window</td>
+<td align="right">1</td>
+<td align="right">104</td>
+<td>0.2772, 1.1169, 0.0744</td>
+<td>0.2914, 0.0627, 0.5603</td>
+</tr>
+<tr>
+<td>左前翼板漆面</td>
+<td>Paint</td>
+<td align="right">1</td>
+<td align="right">104</td>
+<td>0.3260, 0.5559, 1.9964</td>
+<td>0.4506, 0.2163, 0.3735</td>
+</tr>
+<tr>
+<td>左后翼板漆面</td>
+<td>Paint</td>
+<td align="right">1</td>
+<td align="right">158</td>
+<td>0.3674, 0.8280, -2.0297</td>
+<td>0.4041, 0.1333, 0.2724</td>
+</tr>
+<tr>
+<td>左后三灯红罩</td>
+<td>red_glass</td>
+<td align="right">3</td>
+<td align="right">288</td>
+<td>0.7684, 0.7611, -2.0690</td>
+<td>0.2229, 0.2149, 0.0974</td>
+</tr>
+<tr>
+<td>左安全带织带</td>
+<td>Coloured</td>
+<td align="right">1</td>
+<td align="right">96</td>
+<td>0.5664, 0.4934, -0.1132</td>
+<td>0.0830, 0.7705, 0.4506</td>
+</tr>
+<tr>
+<td>右座主垫和靠背</td>
+<td>int_Color</td>
+<td align="right">1</td>
+<td align="right">669</td>
+<td>-0.3407, 0.4759, 0.1183</td>
+<td>0.4121, 0.6417, 0.7574</td>
+</tr>
+<tr>
+<td>右头枕</td>
+<td>int_Color_2</td>
+<td align="right">1</td>
+<td align="right">286</td>
+<td>-0.3407, 0.9132, -0.2290</td>
+<td>0.2197, 0.2374, 0.0917</td>
+</tr>
+<tr>
+<td>右车门漆面</td>
+<td>Paint</td>
+<td align="right">1</td>
+<td align="right">576</td>
+<td>-0.7857, 0.4999, 0.3346</td>
+<td>0.3615, 0.7760, 1.4300</td>
+</tr>
+<tr>
+<td>右门板上饰面</td>
+<td>int_Color_2</td>
+<td align="right">1</td>
+<td align="right">714</td>
+<td>-0.6950, 0.6262, 0.3152</td>
+<td>0.1615, 0.2931, 0.9552</td>
+</tr>
+<tr>
+<td>右外镜镜片</td>
+<td>Coloured_Mirror</td>
+<td align="right">1</td>
+<td align="right">22</td>
+<td>-1.0617, 0.9149, 1.0883</td>
+<td>0.2536, 0.0948, 0.1196</td>
+</tr>
+<tr>
+<td>右侧窗</td>
+<td>Window</td>
+<td align="right">2</td>
+<td align="right">57</td>
+<td>-0.5834, 0.9266, 0.2186</td>
+<td>0.1996, 0.3093, 0.9752</td>
+</tr>
+<tr>
+<td>右车顶玻璃</td>
+<td>Window</td>
+<td align="right">1</td>
+<td align="right">104</td>
+<td>-0.2772, 1.1169, 0.0744</td>
+<td>0.2914, 0.0627, 0.5603</td>
+</tr>
+<tr>
+<td>右前翼板漆面</td>
+<td>Paint</td>
+<td align="right">1</td>
+<td align="right">104</td>
+<td>-0.3260, 0.5559, 1.9964</td>
+<td>0.4506, 0.2163, 0.3735</td>
+</tr>
+<tr>
+<td>右后翼板漆面</td>
+<td>Paint</td>
+<td align="right">1</td>
+<td align="right">158</td>
+<td>-0.3674, 0.8280, -2.0297</td>
+<td>0.4041, 0.1333, 0.2724</td>
+</tr>
+<tr>
+<td>右后三灯红罩</td>
+<td>red_glass</td>
+<td align="right">3</td>
+<td align="right">288</td>
+<td>-0.7684, 0.7611, -2.0690</td>
+<td>0.2229, 0.2149, 0.0974</td>
+</tr>
+<tr>
+<td>右安全带织带</td>
+<td>Coloured</td>
+<td align="right">1</td>
+<td align="right">96</td>
+<td>-0.5649, 0.4934, -0.1132</td>
+<td>0.0799, 0.7705, 0.4506</td>
+</tr>
+<tr>
+<td>前挡</td>
+<td>Window</td>
+<td align="right">2</td>
+<td align="right">144</td>
+<td>0.0000, 0.9139, 0.8731</td>
+<td>1.1669, 0.3110, 0.7798</td>
+</tr>
+<tr>
+<td>后舱盖透窗</td>
+<td>Window</td>
+<td align="right">2</td>
+<td align="right">54</td>
+<td>0.0000, 0.9015, -1.0400</td>
+<td>0.4890, 0.1438, 0.4294</td>
+</tr>
+<tr>
+<td>内镜镜片</td>
+<td>Coloured</td>
+<td align="right">1</td>
+<td align="right">20</td>
+<td>0.0062, 0.9870, 0.4909</td>
+<td>0.1840, 0.0395, 0.0503</td>
+</tr>
+<tr>
+<td>方向盘中心饰面</td>
+<td>int_Color_2</td>
+<td align="right">1</td>
+<td align="right">96</td>
+<td>0.3230, 0.6657, 0.4250</td>
+<td>0.1273, 0.1227, 0.0342</td>
+</tr>
+<tr>
+<td>仪表罩</td>
+<td>InteriorA</td>
+<td align="right">1</td>
+<td align="right">1141</td>
+<td>0.3232, 0.7480, 0.6093</td>
+<td>0.3989, 0.1219, 0.0510</td>
+</tr>
+<tr>
+<td>中控面板</td>
+<td>InteriorA</td>
+<td align="right">1</td>
+<td align="right">1944</td>
+<td>0.0000, 0.5466, 0.6939</td>
+<td>0.2265, 0.3085, 0.1164</td>
+</tr>
+<tr>
+<td>挡杆上部</td>
+<td>InteriorA</td>
+<td align="right">1</td>
+<td align="right">472</td>
+<td>-0.0092, 0.4754, 0.4770</td>
+<td>0.0356, 0.0660, 0.0370</td>
+</tr>
+<tr>
+<td>双踏板面</td>
+<td>InteriorA</td>
+<td align="right">2</td>
+<td align="right">639</td>
+<td>0.2111, 0.3372, 1.1286</td>
+<td>0.2116, 0.1439, 0.0244</td>
+</tr>
+</tbody></table>
+<h2>可复验范围</h2>
+<p>在工程根目录运行 <code>node scripts/measure.mjs --check</code> 核对两个文件，去掉 --check 可重新生成。脚本与应用使用相同的 GLTFLoader 和 MeshoptDecoder，逐顶点应用世界矩阵。原始数据、外包尺寸或连通块改变均可能触发复核。未修改几何、缩放或轮轴位置。</p>
+<ul>
+<li>GLB 顶点为 Float32。与已有 vehicle.json 六个外包界限的最大绝对差为 5.283e-8 m。表格六位小数用于复算，不代表实车制造精度。</li>
+<li>以 0.00001 m 网格归组同位置的 UV 或法线分裂点，仅用于确定拓扑连通性。中心及跨度使用未量化顶点，表内四位小数有至多 0.00005 m 的显示舍入。节点内按位置、尺寸与预期块数识别，无独立部件名称的匹配仍需视觉复查。</li>
+<li>去镜估计剔除绝对 X 大于 0.90、Y 大于 0.74 且 Z 处于 0.85 到 1.36 的区域。镜壳与车体共用碳纤维材质，此区域仅适合本资产。宽度、悬长和非轮组最低点属于模型外包测量，不能当作官方尺寸。无可靠的实车载荷、离地间隙、座椅基准与铰链数据时不补估计值。</li>
+</ul>

@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>座舱拆检记录</h1>
+<p><a href="../reference/refinement/A14/driver~A~cyan~inside.png">驾驶侧分离视图</a> · <a href="../reference/refinement/A14/passenger~A~cyan~inside.png">乘客侧分离视图</a> · <a href="../reference/refinement/A14/glass.png">玻璃复位</a> · <a href="REAL_CAR_DETAILS.md">实车依据</a></p>
+<p>仅在截图进程中隔离 interior 和 trim。Carbon1 跨车身、背板、仪表台和方向盘，分离视图会一并隐藏这些碳件。下表结合完整场景判读。“完整”仅指常规镜头可见区域有独立轮廓和表面。</p>
+<table>
+<thead>
+<tr>
+<th>部件</th>
+<th>状态</th>
+<th>实测和限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>左右座、头枕、坐垫与侧翼</td>
+<td>可见面完整建模</td>
+<td>两座靠背角度与位置有差异，沿用原壳厚和包裹曲线。<a href="../reference/refinement/A14/driver.png">驾驶座</a>、<a href="../reference/refinement/A14/passenger.png">副驾</a></td>
+</tr>
+<tr>
+<td>腰托、座背壳</td>
+<td>简化建模</td>
+<td>静态曲面，没有腰托执行器。壳体并入碳件</td>
+</tr>
+<tr>
+<td>接缝、皮革</td>
+<td>几何及材质</td>
+<td>按两座原法线图的四条轨迹与三角形相交，每个针段两端收细，最高约 0.275 mm，包边约 0.69 mm。物体坐标补微孔、褶皱粗糙度，保留原深棕底色。<a href="../reference/refinement/A14/stitching.png">几何特写</a></td>
+</tr>
+<tr>
+<td>安全带、导环、卡扣</td>
+<td>简化建模</td>
+<td><a href="../reference/refinement/A14/seatbelt.png">带条与导环</a>及座旁红扣可见。未建锁芯、织带收卷和碰撞机构</td>
+</tr>
+<tr>
+<td>导轨</td>
+<td>独立滑轨未确认</td>
+<td>座底遮挡，未推断长度、轨距和快拆结构</td>
+</tr>
+<tr>
+<td>门板、扶手</td>
+<td>可见面建模</td>
+<td><a href="../reference/refinement/A14/door.png">饰板、拉手及固定点</a>，背面与内部升降机构未建</td>
+</tr>
+<tr>
+<td>顶衬、内后视镜</td>
+<td>简化建模</td>
+<td>顶部横梁、玻璃与镜面有轮廓。镜面反射来自环境，无第二路实时后方视频</td>
+</tr>
+<tr>
+<td>地毯、脚部空间</td>
+<td>简化表面</td>
+<td>保留脚舱和暗色底面，无独立绒毛几何</td>
+</tr>
+</tbody></table>
+<p>间接光仅调整有烘焙遮蔽的舱内材质，按原顶点可见度衰减。细节几何独立于源 GLB，随车辆释放。检查命令为 <code>node scripts/details-check.mjs</code>，核对法线、三角面方向、退化、挂载及三轮销毁。未做工程级全曲面碰撞检测。</p>
+<h2>仪表与控制件</h2>
+<p><a href="../reference/refinement/A15/steering.png">方向盘</a>保留碳质上下段、金属辐条、中心图案、按键、拨片与转向柱。左右皮握把按内弧半径叠加带距离滤波的线迹。双座补进坐垫针迹并优化为每针两片面，总 20,510 面。</p>
+<p><a href="../reference/refinement/A15/gauges.png">仪表</a>沿用四组壳体、表圈、指针和原车图集，在各表圈内加入独立透明薄片。内饰采用原 UV1 照明贴图，未覆盖为另一辆车的仪表。原屏幕中胎压提示、文字与刻度为静态贴图，不表示实时传感器数据。</p>
+<p><a href="../reference/refinement/A15/console.png">中控</a>保留双风口、摇杆式开关、旋钮及图集图标。按表面颜色和位置区分加工金属、饰圈和暗色底板。极小文字仍受 800 像素原图集限制。<a href="../reference/refinement/A15/shifter.png">球头和换挡座</a>的四个侧孔与两处顶板孔按不同轴向补内六角凹槽和倒角，共 792 面，未改变外露连杆的静态位置。<a href="../reference/refinement/A15/pedals.png">两踏板</a>有实际臂杆和底座，脚部地毯仍简化。未确认独立左脚休息踏板，不添加第三个功能踏板。</p>

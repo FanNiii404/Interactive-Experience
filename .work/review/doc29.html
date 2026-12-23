@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>世界坐标和屏幕标注</h1>
+<p>场景采用右手系，1 单位为 1 米。地面为 Y=0，+Y 向上，+Z 向车头，驾驶员面向前方时左侧为 +X。原点是整车外包盒中心在地面的投影。首页从 +X 看正侧面，屏幕左边是车头。源 FBX 的比例与姿态已经在导出过程中校正。</p>
+<h2>从局部点取得世界位置</h2>
+<p><code>getVehicleBounds()</code>、<code>getWheelPositions()</code>、<code>getVehicleAnchors()</code> 已给出世界坐标。不要再乘车辆变换。网格属性 <code>position</code> 是该网格局部坐标，存在多层父节点时要使用完整的世界变换。下例只修改工作副本。</p>
+<pre><code class="language-js">const api = window.pagani
+const off = api.onVehicleReady(() =&gt; {
+  const box = api.getVehicleBounds()
+  const size = box.max.clone().sub(box.min)
+  console.log({ width: size.x, height: size.y, length: size.z })
+  const mesh = api.getVehicleMeshes().find(m =&gt; m.visible &amp;&amp; m.geometry.attributes.position)
+  if (!mesh) return
+  const local = size.clone().fromBufferAttribute(mesh.geometry.attributes.position, 0)
+  const world = mesh.localToWorld(local.clone())
+  const restored = mesh.worldToLocal(world.clone())
+  console.log(world, restored.distanceTo(local))
+})
+</code></pre>
+<p><code>localToWorld</code> 和 <code>worldToLocal</code> 会原地修改输入。射线拾取的 <code>intersection.point</code> 已是世界位置。采样静态表面时，对索引几何先读取索引缓冲区，再取对应位置。只统计当前实际参与所需效果的表面，跳过隐藏细件。</p>
+<h2>屏幕坐标</h2>
+<p><code>api.projectToScreen(point)</code> 输入世界 Vector3。返回的 <code>x</code> 和 <code>y</code> 以浏览器视口左上角为原点，向右和向下为正，适合 <code>position: fixed</code>。<code>visible</code> 只描述视锥可见性，车身遮挡需要额外判断。滚动文档中的绝对定位要换算为对应容器坐标。不要再乘设备像素比。</p>
+<pre><code class="language-js">const host = window.pagani
+let point
+const stopReady = host.onVehicleReady(() =&gt; {
+  point = host.getVehicleAnchors()?.frontLeft ?? host.getWheelPositions()?.frontLeft
+})
+const stopUpdate = host.registerUpdate(() =&gt; {
+  if (!point) return
+  const p = host.projectToScreen(point)
+  if (!p.visible) return
+  // 更新自己的标注位置时使用 p.x 和 p.y
+})
+// 卸载时分别调用 stopUpdate() 和 stopReady()
+</code></pre>
+<p>手工核对时，用 <code>point.clone().project(api.getCamera())</code> 得到标准化坐标 <code>n</code>，用 <code>api.getRenderer().domElement.getBoundingClientRect()</code> 得到 <code>rect</code>。对应 CSS 位置为 <code>rect.left + (1 + n.x) * rect.width / 2</code> 和 <code>rect.top + (1 - n.y) * rect.height / 2</code>。动态降低绘图缓冲分辨率时 CSS 公式仍然适用。</p>
+<h2>尺寸口径</h2>
+<p>Huayra 的外包盒含后视镜，宽沿 X，高沿 Y，长沿 Z。轴距取前后轴轮心平均 Z 的差。轮心和接地点分开使用，平地接触标注可取 <code>(wheel.x, 0, wheel.z)</code>。灯板、地面和扩展对象不计入外包盒。请区分<a href="../public/models/pagani/vehicle.json">源轮心</a>、<a href="MODEL_MEASUREMENTS.md">模型测量</a>和<a href="REAL_CAR_REFERENCE.md">实车资料</a>。</p>

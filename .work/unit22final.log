@@ -1,0 +1,49 @@
+
+> pagani-huayra-experience@1.0.0 test
+> node --test tests/*.test.js && node scripts/model-check.mjs && node scripts/material-check.mjs
+
+✔ c079255 facade, controls and studio API remain available before first model (0.974917ms)
+✔ 20 original preset identifiers, palettes, film and historic evidence (0.29875ms)
+✔ removed updates and destroyed hosts cannot reactivate (0.1465ms)
+✔ shutdown inside a module or frame prevents later updates (0.152542ms)
+✔ generic GLTF keeps PBR inputs, isolates mapped slots and preserves borrowed resources (4.207208ms)
+✔ generic features without suitable materials are disabled (0.497917ms)
+✔ generic wrap aliases share a load and failed preparation unwinds its own resources (2.21225ms)
+✔ early chapter, readiness, copies and cancellation (1.143917ms)
+✔ one clock, idempotent removal, reverse teardown and duplicate detection (0.211166ms)
+✔ releases failed registration before reusing its name (0.100416ms)
+✔ only the real Huayra is registered by default, returned data is immutable and detached (0.846708ms)
+✔ invalid metadata and unsafe asset paths are rejected before load (1.741875ms)
+✔ actual GLB preserves exact transforms, measured wheel positions and all source slots (36.067083ms)
+✔ group ancestry, multiple meshes, repeated slots, deliberate overrides and live materials (0.631958ms)
+✔ rotation, unit conversion and centre correction also transform wheel centres and annotations (0.21025ms)
+✔ only four independently mapped wheels permit inferred wheel positions (0.278ms)
+✔ missing optional capabilities are disabled, invalid geometry and wheel coordinates are rejected (0.671ms)
+✔ different shell dimensions, disconnected instances and hidden helpers are measured in world space (0.482917ms)
+✔ preload deduplication, active lease, capacity and event order (1.437875ms)
+✔ newest choice wins, current choice also invalidates older requests (2.369292ms)
+✔ asset, validation and attachment failures keep active state (0.291167ms)
+✔ late resolution after teardown cannot emit or retain a car (0.492625ms)
+✔ shared geometry, material and maps survive until their last owner releases (0.566459ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116.557208
+{
+  meshes: 24,
+  vertices: 147656,
+  triangles: 160438,
+  maxNormalError: 4.848220425124339e-8,
+  contacts: {
+    frontLeft: 3.469446951953614e-18,
+    frontRight: 3.469446951953614e-18,
+    rearLeft: 0,
+    rearRight: 0.00000219231219489302
+  },
+  digest: 'c9c2c29c365c55a5ca5c6fb3ef18a952a8b63edd9c5f4f991b482c14657045e6'
+}
+OK: 7 finishes, 2 wraps, smooth interruptions, optical invariants, 3 looks, caller ownership.

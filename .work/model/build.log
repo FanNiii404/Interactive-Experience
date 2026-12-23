@@ -1,0 +1,12 @@
+FBX version: 7700
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+{'wheels': {'frontLeft': [0.83, 0.3329212, 1.2615694], 'frontRight': [-0.83, 0.3329212, 1.2615694], 'rearLeft': [0.84, 0.3559479, -1.5304474], 'rearRight': [-0.84, 0.3559479, -1.5304474]}, 'bounds': [[-1.192207, 0.0, -2.3039296], [1.192207, 1.1515382, 2.3039296]], 'size': [2.384414, 1.1515382, 4.6078592], 'units': 'm', 'up': '+Y', 'forward': '+Z', 'left': '+X'}
+Finished 3954788 bytes
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:49:19)
+
+Blender quit

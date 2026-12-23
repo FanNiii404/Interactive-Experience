@@ -1,0 +1,32 @@
+
+> pagani-huayra-experience@1.0.0 test
+> node --test tests/*.test.js && node scripts/model-check.mjs && node scripts/material-check.mjs
+
+✔ c079255 facade, controls and studio API remain available before first model (0.830334ms)
+✔ 20 original preset identifiers, palettes, film and historic evidence (0.512959ms)
+✔ removed updates and destroyed hosts cannot reactivate (0.160875ms)
+✔ early chapter, readiness, copies and cancellation (0.935416ms)
+✔ one clock, idempotent removal, reverse teardown and duplicate detection (0.1825ms)
+✔ releases failed registration before reusing its name (0.077458ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51.077708
+{
+  meshes: 24,
+  vertices: 147656,
+  triangles: 160438,
+  maxNormalError: 4.848220425124339e-8,
+  contacts: {
+    frontLeft: 3.469446951953614e-18,
+    frontRight: 3.469446951953614e-18,
+    rearLeft: 0,
+    rearRight: 0.00000219231219489302
+  },
+  digest: 'c9c2c29c365c55a5ca5c6fb3ef18a952a8b63edd9c5f4f991b482c14657045e6'
+}
+OK: 7 finishes, 2 wraps, smooth interruptions, optical invariants, 3 looks, caller ownership.

@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>目录与所有权</h1>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>A 维护的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>index.html、src/main.js</td>
+<td>全屏画布、装配和唯一入口</td>
+</tr>
+<tr>
+<td>src/core/</td>
+<td>共享 API、生命周期、章节状态</td>
+</tr>
+<tr>
+<td>src/engine/</td>
+<td>WebGL2、色彩管理、统一帧调度和后期</td>
+</tr>
+<tr>
+<td>src/vehicle/</td>
+<td>GLB、轮心和几何资源生命周期</td>
+</tr>
+<tr>
+<td>src/materials/</td>
+<td>实车材质、调色、车衣</td>
+</tr>
+<tr>
+<td>src/camera/</td>
+<td>机位、阻尼和过渡</td>
+</tr>
+<tr>
+<td>src/lighting/</td>
+<td>棚灯、环境、接触阴影与地面倒影</td>
+</tr>
+<tr>
+<td>src/shared/</td>
+<td>章节等公共常量</td>
+</tr>
+<tr>
+<td>public/models/pagani/</td>
+<td>优化 GLB、轮心元数据</td>
+</tr>
+<tr>
+<td>public/textures/vehicle/、public/hdr/</td>
+<td>车辆贴图与环境资源</td>
+</tr>
+<tr>
+<td>scripts/、tests/</td>
+<td>转换、实测和回归测试</td>
+</tr>
+<tr>
+<td>reference/、docs/</td>
+<td>原始本地副本、关键帧、验收和接入文档</td>
+</tr>
+</tbody></table>
+<p>B、C 在各自模块实现功能，从入口传入 api 并调用 registerEffect。不要复制核心引擎。原始 ZIP、MP4 和临时工作区不打入网站，也不提交。使用 feature/vehicle 分支，本项目未发布。</p>

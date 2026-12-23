@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>接续开发</h1>
+<p>本地 <code>feature/vehicle</code>，A7–A22 已提交，最近验证的运行时代码为 <code>75d34b9</code>，视觉基准为 <code>a7acce8</code>。后续交接记录仅含文档和验收证据。A22 增量车型管理、模板和测试见 <a href="VEHICLE_TEST_REPORT.md">车型报告</a>。正式列表只有一辆 Huayra。读 <a href="DELIVERY_A22.md">交付报告</a> 核对最终提交及已知差异。</p>
+<ol>
+<li>在原仓库先运行 <code>git status -sb &amp;&amp; git branch -a &amp;&amp; git log -5 --oneline &amp;&amp; git remote -v</code>。打包副本未附 .git，使用报告的记录，不把新初始化的历史当作原仓库。</li>
+<li>下一条验证命令是 <code>npm ci &amp;&amp; npm test &amp;&amp; npm run build</code>。按 <a href="../AGENTS.md">协作说明</a> 启动并复测。图册见 <a href="../reference/refinement/A21/index.html">A21</a>，A22 逐像素复核记录在 <a href="../reference/refinement/A22/visual-regression.json">回归数据</a>。</li>
+<li>负责人选定棚光后再决定是否变更默认 A。取得 B、C 正式模块后实测 GPU 和资源释放。第二辆真实车须按 <a href="ADD_NEW_VEHICLE.md">导入流程</a> 接入后验证。原图集、机械和平台限制见 <a href="KNOWN_ISSUES.md">已知事项</a>。无授权不公开模型、推送或合并。</li>
+</ol>

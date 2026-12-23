@@ -1,0 +1,50 @@
+{
+  "runtime": [
+    "darwin",
+    "arm64",
+    "v24.18.1"
+  ],
+  "repository": null,
+  "paths": {
+    "missingOrWrongCase": 0,
+    "caseOrUnicodeCollisions": 0,
+    "windowsInvalid": 0,
+    "longestRelativePath": 73,
+    "staticReferences": 90,
+    "unresolvedReferences": 0,
+    "absoluteCodePaths": 0,
+    "crlfShellScripts": 0
+  },
+  "hits": {
+    "workingFiles": 0,
+    "historyObjects": 0,
+    "suspiciousFileNames": 0
+  },
+  "inventory": {
+    "files": 29,
+    "bytes": 7325410,
+    "built": true,
+    "textures": 23,
+    "sha256": "37e551dbf312f99462329442ede7a0c0a15ce3e6490f46bb2dae5ce5bef78750"
+  },
+  "dependencies": {
+    "lockVersion": 3,
+    "direct": {
+      "gsap": "3.13.0",
+      "three": "0.180.0",
+      "gltfpack": "1.3.0",
+      "playwright": "1.66.1",
+      "vite": "7.3.8"
+    },
+    "installed": true,
+    "packages": 69,
+    "optional": 53,
+    "installScripts": [
+      "node_modules/esbuild",
+      "node_modules/fsevents"
+    ],
+    "otherRegistry": 0,
+    "noSHA512": 0
+  },
+  "failed": []
+}

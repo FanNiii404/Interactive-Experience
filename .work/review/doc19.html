@@ -1,0 +1,191 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>Huayra 材质与车衣</h1>
+<h2>C 项目调用</h2>
+<p>通过 <code>api.getVehicleMaterials()</code> 读取下表中的分组。每个键对应一个材质数组，材质保留 GLB 名称，<code>material.userData.group</code> 存放组名。所有着色器、内置贴图和过渡都由 A 管理。</p>
+<pre><code class="language-js">api.onVehicleReady(() =&gt; {
+  api.setCarColor(&#39;cyan&#39;)       // 默认 0.65 秒
+  // 颜色选择器也可以传入 &#39;#edcadc&#39;、0xedcadc 或 THREE.Color
+})
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>车漆</th>
+<th>调用值</th>
+<th>sRGB 底色</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>青蓝</td>
+<td>cyan</td>
+<td>#08bdd1</td>
+</tr>
+<tr>
+<td>橄榄绿</td>
+<td>olive</td>
+<td>#71775e</td>
+</tr>
+<tr>
+<td>银灰</td>
+<td>silver</td>
+<td>#d9dada</td>
+</tr>
+<tr>
+<td>紫灰</td>
+<td>mauve</td>
+<td>#625869</td>
+</tr>
+<tr>
+<td>淡粉</td>
+<td>pink</td>
+<td>#edcadc</td>
+</tr>
+<tr>
+<td>橙</td>
+<td>orange</td>
+<td>#ff782c</td>
+</tr>
+<tr>
+<td>黄</td>
+<td>yellow</td>
+<td>#ffc30a</td>
+</tr>
+</tbody></table>
+<p>底色为输入值，像素亮度还受法线、环境光、清漆和色调映射影响。颜色顺序参考视频 85–96 秒。调用 <code>setCarColor</code> 只写入主漆 <code>paint</code>，在共享时间中以 GSAP 的 power2.inOut 曲线插值线性 RGB。重复调用从当前色继续，传 0 秒可立即定格。切色会淡出已应用的车衣，不更换材质对象。</p>
+<ul>
+<li><code>api.setWrap(&#39;wrap1&#39;)</code> 应用蓝、白、浅金折面车衣，<code>api.setWrap(&#39;wrap2&#39;)</code> 应用深蓝、紫灰、玫红几何纹样。两幅 SVG 均为本项目绘制，取色及纹样参考 97–100 秒，未复制原片中的角色画面。</li>
+<li><code>api.setWrap(null)</code> 恢复先前的纯色。内置车衣和自备车衣均只覆盖底色层，保留法线、金属度和清漆。</li>
+<li>自备车衣使用已加载的 <code>THREE.Texture</code>，外部纹理由提供者持有和释放。先将颜色空间设为 <code>THREE.SRGBColorSpace</code>、<code>flipY = false</code>，在上传前设 <code>needsUpdate = true</code>。采样直接使用 GLB 的 UV0，透明区域显示底漆。请按 UV 岛绘制，外部纹理矩阵不参与采样。使用完毕先调用 <code>setWrap(null)</code> 再释放纹理。</li>
+</ul>
+<h2>模型映射</h2>
+<p>表中名称采用 GLB 节点名，源材质全名、各组面数和 UV 通道见 <a href="model-data.json">model-data.json</a>。原模型有 20 个材质槽，静态转换从轮组拆出轮胎和刹车盘，从彩色图集组拆出四出排气外壁和后视镜镜片，合计 24 个槽、16 个用途组。车身线条 C2 保留独立银灰色，前后翼板保持 FBX 中的抬起姿态。</p>
+<table>
+<thead>
+<tr>
+<th>API 分组</th>
+<th>GLB 节点</th>
+<th>用途与纹理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>paint</td>
+<td>Paint</td>
+<td>唯一允许切色和覆盖贴膜的车漆面。带滤波的微颗粒法线和独立平滑清漆层</td>
+</tr>
+<tr>
+<td>trim</td>
+<td>C2、Coloured</td>
+<td>下侧银灰线，彩色小零件及安全带共用原始 Global_Texture_Coloured_Diffuse_P 图集</td>
+</tr>
+<tr>
+<td>carbon</td>
+<td>Carbon1</td>
+<td>common_carbon05_black_diff 和 common_carbon05_norm。保留源 UV 方向，织纹亮度调制底层粗糙度，外覆树脂层</td>
+</tr>
+<tr>
+<td>glass</td>
+<td>Window</td>
+<td>原挡风、侧窗及内外玻璃表面。单面绘制、深色透明、环境反射、IOR 1.51</td>
+</tr>
+<tr>
+<td>lights</td>
+<td>LightA、Light_glass、red_glass</td>
+<td>灯芯颜色走 LightA_Diffuse，UV1 对应 LightA_Emissive。无色透镜和红色尾灯罩独立，灯罩不参与车漆切换</td>
+</tr>
+<tr>
+<td>rims</td>
+<td>Wheel1D_3D_3DWheel1D</td>
+<td>Wheel1D_DiffuseAOSO 及 Wheel1A_Normal，环向细纹、拉丝方向性、内桶与外侧抛光面分开处理</td>
+</tr>
+<tr>
+<td>tires</td>
+<td>轮组名后缀 _Tyre</td>
+<td>共用轮组颜色与法线图集，橡胶金属度 0、粗糙度 0.76，保留胎面纹路及侧壁字样</td>
+</tr>
+<tr>
+<td>discs</td>
+<td>轮组名后缀 _Disc</td>
+<td>原打孔盘纹理，金属度 0.68、粗糙度 0.47</td>
+</tr>
+<tr>
+<td>calipers</td>
+<td>CalliperGloss、Caliper_Color、CalliperBadgeA</td>
+<td>卡钳结构、红色喷漆和带透明通道的 Pagani 铭文。使用 Global_Texture_Calliper 系列颜色、法线及 AO</td>
+</tr>
+<tr>
+<td>exhaust</td>
+<td>Coloured_Exhaust</td>
+<td>原四根尾管外壁，暖灰金属，排气内孔仍采样原暗色图块</td>
+</tr>
+<tr>
+<td>mirrors</td>
+<td>Coloured_Mirror</td>
+<td>独立抛光金属镜片，反射摄影棚环境</td>
+</tr>
+<tr>
+<td>badges</td>
+<td>BadgeA、ManufacturerPlateA</td>
+<td>BadgeA_DiffuseAOSO、BadgeA_Normal、ManufacturerPlateA_Diffuse。透明裁切保留标志轮廓</td>
+</tr>
+<tr>
+<td>interior</td>
+<td>InteriorA、int_Color、int_Color_2</td>
+<td>原仪表、方向盘、中控和座椅共用 InteriorA 漫反射与法线。仪表 UV1 使用 InteriorA_Emissive，两种皮革使用不同底色和织物光泽</td>
+</tr>
+<tr>
+<td>engine</td>
+<td>EngineA</td>
+<td>原机械及机舱结构。使用 EngineA_DiffuseAOSO、EngineA_Normal，按透明通道裁切</td>
+</tr>
+<tr>
+<td>grille</td>
+<td>Grille1A</td>
+<td>蜂窝格栅，颜色与法线使用 Grille1A 图集，原始 UV 重复平铺和透明裁切</td>
+</tr>
+<tr>
+<td>base</td>
+<td>Base</td>
+<td>无 UV 的哑光暗色结构</td>
+</tr>
+</tbody></table>
+<h2>表面参数与资源</h2>
+<table>
+<thead>
+<tr>
+<th>候选</th>
+<th align="right">金属度</th>
+<th align="right">粗糙度</th>
+<th align="right">清漆</th>
+<th align="right">清漆粗糙度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td align="right">0.56</td>
+<td align="right">0.285</td>
+<td align="right">1.00</td>
+<td align="right">0.105</td>
+</tr>
+<tr>
+<td>B</td>
+<td align="right">0.67</td>
+<td align="right">0.230</td>
+<td align="right">1.00</td>
+<td align="right">0.072</td>
+</tr>
+<tr>
+<td>C</td>
+<td align="right">0.51</td>
+<td align="right">0.330</td>
+<td align="right">0.94</td>
+<td align="right">0.145</td>
+</tr>
+</tbody></table>
+<p><code>setLook(&#39;A&#39; | &#39;B&#39; | &#39;C&#39;)</code> 同步调整棚灯与表面参数。三套均采用 1.5 折射率，A 用作初始预览。使用 <code>MeshPhysicalMaterial</code> 的明显分层表面包括车漆、碳纤维、玻璃、轮圈及皮革。其余采用 <code>MeshStandardMaterial</code> 或有透明涂层的物理材质。</p>
+<ul>
+<li>资源清单在 <a href="../src/materials/textures.js">textures.js</a>。从仓库根目录运行 <code>./scripts/material-textures.sh</code> 可重提取原包内层归档中的 21 张 PNG。保留原始文件，无二次重采样。两张内置车衣位于 <a href="../public/textures/vehicle/">贴图目录</a>。颜色及自发光按 sRGB 解码，法线与遮蔽值使用线性数据，所有外部贴图按 glTF 的 UV 原点上传。</li>
+<li>用三角形的实际面积与 UV 面积之比估算，碳纤维源图平均每次平铺覆盖约 41 mm。车漆主 UV 的等效尺度约为 6.04 m，128² 微法线场重复 92 次，采样间距约 0.51 mm。均为模型平均值，局部 UV 拉伸会改变密度。</li>
+<li><a href="../scripts/material_ao.py">material_ao.py</a> 在导出时对非玻璃顶点烘焙静态遮蔽，使用 BVH、72 个等面积球面方向、半球余弦加权及 0.62 m 搜索距离。纹理镂空的格栅和标贴不作为实体挡板。结果写入 COLOR_0，着色时影响光照与反射，灯芯和仪表的自发光保留独立强度。不额外增加绘制批次。</li>
+<li>玻璃使用薄片透明及随视角变化的反射。没有厚玻璃的实时折射位移。镜片根据棚灯环境贴图反射，不会映出后来添加的动态车辆。皮革缝线、胎面、打孔和仪表的可辨认程度受原始图集与 UV 限制。带轴向参数的轮毂材质专用于本车米制坐标，模型更换时需重新量取。</li>
+</ul>
+<h2>A10–A19 精修覆盖原表的参数</h2>
+<p>普通和高画质分别由 <code>setQuality(&#39;normal&#39;)</code>、<code>setQuality(&#39;high&#39;)</code> 控制。高档启用极轻橘皮，七色以着色器参数分别调节。碳纤维和拉丝金属保留原图集并使用屏幕导数滤波。轮胎基础粗糙度改为 0.71，盘面为 0.42、金属度 0.58，都随局部纹理变化。灯罩和玻璃均不写深度，灯组用 <code>setLightsEnabled(boolean)</code>。原 16 组保留，interior 追加座椅线迹、表镜和换挡座紧固件，engine 追加管箍与紧固件。附加网格标记 <code>userData.detail</code>，常规远景不绘制。临时覆盖期间用 <code>getOriginalMaterial(mesh)</code>，所有分组中的 A 材质都是借用对象。</p>

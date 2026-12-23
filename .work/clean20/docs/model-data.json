@@ -1,0 +1,2294 @@
+{
+  "blender": "5.2.2 LTS",
+  "fbxSHA256": "4159cdfbc7751d1fd2ca124f70cd98c026a5387bcb45a604bb19f6f05b949430",
+  "pitchDegrees": -0.04049266631341187,
+  "center": [
+    0.0,
+    -0.016933900864607578,
+    0.1352075495482108
+  ],
+  "wheelClearance": {
+    "frontLeft": 3.469446951953614e-18,
+    "frontRight": 3.469446951953614e-18,
+    "rearLeft": 0.0,
+    "rearRight": 2.1923121568678816e-06
+  },
+  "actions": [],
+  "shapeKeys": [],
+  "armatures": {
+    "Armature": [
+      "Wheel2A_3D",
+      "Common",
+      "Calliper Front L",
+      "Calliper Front R",
+      "Calliper Rear L",
+      "Calliper Rear R"
+    ]
+  },
+  "nodes": [
+    {
+      "name": "tempesta:Coloured_Geo_lodA_Coloured_Geo_lodA_Pagani_Hua_f1f5b90",
+      "type": "MESH",
+      "parent": null
+    },
+    {
+      "name": "tempesta:Badge_Geo_lodA_Badge_Geo_lodA_Pagani_Huayra_20_e94160d",
+      "type": "MESH",
+      "parent": null
+    },
+    {
+      "name": "tempesta:Grille1_Geo_lodA_Grille1_Geo_lodA_Pagani_Huayr_8072f06",
+      "type": "MESH",
+      "parent": null
+    },
+    {
+      "name": "tempesta:Kit0_Carbon1_Geo_lodA_Kit0_Carbon1_Geo_lodA_Pa_a609d79",
+      "type": "MESH",
+      "parent": null
+    },
+    {
+      "name": "tempesta:Window_Geo_lodA_Window_Geo_lodA_Pagani_Huayra__e658ebf",
+      "type": "MESH",
+      "parent": null
+    },
+    {
+      "name": "tempesta:Base_Geo_lodA_Base_Geo_lodA_Pagani_Huayra_2014_6ab74e6",
+      "type": "MESH",
+      "parent": null
+    },
+    {
+      "name": "tempesta:Engine_Geo_lodA_Engine_Geo_lodA_Pagani_Huayra__d8932c7",
+      "type": "MESH",
+      "parent": null
+    },
+    {
+      "name": "tempesta:Interior_Geo_lodA_Interior_Geo_lodA_Pagani_Hua_e1239ec",
+      "type": "MESH",
+      "parent": null
+    },
+    {
+      "name": "tempesta:Kit0_Paint_Geo_lodA_Kit0_Paint_Geo_lodA_Pagani_7d08d68",
+      "type": "MESH",
+      "parent": null
+    },
+    {
+      "name": "tempesta:ManufacturerPlate_Geo_lodA_ManufacturerPlate_G_8673943",
+      "type": "MESH",
+      "parent": null
+    },
+    {
+      "name": "tempesta:SeatBelt_Geo_lodA_SeatBelt_Geo_lodA_Pagani_Hua_56493e8",
+      "type": "MESH",
+      "parent": null
+    },
+    {
+      "name": "tempesta:WindowInside_Geo_lodA_WindowInside_Geo_lodA_Pa_10c6fe8",
+      "type": "MESH",
+      "parent": null
+    },
+    {
+      "name": "emiss:LightEmissive_Geo_lodA_LightEmissive_Geo_lodA_Pag_77ad47b",
+      "type": "MESH",
+      "parent": null
+    },
+    {
+      "name": "Armature",
+      "type": "ARMATURE",
+      "parent": null
+    },
+    {
+      "name": "polySurface1",
+      "type": "MESH",
+      "parent": "3DWheel Front L"
+    },
+    {
+      "name": "3DWheel Front L",
+      "type": "MESH",
+      "parent": "Armature"
+    },
+    {
+      "name": "polySurface82",
+      "type": "MESH",
+      "parent": "3DWheel Front R"
+    },
+    {
+      "name": "3DWheel Front R",
+      "type": "MESH",
+      "parent": "Armature"
+    },
+    {
+      "name": "polySurface209",
+      "type": "MESH",
+      "parent": "3DWheel Rear L"
+    },
+    {
+      "name": "3DWheel Rear L",
+      "type": "MESH",
+      "parent": "Armature"
+    },
+    {
+      "name": "polySurface290",
+      "type": "MESH",
+      "parent": "3DWheel Rear R"
+    },
+    {
+      "name": "3DWheel Rear R",
+      "type": "MESH",
+      "parent": "Armature"
+    },
+    {
+      "name": "polySurface291",
+      "type": "MESH",
+      "parent": "CalliperBadge Front L"
+    },
+    {
+      "name": "CalliperBadge Front L",
+      "type": "MESH",
+      "parent": "CalliperBody Front L"
+    },
+    {
+      "name": "polySurface295",
+      "type": "MESH",
+      "parent": "CalliperBody Front L"
+    },
+    {
+      "name": "CalliperBody Front L",
+      "type": "MESH",
+      "parent": "Armature"
+    },
+    {
+      "name": "polySurface292",
+      "type": "MESH",
+      "parent": "CalliperBadge Front R"
+    },
+    {
+      "name": "CalliperBadge Front R",
+      "type": "MESH",
+      "parent": "CalliperBody Front R"
+    },
+    {
+      "name": "polySurface318",
+      "type": "MESH",
+      "parent": "CalliperBody Front R"
+    },
+    {
+      "name": "CalliperBody Front R",
+      "type": "MESH",
+      "parent": "Armature"
+    },
+    {
+      "name": "polySurface293",
+      "type": "MESH",
+      "parent": "CalliperBadge Rear L"
+    },
+    {
+      "name": "CalliperBadge Rear L",
+      "type": "MESH",
+      "parent": "CalliperBody Rear L"
+    },
+    {
+      "name": "polySurface341",
+      "type": "MESH",
+      "parent": "CalliperBody Rear L"
+    },
+    {
+      "name": "CalliperBody Rear L",
+      "type": "MESH",
+      "parent": "Armature"
+    },
+    {
+      "name": "CalliperParking Rear L",
+      "type": "MESH",
+      "parent": "Armature"
+    },
+    {
+      "name": "polySurface294",
+      "type": "MESH",
+      "parent": "CalliperBadge Rear R"
+    },
+    {
+      "name": "CalliperBadge Rear R",
+      "type": "MESH",
+      "parent": "CalliperBody Rear R"
+    },
+    {
+      "name": "polySurface366",
+      "type": "MESH",
+      "parent": "CalliperBody Rear R"
+    },
+    {
+      "name": "CalliperBody Rear R",
+      "type": "MESH",
+      "parent": "Armature"
+    },
+    {
+      "name": "CalliperParking Rear R",
+      "type": "MESH",
+      "parent": "Armature"
+    }
+  ],
+  "materials": {
+    "C2": [],
+    "Caliper_Color": [
+      "Global_Texture_Calliper_Normal.png"
+    ],
+    "int_Color": [
+      "InteriorA_DiffuseAOSO.png",
+      "Pagani_Huayra_2014_InteriorA_Normal.png"
+    ],
+    "int_Color_2": [
+      "InteriorA_DiffuseAOSO.png",
+      "Pagani_Huayra_2014_InteriorA_Normal.png"
+    ],
+    "Light_glass": [],
+    "Pagani_Huayra_2014CalliperGloss_Material": [
+      "Global_Texture_Calliper_Normal.png",
+      "Global_Texture_Calliper_diff.png"
+    ],
+    "red_glass": [],
+    "tempesta:Pagani_Huayra_2014_Wheel1D_3D_3DWheel1D_Material1": [
+      "Pagani_Huayra_2014_Wheel1A_Normal.png",
+      "Wheel1D_DiffuseAOSO.png"
+    ],
+    "tempesta:Pagani_Huayra_2014BadgeA_Material1": [
+      "BadgeA_DiffuseAOSO.png",
+      "Pagani_Huayra_2014_BadgeA_Normal.png"
+    ],
+    "tempesta:Pagani_Huayra_2014Base_Material1": [],
+    "tempesta:Pagani_Huayra_2014CalliperBadgeA_Material1": [
+      "CalliperBadgeA_Diffuse.png"
+    ],
+    "tempesta:Pagani_Huayra_2014Carbon1_Material1": [
+      "common_carbon05_black_diff.png",
+      "common_carbon05_norm.png"
+    ],
+    "tempesta:Pagani_Huayra_2014Coloured_Material1": [
+      "Global_Texture_Coloured_Diffuse_P.png"
+    ],
+    "tempesta:Pagani_Huayra_2014EngineA_Material1": [
+      "EngineA_DiffuseAOSO.png",
+      "Pagani_Huayra_2014_EngineA_Normal.png"
+    ],
+    "tempesta:Pagani_Huayra_2014Grille1A_Material1": [
+      "Grille1A_DiffuseAOSO.png",
+      "Pagani_Huayra_2014_Grille1A_Normal.png"
+    ],
+    "tempesta:Pagani_Huayra_2014InteriorA_Material1": [
+      "InteriorA_DiffuseAOSO.png",
+      "Pagani_Huayra_2014_InteriorA_Normal.png"
+    ],
+    "tempesta:Pagani_Huayra_2014LightA_Material1": [
+      "Pagani_Huayra_2014_LightA_Diffuse.png"
+    ],
+    "tempesta:Pagani_Huayra_2014ManufacturerPlateA_Material1": [
+      "Pagani_Huayra_2014_ManufacturerPlateA_Diffuse.png"
+    ],
+    "tempesta:Pagani_Huayra_2014Paint_Material1": [],
+    "tempesta:Pagani_Huayra_2014Window_Material1": []
+  },
+  "textures": {
+    "BadgeA_DiffuseAOSO.png": [
+      800,
+      800
+    ],
+    "CalliperBadgeA_Diffuse.png": [
+      400,
+      100
+    ],
+    "Coloured_1.png": [
+      256,
+      256
+    ],
+    "Coloured_2.png": [
+      256,
+      256
+    ],
+    "EngineA_DiffuseAOSO.png": [
+      800,
+      800
+    ],
+    "Global_Texture_Calliper_Normal.png": [
+      512,
+      512
+    ],
+    "Global_Texture_Calliper_ao.png": [
+      512,
+      512
+    ],
+    "Global_Texture_Calliper_diff.png": [
+      512,
+      512
+    ],
+    "Global_Texture_Coloured_Diffuse_P.png": [
+      400,
+      400
+    ],
+    "Grille1A_DiffuseAOSO.png": [
+      100,
+      50
+    ],
+    "InteriorA_DiffuseAOSO.png": [
+      800,
+      800
+    ],
+    "Mask_01.png": [
+      512,
+      512
+    ],
+    "Mask_02.png": [
+      512,
+      512
+    ],
+    "Mask_03.png": [
+      512,
+      512
+    ],
+    "Mask_04.png": [
+      512,
+      512
+    ],
+    "Mask_05.png": [
+      64,
+      32
+    ],
+    "Mask_06.png": [
+      512,
+      512
+    ],
+    "Mask_07.png": [
+      512,
+      512
+    ],
+    "Mask_08.png": [
+      512,
+      512
+    ],
+    "Mask_09.png": [
+      256,
+      64
+    ],
+    "Pagani_Huayra_2014_BadgeA_DiffuseAOSO.png": [
+      512,
+      512
+    ],
+    "Pagani_Huayra_2014_BadgeA_MaterialOpacity.png": [
+      512,
+      512
+    ],
+    "Pagani_Huayra_2014_BadgeA_Normal.png": [
+      256,
+      256
+    ],
+    "Pagani_Huayra_2014_CalliperBadgeA_Diffuse.png": [
+      256,
+      64
+    ],
+    "Pagani_Huayra_2014_CalliperBadgeA_MaterialOpacity.png": [
+      256,
+      64
+    ],
+    "Pagani_Huayra_2014_CarShadowA_Opacity.png": [
+      256,
+      512
+    ],
+    "Pagani_Huayra_2014_EngineA_DiffuseAOSO.png": [
+      512,
+      512
+    ],
+    "Pagani_Huayra_2014_EngineA_MaterialOpacity.png": [
+      512,
+      512
+    ],
+    "Pagani_Huayra_2014_EngineA_Normal.png": [
+      512,
+      512
+    ],
+    "Pagani_Huayra_2014_Grille1A_DiffuseAOSO.png": [
+      64,
+      32
+    ],
+    "Pagani_Huayra_2014_Grille1A_MaterialOpacity.png": [
+      64,
+      32
+    ],
+    "Pagani_Huayra_2014_Grille1A_Normal.png": [
+      64,
+      32
+    ],
+    "Pagani_Huayra_2014_InteriorA_DiffuseAOSO.png": [
+      512,
+      512
+    ],
+    "Pagani_Huayra_2014_InteriorA_Emissive.png": [
+      512,
+      512
+    ],
+    "Pagani_Huayra_2014_InteriorA_MaterialOpacity.png": [
+      512,
+      512
+    ],
+    "Pagani_Huayra_2014_InteriorA_Normal.png": [
+      512,
+      512
+    ],
+    "Pagani_Huayra_2014_LicensePlateA_Emissive.png": [
+      128,
+      128
+    ],
+    "Pagani_Huayra_2014_LightA_Diffuse.png": [
+      256,
+      256
+    ],
+    "Pagani_Huayra_2014_LightA_Emissive.png": [
+      128,
+      128
+    ],
+    "Pagani_Huayra_2014_LightA_Material.png": [
+      256,
+      256
+    ],
+    "Pagani_Huayra_2014_ManufacturerPlateA_Diffuse.png": [
+      512,
+      256
+    ],
+    "Pagani_Huayra_2014_Wheel1A_Normal.png": [
+      512,
+      512
+    ],
+    "Pagani_Huayra_2014_Wheel1D_DiffuseAOSO.png": [
+      512,
+      512
+    ],
+    "Pagani_Huayra_2014_Wheel1D_Material.png": [
+      512,
+      512
+    ],
+    "Wheel1D_DiffuseAOSO.png": [
+      800,
+      800
+    ],
+    "common_carbon05_black_diff.png": [
+      128,
+      128
+    ],
+    "common_carbon05_norm.png": [
+      256,
+      256
+    ]
+  },
+  "objects": {
+    "tempesta:Coloured_Geo_lodA_Coloured_Geo_lodA_Pagani_Hua_f1f5b90": {
+      "vertices": 8622,
+      "polygons": 9095,
+      "triangles": 9095,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014Coloured_Material1"
+      ],
+      "bounds": [
+        [
+          -1.188541,
+          0.0920682,
+          -2.2537089
+        ],
+        [
+          1.188541,
+          1.1509447,
+          2.2142284
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 99,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.041107,
+              0.038574
+            ],
+            [
+              0.937988,
+              0.561768
+            ]
+          ],
+          "zeroArea": 6006
+        }
+      }
+    },
+    "tempesta:Badge_Geo_lodA_Badge_Geo_lodA_Pagani_Huayra_20_e94160d": {
+      "vertices": 638,
+      "polygons": 494,
+      "triangles": 494,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014BadgeA_Material1"
+      ],
+      "bounds": [
+        [
+          -1.191984,
+          0.0982204,
+          -2.3013283
+        ],
+        [
+          1.191984,
+          0.92045,
+          2.2416618
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 0,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              -0.001965,
+              0.000488
+            ],
+            [
+              1.003906,
+              1.006321
+            ]
+          ],
+          "zeroArea": 0
+        }
+      }
+    },
+    "tempesta:Grille1_Geo_lodA_Grille1_Geo_lodA_Pagani_Huayr_8072f06": {
+      "vertices": 291,
+      "polygons": 254,
+      "triangles": 254,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014Grille1A_Material1"
+      ],
+      "bounds": [
+        [
+          -0.951775,
+          0.111562,
+          -2.2472263
+        ],
+        [
+          0.951775,
+          0.8708251,
+          2.2127425
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 21,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              -22.9329643,
+              -22.0207214
+            ],
+            [
+              9.7712231,
+              25.602932
+            ]
+          ],
+          "zeroArea": 0
+        }
+      }
+    },
+    "tempesta:Kit0_Carbon1_Geo_lodA_Kit0_Carbon1_Geo_lodA_Pa_a609d79": {
+      "vertices": 30973,
+      "polygons": 39993,
+      "triangles": 39993,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014Carbon1_Material1"
+      ],
+      "bounds": [
+        [
+          -1.192207,
+          0.0562956,
+          -2.2963064
+        ],
+        [
+          1.192207,
+          1.1515382,
+          2.3039296
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 92,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              -68.0638809,
+              -39.3933868
+            ],
+            [
+              68.3125076,
+              36.0896454
+            ]
+          ],
+          "zeroArea": 4
+        }
+      }
+    },
+    "tempesta:Window_Geo_lodA_Window_Geo_lodA_Pagani_Huayra__e658ebf": {
+      "vertices": 2259,
+      "polygons": 1946,
+      "triangles": 1946,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014Window_Material1",
+        "Light_glass",
+        "red_glass"
+      ],
+      "bounds": [
+        [
+          -0.938853,
+          0.2119592,
+          -2.2880926
+        ],
+        [
+          0.938842,
+          1.1482324,
+          2.0901803
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 0,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.0,
+              0.000488
+            ],
+            [
+              1.0,
+              0.989784
+            ]
+          ],
+          "zeroArea": 888
+        }
+      }
+    },
+    "tempesta:Base_Geo_lodA_Base_Geo_lodA_Pagani_Huayra_2014_6ab74e6": {
+      "vertices": 538,
+      "polygons": 423,
+      "triangles": 423,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014Base_Material1"
+      ],
+      "bounds": [
+        [
+          -0.912587,
+          0.0679373,
+          -1.6597904
+        ],
+        [
+          0.912587,
+          1.1024475,
+          1.5957062
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 20,
+      "uv": {}
+    },
+    "tempesta:Engine_Geo_lodA_Engine_Geo_lodA_Pagani_Huayra__d8932c7": {
+      "vertices": 40153,
+      "polygons": 33837,
+      "triangles": 33837,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014EngineA_Material1"
+      ],
+      "bounds": [
+        [
+          -0.964706,
+          0.0901225,
+          -2.1378454
+        ],
+        [
+          0.964706,
+          0.9625317,
+          2.0915288
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 50,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.002752,
+              0.006836
+            ],
+            [
+              1.0,
+              0.999098
+            ]
+          ],
+          "zeroArea": 22153
+        }
+      }
+    },
+    "tempesta:Interior_Geo_lodA_Interior_Geo_lodA_Pagani_Hua_e1239ec": {
+      "vertices": 38183,
+      "polygons": 45115,
+      "triangles": 45115,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014InteriorA_Material1",
+        "int_Color",
+        "int_Color_2"
+      ],
+      "bounds": [
+        [
+          -0.957833,
+          0.1163155,
+          -0.7655718
+        ],
+        [
+          0.957833,
+          1.0859238,
+          1.2154228
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 104,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              -2.4433589,
+              -1.40625
+            ],
+            [
+              3.644531,
+              0.999453
+            ]
+          ],
+          "zeroArea": 16738
+        },
+        "uvSet": {
+          "range": [
+            [
+              0.0,
+              0.010109
+            ],
+            [
+              0.998041,
+              1.0
+            ]
+          ],
+          "zeroArea": 41414
+        }
+      }
+    },
+    "tempesta:Kit0_Paint_Geo_lodA_Kit0_Paint_Geo_lodA_Pagani_7d08d68": {
+      "vertices": 4001,
+      "polygons": 6609,
+      "triangles": 6847,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014Paint_Material1",
+        "C2"
+      ],
+      "bounds": [
+        [
+          -1.014608,
+          0.0822301,
+          -2.2028886
+        ],
+        [
+          1.014608,
+          0.9209264,
+          2.2917555
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 0,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.022498,
+              0.231731
+            ],
+            [
+              0.984547,
+              0.800567
+            ]
+          ],
+          "zeroArea": 0
+        }
+      }
+    },
+    "tempesta:ManufacturerPlate_Geo_lodA_ManufacturerPlate_G_8673943": {
+      "vertices": 48,
+      "polygons": 66,
+      "triangles": 66,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014ManufacturerPlateA_Material1"
+      ],
+      "bounds": [
+        [
+          -0.1524,
+          0.0908243,
+          -2.3039296
+        ],
+        [
+          0.1524,
+          0.5534464,
+          -0.1352588
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 6,
+      "tinyTriangles": 2,
+      "opposedNormals": 0,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "zeroArea": 0
+        }
+      }
+    },
+    "tempesta:SeatBelt_Geo_lodA_SeatBelt_Geo_lodA_Pagani_Hua_56493e8": {
+      "vertices": 511,
+      "polygons": 478,
+      "triangles": 478,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014Coloured_Material1"
+      ],
+      "bounds": [
+        [
+          0.0,
+          0.0908243,
+          -0.3385221
+        ],
+        [
+          0.623614,
+          0.878622,
+          0.1120401
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 6,
+      "tinyTriangles": 2,
+      "opposedNormals": 18,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "zeroArea": 60
+        }
+      }
+    },
+    "tempesta:WindowInside_Geo_lodA_WindowInside_Geo_lodA_Pa_10c6fe8": {
+      "vertices": 233,
+      "polygons": 218,
+      "triangles": 218,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014Window_Material1"
+      ],
+      "bounds": [
+        [
+          -0.679205,
+          0.758418,
+          -1.2546652
+        ],
+        [
+          0.679199,
+          1.1442324,
+          1.2630091
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 0,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.002927,
+              0.010223
+            ],
+            [
+              0.997073,
+              1.0
+            ]
+          ],
+          "zeroArea": 0
+        }
+      }
+    },
+    "emiss:LightEmissive_Geo_lodA_LightEmissive_Geo_lodA_Pag_77ad47b": {
+      "vertices": 841,
+      "polygons": 892,
+      "triangles": 892,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014LightA_Material1"
+      ],
+      "bounds": [
+        [
+          -0.938853,
+          0.2119592,
+          -2.2880771
+        ],
+        [
+          0.938842,
+          0.8701392,
+          2.0901803
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 0,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.013741,
+              0.01123
+            ],
+            [
+              0.988281,
+              0.988556
+            ]
+          ],
+          "zeroArea": 0
+        },
+        "uvSet": {
+          "range": [
+            [
+              -0.015089,
+              0.008011
+            ],
+            [
+              0.9850941,
+              0.979489
+            ]
+          ],
+          "zeroArea": 0
+        }
+      }
+    },
+    "polySurface1": {
+      "vertices": 3668,
+      "polygons": 4881,
+      "triangles": 4881,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014_Wheel1D_3D_3DWheel1D_Material1"
+      ],
+      "bounds": [
+        [
+          0.686543,
+          0.0,
+          0.9303227
+        ],
+        [
+          0.9776948,
+          0.665675,
+          1.5928185
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 1,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.001277,
+              0.003906
+            ],
+            [
+              0.985352,
+              0.998723
+            ]
+          ],
+          "zeroArea": 733
+        }
+      }
+    },
+    "polySurface82": {
+      "vertices": 4482,
+      "polygons": 4881,
+      "triangles": 4881,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014_Wheel1D_3D_3DWheel1D_Material1"
+      ],
+      "bounds": [
+        [
+          -0.9776948,
+          0.0,
+          0.9303227
+        ],
+        [
+          -0.686543,
+          0.665675,
+          1.5928185
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 1,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.001277,
+              0.003906
+            ],
+            [
+              0.985352,
+              0.998723
+            ]
+          ],
+          "zeroArea": 711
+        }
+      }
+    },
+    "polySurface209": {
+      "vertices": 3701,
+      "polygons": 4881,
+      "triangles": 4881,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014_Wheel1D_3D_3DWheel1D_Material1"
+      ],
+      "bounds": [
+        [
+          0.6589747,
+          0.0,
+          -1.8846452
+        ],
+        [
+          1.0224941,
+          0.7116272,
+          -1.1762472
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 1,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.001284,
+              0.003906
+            ],
+            [
+              0.985352,
+              0.998716
+            ]
+          ],
+          "zeroArea": 727
+        }
+      }
+    },
+    "polySurface290": {
+      "vertices": 4464,
+      "polygons": 4881,
+      "triangles": 4881,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014_Wheel1D_3D_3DWheel1D_Material1"
+      ],
+      "bounds": [
+        [
+          -1.0224942,
+          2.2e-06,
+          -1.884643
+        ],
+        [
+          -0.6589747,
+          0.711625,
+          -1.1762494
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 1,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.001277,
+              0.003906
+            ],
+            [
+              0.985352,
+              0.998723
+            ]
+          ],
+          "zeroArea": 714
+        }
+      }
+    },
+    "polySurface291": {
+      "vertices": 4,
+      "polygons": 2,
+      "triangles": 2,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014CalliperBadgeA_Material1"
+      ],
+      "bounds": [
+        [
+          0.9178916,
+          0.1959367,
+          1.0738701
+        ],
+        [
+          0.9221617,
+          0.3589905,
+          1.1721453
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 0,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "zeroArea": 0
+        }
+      }
+    },
+    "polySurface295": {
+      "vertices": 257,
+      "polygons": 244,
+      "triangles": 244,
+      "materials": [
+        "Pagani_Huayra_2014CalliperGloss_Material",
+        "Caliper_Color"
+      ],
+      "bounds": [
+        [
+          0.7620197,
+          0.1260705,
+          1.050971
+        ],
+        [
+          0.918001,
+          0.4422493,
+          1.2164539
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 0,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.006554,
+              -0.9912111
+            ],
+            [
+              0.870117,
+              0.493164
+            ]
+          ],
+          "zeroArea": 0
+        }
+      }
+    },
+    "polySurface292": {
+      "vertices": 4,
+      "polygons": 2,
+      "triangles": 2,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014CalliperBadgeA_Material1"
+      ],
+      "bounds": [
+        [
+          -0.9221625,
+          0.1959109,
+          1.0738594
+        ],
+        [
+          -0.9178909,
+          0.3590163,
+          1.1721562
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": true,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 0,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "zeroArea": 0
+        }
+      },
+      "repair": "orient caliper decal toward outside of wheel"
+    },
+    "polySurface318": {
+      "vertices": 257,
+      "polygons": 244,
+      "triangles": 244,
+      "materials": [
+        "Pagani_Huayra_2014CalliperGloss_Material",
+        "Caliper_Color"
+      ],
+      "bounds": [
+        [
+          -0.918001,
+          0.1260699,
+          1.050975
+        ],
+        [
+          -0.7620197,
+          0.4422481,
+          1.2164508
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": true,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 244,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.006554,
+              -0.9912111
+            ],
+            [
+              0.870117,
+              0.493164
+            ]
+          ],
+          "zeroArea": 0
+        }
+      },
+      "repair": "reverse mirrored caliper winding"
+    },
+    "polySurface293": {
+      "vertices": 4,
+      "polygons": 2,
+      "triangles": 2,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014CalliperBadgeA_Material1"
+      ],
+      "bounds": [
+        [
+          0.8731079,
+          0.2750397,
+          -1.3990898
+        ],
+        [
+          0.8759,
+          0.4350275,
+          -1.3589758
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": true,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 0,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "zeroArea": 0
+        }
+      },
+      "repair": "orient caliper decal toward outside of wheel"
+    },
+    "polySurface341": {
+      "vertices": 264,
+      "polygons": 248,
+      "triangles": 248,
+      "materials": [
+        "Pagani_Huayra_2014CalliperGloss_Material",
+        "Caliper_Color"
+      ],
+      "bounds": [
+        [
+          0.7212797,
+          0.2124056,
+          -1.4171942
+        ],
+        [
+          0.8747918,
+          0.4930629,
+          -1.3311283
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": true,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 248,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.391357,
+              -0.9912111
+            ],
+            [
+              0.870117,
+              0.493164
+            ]
+          ],
+          "zeroArea": 0
+        }
+      },
+      "repair": "reverse mirrored caliper winding"
+    },
+    "CalliperParking Rear L": {
+      "vertices": 121,
+      "polygons": 134,
+      "triangles": 134,
+      "materials": [
+        "Pagani_Huayra_2014CalliperGloss_Material"
+      ],
+      "bounds": [
+        [
+          0.7770689,
+          0.2783291,
+          -1.7355466
+        ],
+        [
+          0.8297088,
+          0.420899,
+          -1.6800528
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 4,
+      "uv": {
+        "UV0": {
+          "range": [
+            [
+              0.393338,
+              0.0067468
+            ],
+            [
+              0.9945914,
+              0.4986445
+            ]
+          ],
+          "zeroArea": 0
+        }
+      }
+    },
+    "polySurface294": {
+      "vertices": 4,
+      "polygons": 2,
+      "triangles": 2,
+      "materials": [
+        "tempesta:Pagani_Huayra_2014CalliperBadgeA_Material1"
+      ],
+      "bounds": [
+        [
+          -0.8759002,
+          0.2750387,
+          -1.3893646
+        ],
+        [
+          -0.8731077,
+          0.4350426,
+          -1.3492505
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 0,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "zeroArea": 0
+        }
+      }
+    },
+    "polySurface366": {
+      "vertices": 264,
+      "polygons": 248,
+      "triangles": 248,
+      "materials": [
+        "Pagani_Huayra_2014CalliperGloss_Material",
+        "Caliper_Color"
+      ],
+      "bounds": [
+        [
+          -0.8747918,
+          0.2124058,
+          -1.4171983
+        ],
+        [
+          -0.7212797,
+          0.493063,
+          -1.3311238
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": false,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 0,
+      "uv": {
+        "map1": {
+          "range": [
+            [
+              0.391357,
+              -0.9912111
+            ],
+            [
+              0.870117,
+              0.493164
+            ]
+          ],
+          "zeroArea": 0
+        }
+      }
+    },
+    "CalliperParking Rear R": {
+      "vertices": 121,
+      "polygons": 134,
+      "triangles": 134,
+      "materials": [
+        "Pagani_Huayra_2014CalliperGloss_Material"
+      ],
+      "bounds": [
+        [
+          -0.8297087,
+          0.2783293,
+          -1.7355466
+        ],
+        [
+          -0.7770688,
+          0.4208992,
+          -1.6800528
+        ]
+      ],
+      "splitNormals": true,
+      "flippedTransform": true,
+      "zeroNormals": 0,
+      "tinyTriangles": 0,
+      "opposedNormals": 4,
+      "uv": {
+        "UV0": {
+          "range": [
+            [
+              0.393338,
+              0.0067468
+            ],
+            [
+              0.9945914,
+              0.4986445
+            ]
+          ],
+          "zeroArea": 0
+        }
+      }
+    }
+  },
+  "groups": {
+    "tempesta:Pagani_Huayra_2014Coloured_Material1": {
+      "node": "Coloured",
+      "vertices": 8701,
+      "triangles": 8711,
+      "bounds": [
+        [
+          -0.959707,
+          0.0920682,
+          -2.2473536
+        ],
+        [
+          0.959696,
+          1.1509447,
+          2.2142284
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 12,
+      "aoMean": 0.37175,
+      "packedTriangles": 8711,
+      "packedVertices": 8589
+    },
+    "tempesta:Pagani_Huayra_2014Coloured_Material1_Exhaust": {
+      "node": "Coloured_Exhaust",
+      "vertices": 652,
+      "triangles": 816,
+      "bounds": [
+        [
+          -0.089287,
+          0.5809953,
+          -2.2537088
+        ],
+        [
+          0.089287,
+          0.7757578,
+          -2.084336
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.37749,
+      "packedTriangles": 816,
+      "packedVertices": 652
+    },
+    "tempesta:Pagani_Huayra_2014Coloured_Material1_Mirror": {
+      "node": "Coloured_Mirror",
+      "vertices": 48,
+      "triangles": 44,
+      "bounds": [
+        [
+          -1.1885411,
+          0.8674893,
+          1.0284998
+        ],
+        [
+          1.1885411,
+          0.9622518,
+          1.1480964
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.50798,
+      "packedTriangles": 44,
+      "packedVertices": 48
+    },
+    "tempesta:Pagani_Huayra_2014BadgeA_Material1": {
+      "node": "BadgeA",
+      "vertices": 643,
+      "triangles": 494,
+      "bounds": [
+        [
+          -1.1919841,
+          0.0982204,
+          -2.3013284
+        ],
+        [
+          1.1919841,
+          0.92045,
+          2.2416618
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.61191,
+      "packedTriangles": 494,
+      "packedVertices": 643
+    },
+    "tempesta:Pagani_Huayra_2014Grille1A_Material1": {
+      "node": "Grille1A",
+      "vertices": 331,
+      "triangles": 254,
+      "bounds": [
+        [
+          -0.951775,
+          0.111562,
+          -2.2472262
+        ],
+        [
+          0.951775,
+          0.8708252,
+          2.2127426
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.38666,
+      "packedTriangles": 254,
+      "packedVertices": 331
+    },
+    "tempesta:Pagani_Huayra_2014Carbon1_Material1": {
+      "node": "Carbon1",
+      "vertices": 31344,
+      "triangles": 39993,
+      "bounds": [
+        [
+          -1.192207,
+          0.0562956,
+          -2.2963064
+        ],
+        [
+          1.192207,
+          1.1515383,
+          2.3039296
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 4,
+      "aoMean": 0.31746,
+      "packedTriangles": 39993,
+      "packedVertices": 31220
+    },
+    "tempesta:Pagani_Huayra_2014Window_Material1": {
+      "node": "Window",
+      "vertices": 711,
+      "triangles": 692,
+      "bounds": [
+        [
+          -0.938853,
+          0.5036728,
+          -1.2546651
+        ],
+        [
+          0.938842,
+          1.1482325,
+          1.2630203
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ],
+      "coincidentFaces": 0,
+      "packedTriangles": 692,
+      "packedVertices": 674
+    },
+    "Light_glass": {
+      "node": "Light_glass",
+      "vertices": 982,
+      "triangles": 848,
+      "bounds": [
+        [
+          -0.868758,
+          0.2119592,
+          -2.2880926
+        ],
+        [
+          0.868758,
+          0.8574266,
+          2.0901802
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ],
+      "coincidentFaces": 0,
+      "packedTriangles": 848,
+      "packedVertices": 958
+    },
+    "red_glass": {
+      "node": "red_glass",
+      "vertices": 807,
+      "triangles": 624,
+      "bounds": [
+        [
+          -0.879873,
+          0.2661612,
+          -2.2672145
+        ],
+        [
+          0.879873,
+          0.8685659,
+          -2.020263
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ],
+      "coincidentFaces": 0,
+      "packedTriangles": 624,
+      "packedVertices": 807
+    },
+    "tempesta:Pagani_Huayra_2014Base_Material1": {
+      "node": "Base",
+      "vertices": 549,
+      "triangles": 423,
+      "bounds": [
+        [
+          -0.912587,
+          0.0679373,
+          -1.6597904
+        ],
+        [
+          0.912587,
+          1.1024475,
+          1.5957062
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.66615,
+      "packedTriangles": 423,
+      "packedVertices": 547
+    },
+    "tempesta:Pagani_Huayra_2014EngineA_Material1": {
+      "node": "EngineA",
+      "vertices": 40364,
+      "triangles": 33837,
+      "bounds": [
+        [
+          -0.964706,
+          0.0901225,
+          -2.1378453
+        ],
+        [
+          0.964706,
+          0.9625317,
+          2.0915289
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 1,
+      "aoMean": 0.19077,
+      "packedTriangles": 33837,
+      "packedVertices": 40248
+    },
+    "tempesta:Pagani_Huayra_2014InteriorA_Material1": {
+      "node": "InteriorA",
+      "vertices": 28354,
+      "triangles": 33849,
+      "bounds": [
+        [
+          -0.9578329,
+          0.1208932,
+          -0.5022833
+        ],
+        [
+          0.9578329,
+          1.0859238,
+          1.2049222
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "TEXCOORD_1",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.45124,
+      "packedTriangles": 33849,
+      "packedVertices": 27892
+    },
+    "int_Color": {
+      "node": "int_Color",
+      "vertices": 4891,
+      "triangles": 5356,
+      "bounds": [
+        [
+          -0.796037,
+          0.1223986,
+          -0.7655718
+        ],
+        [
+          0.796027,
+          0.8901049,
+          1.2154229
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "TEXCOORD_1",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.55364,
+      "packedTriangles": 5356,
+      "packedVertices": 4858
+    },
+    "int_Color_2": {
+      "node": "int_Color_2",
+      "vertices": 5576,
+      "triangles": 5910,
+      "bounds": [
+        [
+          -0.775797,
+          0.1163155,
+          -0.4654225
+        ],
+        [
+          0.775799,
+          1.0709069,
+          1.2023619
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "TEXCOORD_1",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.54925,
+      "packedTriangles": 5910,
+      "packedVertices": 5553
+    },
+    "tempesta:Pagani_Huayra_2014Paint_Material1": {
+      "node": "Paint",
+      "vertices": 5534,
+      "triangles": 6440,
+      "bounds": [
+        [
+          -1.0146079,
+          0.0822301,
+          -2.2028885
+        ],
+        [
+          1.0146079,
+          0.9209264,
+          2.2917554
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.81648,
+      "packedTriangles": 6440,
+      "packedVertices": 5525
+    },
+    "C2": {
+      "node": "C2",
+      "vertices": 446,
+      "triangles": 407,
+      "bounds": [
+        [
+          -1.0086876,
+          0.0822301,
+          -2.1463606
+        ],
+        [
+          1.0086876,
+          0.5475571,
+          1.9581397
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.85853,
+      "packedTriangles": 407,
+      "packedVertices": 444
+    },
+    "tempesta:Pagani_Huayra_2014ManufacturerPlateA_Material1": {
+      "node": "ManufacturerPlateA",
+      "vertices": 48,
+      "triangles": 64,
+      "bounds": [
+        [
+          -0.1524,
+          0.4033875,
+          -2.3039296
+        ],
+        [
+          0.1524,
+          0.5534464,
+          -2.2744851
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.79091,
+      "packedTriangles": 64,
+      "packedVertices": 48
+    },
+    "tempesta:Pagani_Huayra_2014LightA_Material1": {
+      "node": "LightA",
+      "vertices": 849,
+      "triangles": 892,
+      "bounds": [
+        [
+          -0.938853,
+          0.2119592,
+          -2.2880771
+        ],
+        [
+          0.938842,
+          0.8701392,
+          2.0901802
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "TEXCOORD_1",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.38948,
+      "packedTriangles": 892,
+      "packedVertices": 849
+    },
+    "tempesta:Pagani_Huayra_2014_Wheel1D_3D_3DWheel1D_Material1": {
+      "node": "Wheel1D_3D_3DWheel1D",
+      "vertices": 13543,
+      "triangles": 15924,
+      "bounds": [
+        [
+          -1.0169522,
+          0.0607063,
+          -1.8121229
+        ],
+        [
+          1.01695,
+          0.6379905,
+          1.5307847
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.46429,
+      "packedTriangles": 15924,
+      "packedVertices": 13489
+    },
+    "tempesta:Pagani_Huayra_2014_Wheel1D_3D_3DWheel1D_Material1_Tyre": {
+      "node": "Wheel1D_3D_3DWheel1D_Tyre",
+      "vertices": 2400,
+      "triangles": 3120,
+      "bounds": [
+        [
+          -1.0224942,
+          0.0,
+          -1.8846452
+        ],
+        [
+          1.0224941,
+          0.7116272,
+          1.5928185
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.61805,
+      "packedTriangles": 3120,
+      "packedVertices": 2400
+    },
+    "tempesta:Pagani_Huayra_2014_Wheel1D_3D_3DWheel1D_Material1_Disc": {
+      "node": "Wheel1D_3D_3DWheel1D_Disc",
+      "vertices": 568,
+      "triangles": 480,
+      "bounds": [
+        [
+          -0.8762655,
+          0.1432273,
+          -1.7195046
+        ],
+        [
+          0.8762655,
+          0.5455856,
+          1.4505422
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.21152,
+      "packedTriangles": 480,
+      "packedVertices": 568
+    },
+    "tempesta:Pagani_Huayra_2014CalliperBadgeA_Material1": {
+      "node": "CalliperBadgeA",
+      "vertices": 16,
+      "triangles": 8,
+      "bounds": [
+        [
+          -0.9221625,
+          0.1959109,
+          -1.3990898
+        ],
+        [
+          0.9221617,
+          0.4350426,
+          1.1721562
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.50334,
+      "packedTriangles": 8,
+      "packedVertices": 16
+    },
+    "Pagani_Huayra_2014CalliperGloss_Material": {
+      "node": "CalliperGloss",
+      "vertices": 680,
+      "triangles": 656,
+      "bounds": [
+        [
+          -0.9152818,
+          0.1279461,
+          -1.7355466
+        ],
+        [
+          0.9152818,
+          0.4607224,
+          1.2164539
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.23992,
+      "packedTriangles": 656,
+      "packedVertices": 680
+    },
+    "Caliper_Color": {
+      "node": "Caliper_Color",
+      "vertices": 618,
+      "triangles": 596,
+      "bounds": [
+        [
+          -0.9180011,
+          0.1260699,
+          -1.4135522
+        ],
+        [
+          0.9180011,
+          0.493063,
+          1.2116345
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "coincidentFaces": 0,
+      "aoMean": 0.22996,
+      "packedTriangles": 596,
+      "packedVertices": 617
+    }
+  },
+  "contacts": {
+    "Coloured / Coloured_Exhaust": 64,
+    "Coloured / Grille1A": 75,
+    "Coloured / Window": 49,
+    "Coloured / Light_glass": 53,
+    "Coloured / red_glass": 39,
+    "Coloured / EngineA": 71,
+    "Coloured / InteriorA": 27,
+    "Coloured / int_Color_2": 14,
+    "Coloured / Paint": 382,
+    "Coloured / LightA": 11,
+    "Coloured_Exhaust / EngineA": 160,
+    "BadgeA / Coloured": 5,
+    "BadgeA / Carbon1": 16,
+    "BadgeA / Paint": 1,
+    "Grille1A / InteriorA": 13,
+    "Grille1A / Paint": 63,
+    "Carbon1 / Coloured": 3251,
+    "Carbon1 / Coloured_Exhaust": 54,
+    "Carbon1 / Coloured_Mirror": 5,
+    "Carbon1 / Grille1A": 109,
+    "Carbon1 / Window": 43,
+    "Carbon1 / Light_glass": 1,
+    "Carbon1 / red_glass": 18,
+    "Carbon1 / EngineA": 3511,
+    "Carbon1 / InteriorA": 2386,
+    "Carbon1 / int_Color": 576,
+    "Carbon1 / int_Color_2": 386,
+    "Carbon1 / Paint": 390,
+    "Carbon1 / ManufacturerPlateA": 4,
+    "Carbon1 / LightA": 10,
+    "Light_glass / red_glass": 12,
+    "Base / Coloured": 24,
+    "Base / Carbon1": 74,
+    "Base / Window": 39,
+    "Base / EngineA": 1,
+    "Base / Paint": 11,
+    "EngineA / InteriorA": 125,
+    "EngineA / int_Color_2": 25,
+    "EngineA / Paint": 34,
+    "EngineA / Wheel1D_3D_3DWheel1D_Disc": 104,
+    "InteriorA / Window": 4,
+    "InteriorA / int_Color": 276,
+    "InteriorA / int_Color_2": 282,
+    "InteriorA / Paint": 5,
+    "int_Color / int_Color_2": 157,
+    "C2 / Carbon1": 80,
+    "C2 / EngineA": 4,
+    "C2 / InteriorA": 134,
+    "C2 / Paint": 6,
+    "LightA / Window": 12,
+    "LightA / Light_glass": 17,
+    "Wheel1D_3D_3DWheel1D / Wheel1D_3D_3DWheel1D_Tyre": 319,
+    "Wheel1D_3D_3DWheel1D / Wheel1D_3D_3DWheel1D_Disc": 101,
+    "CalliperGloss / Wheel1D_3D_3DWheel1D_Disc": 157,
+    "Caliper_Color / Wheel1D_3D_3DWheel1D_Disc": 83,
+    "Caliper_Color / CalliperGloss": 60
+  },
+  "rawBytes": 6644980,
+  "packedBytes": 3954788,
+  "glbSHA256": "c9c2c29c365c55a5ca5c6fb3ef18a952a8b63edd9c5f4f991b482c14657045e6"
+}
