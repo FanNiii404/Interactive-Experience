@@ -1,0 +1,61 @@
+<!doctype html><html><body><canvas width="384" height="216"></canvas>
+<script type="module">
+import { AmbientLight, BoxGeometry, Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Texture, CanvasTexture, Vector3, SRGBColorSpace } from 'three'
+import {createGenericFinish} from './generic.js'
+import {adaptVehicle} from './src/vehicle/adapter.js'
+import {createContext} from '../../src/engine/context.js'
+const {scene,renderer,camera}=createContext(document.querySelector("canvas"))
+const root=new Group()
+const m=new MeshPhysicalMaterial({color:0x0ff200,metalness:.04,clearcoat:.38})
+const mesh=new Mesh(new BoxGeometry(2,1,2),m)
+mesh.name='Panel'
+root.add(mesh)
+const car=adaptVehicle(root,{schemaVersion:1,id:'test',name:'Test',brand:'Test',model:'test.glb',
+ materials:{paint:[{node:'Panel'}]},features:{paint:true,wrap:true},wraps:{layer:'textures/vehicle/wrap1.svg'},paints:{one:'#bb3300'}})
+const f=await createGenericFinish(car)
+scene.add(root)
+scene.add(new AmbientLight(0xffffff,3))
+renderer.setSize(384,216,false)
+camera.aspect=384/216
+camera.updateProjectionMatrix()
+camera.position.set(0,.5,5)
+camera.lookAt(0,.5,0)
+const gl=renderer.getContext()
+function draw(){
+ renderer.render(scene,camera)
+ const rgb=new Uint8Array(384*216*4)
+ gl.readPixels(0,0,384,216,gl.RGBA,gl.UNSIGNED_BYTE,rgb)
+ const avg=[0,0,0]
+ for(let i=0;i<rgb.length;i+=4) for(let j=0;j<3;j++)avg[j]+=rgb[i+j]/(384*216)
+ return avg.map(n=>+n.toFixed(1))
+}
+const start=draw()
+f.setCarColor('one',1)
+f.update(.5)
+const half=draw()
+f.update(.5)
+const red=draw()
+f.setWrap('layer')
+const wrap=draw()
+f.setWrap(null)
+const revert=draw()
+const film=document.createElement('canvas')
+film.width=film.height=32
+const ctx=film.getContext('2d')
+ctx.fillStyle='blue';ctx.fillRect(0,0,32,32)
+const ext=new CanvasTexture(film)
+ext.colorSpace=SRGBColorSpace
+let drop=0
+ext.addEventListener('dispose',()=>drop++)
+f.setWrap(ext)
+const blue=draw()
+f.setCarColor('one',0)
+const cleared=draw()
+f.dispose()
+mesh.geometry.dispose()
+m.dispose()
+const error=gl.getError()
+renderer.dispose()
+window.result={start,half,red,wrap,revert,blue,cleared,error,drop}
+ext.dispose()
+</script></body></html>

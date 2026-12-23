@@ -1,0 +1,181 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>性能实测</h1>
+<p>生产构建在这台机器上达到桌面 1080p 约 60 FPS 的目标。测量只包含 A 的完整车辆、灯光、地面、倒影和后期。B、C 的额外负载尚未接入。</p>
+<table>
+<thead>
+<tr>
+<th>设备和设置</th>
+<th>实测值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>设备</td>
+<td>Apple M5，16 GiB 统一内存，macOS 26.5.2</td>
+</tr>
+<tr>
+<td>浏览器</td>
+<td>Headless Chromium 161.0.8219.4，Playwright 1.66.1，WebGL 2.0，ANGLE Metal Renderer Apple M5</td>
+</tr>
+<tr>
+<td>应用</td>
+<td>Three.js 0.180.0、GSAP 3.13.0、Vite 7.3.8，localhost 生产预览</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>1920 × 1080，DPR 1，半浮点场景目标，4× MSAA，ACES，局部辉光</td>
+</tr>
+<tr>
+<td>资产</td>
+<td>Meshopt GLB 3,954,788 字节，147,656 顶点，160,438 三角形，24 网格</td>
+</tr>
+<tr>
+<td>加载</td>
+<td>三个隔离浏览器上下文依次加载。同一浏览器进程，系统缓存可能复用</td>
+</tr>
+</tbody></table>
+<h2>帧率和 GPU</h2>
+<p>先预热 2 秒，记录共享循环每帧渲染提交结束的时间。连续转场从侧面出发，每 2 秒改变相机目标，同时在橙色与青蓝色之间切换。无录屏和截图操作。抽样中所有帧的实际绘图缓冲区均为 1920 × 1080，动态分辨率未触发。下表的间隔数比采样点少 1。</p>
+<table>
+<thead>
+<tr>
+<th>样本</th>
+<th align="right">静态侧面</th>
+<th align="right">连续转场与换色</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>时长</td>
+<td align="right">7.998 秒</td>
+<td align="right">11.996 秒</td>
+</tr>
+<tr>
+<td>帧间隔数</td>
+<td align="right">480</td>
+<td align="right">720</td>
+</tr>
+<tr>
+<td>平均 FPS</td>
+<td align="right">60.02</td>
+<td align="right">60.02</td>
+</tr>
+<tr>
+<td>帧间隔中位数</td>
+<td align="right">16.60 ms</td>
+<td align="right">16.60 ms</td>
+</tr>
+<tr>
+<td>P95 / P99</td>
+<td align="right">17.70 / 17.90 ms</td>
+<td align="right">17.70 / 18.10 ms</td>
+</tr>
+<tr>
+<td>最大帧间隔</td>
+<td align="right">18.20 ms</td>
+<td align="right">20.10 ms</td>
+</tr>
+<tr>
+<td>超过 25 ms 的间隔</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>Draw calls</td>
+<td align="right">28</td>
+<td align="right">51–52</td>
+</tr>
+<tr>
+<td>绘制三角形，含全部通道</td>
+<td align="right">160,445</td>
+<td align="right">320,067–320,883</td>
+</tr>
+<tr>
+<td>几何体 / 纹理 / 着色器程序</td>
+<td align="right">28 / 29 / 20</td>
+<td align="right">28 / 29 / 20</td>
+</tr>
+</tbody></table>
+<p>静态时复用倒影，运动时增加一次半分辨率反射绘制。着色、视锥剔除和全屏通道均计入渲染统计。计时器精度和采样边界使平均值略高于 60。短测覆盖这一台设备，未测试长时间热降频、其他 GPU 或移动端性能。</p>
+<p>另开一轮使用 EXT_disjoint_timer_query_webgl2 包围当前帧的渲染提交。静态与相机运动各取得 120 次有效计时，失效次数均为 0。GPU 时间中位数分别约 11.50 和 11.59 ms，P95 分别约 13.92 和 13.63 ms。该轮单独计时，不与上表帧率样本混合。<a href="performance.json">帧率与资源原始数据</a> · <a href="gpu.json">GPU 原始计时</a></p>
+<h2>载入与释放</h2>
+<table>
+<thead>
+<tr>
+<th>导航起算</th>
+<th align="right">第 1 次</th>
+<th align="right">第 2 次</th>
+<th align="right">第 3 次</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本地 GLB 请求耗时</td>
+<td align="right">5.8 ms</td>
+<td align="right">4.4 ms</td>
+<td align="right">4.3 ms</td>
+</tr>
+<tr>
+<td>模型、材质与棚灯就绪标记</td>
+<td align="right">127.9 ms</td>
+<td align="right">118.8 ms</td>
+<td align="right">120.2 ms</td>
+</tr>
+<tr>
+<td>首帧提交完成</td>
+<td align="right">275.3 ms</td>
+<td align="right">252.6 ms</td>
+<td align="right">254.2 ms</td>
+</tr>
+</tbody></table>
+<p>首帧提交中位数 254.2 ms。计时截止于主循环首次提交绘制指令，不包含显示器扫描延迟。资源条目 encodedBodySize 合计 6,945,540 字节，不含 HTML 主文档与响应头。JS 产物约 976 kB，gzip 后约 303 kB。Vite 报单块超过 500 kB 提示，当前页面首次绘制就需要渲染器、灯光查找表与加载器，保留单包。网络部署速度未经测试。</p>
+<ul>
+<li>车辆索引和属性数组共 6,577,328 字节，材质直接引用 22 张纹理。按 RGBA8 与完整 mip 链估算约 25.32 MiB，未含按需上传的两张车衣、PMREM、深度缓冲及多重采样目标。这不是 GPU 驱动的总显存计数。</li>
+<li>依次显示两张车衣后，销毁前 Three.js 记录 28 个几何体、31 张纹理和 20 个程序。调用 dispose 并等待两帧后全部为 0，场景子对象为 0，WebGL 错误码为 0。Chromium 的 JavaScript 堆粗粒度读数前后均约 18.2 MB，未强制 GC，不能据此推断驱动和进程已立即归还全部内存。</li>
+<li>使用 Meshopt 无减面压缩、同材质静态合并、原图集复用和缓存的地面倒影。21 张 PNG 合计约 2 MiB，包含细小车标、透明裁切和切线法线。原图已满足本机指标，本次保留无损 PNG，未做 KTX2 二次压缩。两张车衣为 SVG。</li>
+<li>DPR 上限 1.75，目标总像素上限约 369 万。启动 90 帧后按平滑帧耗时判断，连续超过 20.8 ms 达 106 帧才临时将线性尺度降到 85%，恢复到 17.6 ms 以下 361 帧后回满。</li>
+</ul>
+<h2>复测</h2>
+<pre><code class="language-sh">npm ci
+npm run build
+npm run preview
+# 在另一终端单独运行
+npm run benchmark
+node scripts/gpu.mjs
+</code></pre>
+<p>默认访问 <a href="http://127.0.0.1:4173/">http://127.0.0.1:4173/</a> 。可以通过 URL 环境变量指定其他预览端口。复测会更新对应的 JSON，报告正文记录的是本次交付的样本。浏览器版本与 npm 锁文件对应，缺少本地测试浏览器时可用 <code>npx playwright install chromium</code>。</p>
+<h2>A19 复测</h2>
+<p><a href="../reference/refinement/A19/metrics.md">分档采样表</a>包含三轮导航、七类场景、首个可操作回调和第一次帧提交、绘制和计时查询。基准机同样为 Apple M5。原 60 FPS 附近的水平保留，普通档运动 GPU P95 13.24 ms，在 16.67 ms 的名义预算内仅差约 3.4 ms 到上限。两档分次运行的先后和系统波动会改变结果，不把差值分配给正式特效。</p>
+<p>采用现有 Meshopt 和 mipmaps，保留共享 atlas，几何在载入时一次生成。近景（包围盒距离低于 1.68 m）启用四组附加几何，退到 1.92 m 以上隐藏。常规与超过 12 m 的远景共用原网格，未另做简化轮廓，以免表面特效跳变。保留帧时间驱动的 85% 分辨率回退。本次未触发。原贴图和 GLB 体积下暂未引入 Draco 或 KTX2 的解码路径。未测低端移动设备。</p>
+<p>在本地 4173 运行构建预览后，使用 <code>OUT=reference/refinement/A19/metrics.json node scripts/measure-performance.mjs</code> 和 <code>node scripts/performance-report.mjs reference/refinement/A19/metrics.json</code>。若要保留历史报告，请改用新输出文件名。</p>
+<h2>A22 最终构建</h2>
+<p>同一生产入口 index-Crwf6T1c.js，Apple M5、16 GiB、macOS 26.5.2、Chromium 161 Metal，DPR 1，实际 1920×1080。两次独立运行，均有两档共十四个场景和三轮初始化。</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th align="right">FPS 范围</th>
+<th align="right">最慢场景帧时间 P95</th>
+<th align="right">运动 GPU P95 普通 / 高</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 独立</td>
+<td align="right">59.53–60.09</td>
+<td align="right">18.5 ms</td>
+<td align="right">9.95 / 10.88 ms</td>
+<td><a href="../reference/refinement/A22/metrics.md">完整指标</a></td>
+</tr>
+<tr>
+<td>A+B+C 最小示例</td>
+<td align="right">59.50–60.37</td>
+<td align="right">19.0 ms</td>
+<td align="right">12.36 / 10.02 ms</td>
+<td><a href="../reference/refinement/A22/simulated.md">完整指标</a></td>
+</tr>
+<tr>
+<td>真实 B+C</td>
+<td align="right">未测</td>
+<td align="right">未测</td>
+<td align="right">未测</td>
+<td>未提供正式模块</td>
+</tr>
+</tbody></table>
+<p>A 独立首轮 GLB 请求 7.3 ms，进入就绪点 168.6 ms，接受控制请求 174.0 ms，首次提交 374.5 ms。测量使用本机服务，外网下载不在范围。历史与当前约 60 FPS 均受显示节奏影响。模拟的普通档运动 P95 到 16.67 ms 仅相差约 4.31 ms。该差值未扣除峰值波动、复杂特效和道路，不能视为可保证的预算。主 JS 约 1,026 kB，gzip 约 322 kB，Vite 分块提示保留。</p>

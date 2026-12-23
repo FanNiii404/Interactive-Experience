@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>C 接入指南</h1>
+<p>C 负责页面、导航、色板、尺寸标注、道路和配角车辆。计划分支为 <code>feature/frontend</code>。先检查 <code>git status</code>、<code>git branch -a</code> 和 <code>git remote -v</code>。取得含本地模型、贴图的完整仓库后，在根目录使用 Node 24 执行 <code>npm ci</code>、<code>npm run dev</code>。打开终端显示的地址，通常为 <a href="http://127.0.0.1:5173/">5173</a>。A 提供全屏 WebGL 画布。正式 UI 由 C 维护。</p>
+<h2>先运行标注示例</h2>
+<p>在开发页面控制台执行以下代码。<a href="../examples/c.js">examples/c.js</a> 订阅加载和镜头事件，读取轮心标注点，逐帧投影并挂载空环境组。它不绘制正式页面。</p>
+<pre><code class="language-js">const api = window.pagani
+const { createC } = await import(&#39;/examples/c.js&#39;)
+const c = createC()
+const removeC = api.registerEffect(&#39;mock-c&#39;, c)
+const offReady = api.onVehicleReady(() =&gt; {
+  console.log(api.getChapter(), api.getCameraPresets())
+  c.requestView(&#39;frontLeft&#39;, 0.8)
+})
+</code></pre>
+<p>等待几帧后读取 <code>c.screen</code>、<code>c.transition</code>、<code>c.frames</code>。调用 <code>offReady()</code> 和 <code>removeC()</code> 完成卸载。页面加载结束后才注册时，<code>c.progress</code> 可能仍为 <code>null</code>，以就绪回调为准。</p>
+<h2>从加载到交互</h2>
+<ol>
+<li>装配模块接收 <code>api</code>，调试时可读 <code>window.pagani</code>。尽早使用 <code>onVehicleLoadProgress(({ id, progress }) =&gt; …)</code>，把 0 到 1 的阶段值显示为进度。<code>onVehicleReady(root)</code> 在车辆已可用时立即执行。需要车身的按钮在此时启用。</li>
+<li>初始章节为 <code>hero</code>。<code>getChapter()</code> 读取当前值，<code>onChapterChange((next, previous) =&gt; …)</code> 只报告变化。<code>setChapter</code> 接受 <code>hero</code>、<code>dimensions</code>、<code>aerodynamics</code>、<code>radar</code>，依次使用 <code>side</code>、<code>dimensions</code>、<code>aerodynamics</code>、<code>radar</code>。重复章节不重置相机。</li>
+<li>用 <code>getCameraPresets()</code> 生成机位入口。用 <code>setCameraPreset(name, seconds)</code> 请求切换，默认 1.2 秒。驾驶舱可选 <code>cockpit</code>、<code>driver</code>、<code>passenger</code>、<code>firstPerson</code>。<code>onCameraTransition</code> 给出 <code>start</code>、<code>end</code> 或 <code>interrupt</code>。用 <code>id</code> 区分旧请求与新请求，零秒请求可同步开始、结束。机位选择不改章节。</li>
+<li>拖动页面控件前调用 <code>setControlsEnabled(false)</code>，退出交互后恢复。多个弹层同时占用输入时，由 C 统一决定最后一次释放。转场中宿主暂时接管输入。禁止直接改相机、OrbitControls 或车身材质。</li>
+<li><code>registerEffect</code> 同步调用 <code>init(api)</code>，每帧 <code>update(dt)</code> 的单位为秒。<code>dispose()</code> 中解除监听、移除 DOM 和自有场景对象、释放自有资源。异步操作结束时确认模块仍在用。卸载模块只调用返回的注销函数。</li>
+</ol>
+<h2>色板、车衣与灯光</h2>
+<pre><code class="language-js">api.setCarColor(&#39;olive&#39;)
+api.setCarColor(&#39;#edcadc&#39;, 0)
+api.setWrap(&#39;wrap1&#39;)
+api.setWrap(&#39;wrap2&#39;)
+api.setWrap(null)
+api.setLightsEnabled(false)
+api.setLightsEnabled(true)
+</code></pre>
+<p>以上逐句试用。七色依次为 <code>cyan</code>、<code>olive</code>、<code>silver</code>、<code>mauve</code>、<code>pink</code>、<code>orange</code>、<code>yellow</code>。切色默认 0.65 秒，会淡出已用车衣。外部纹理使用 UV0、sRGB 和 <code>flipY = false</code>，由提供者在确认未被引用后释放。<code>getQuality()</code>、<code>setQuality(&#39;normal&#39;)</code> 与 <code>setQuality(&#39;high&#39;)</code> 控制漆面细节。灯芯开关独立于棚灯，章节和灯光映射见<a href="INTEGRATION.md">接入指南</a>。</p>
+<h2>标注与环境</h2>
+<ul>
+<li><code>getVehicleBounds()</code> 返回世界坐标副本，宽、高、长分别沿 X、Y、Z，单位米。含外镜几何宽度和厂家车宽分开标注。<code>getVehicleAnchors()</code> 提供 <code>center</code> 及四个轮心。缺少某点时隐藏相应标注。</li>
+<li>每帧把世界点传给 <code>projectToScreen(point)</code>。<code>x</code>、<code>y</code> 是视口 CSS 像素。<code>visible</code> 为假时隐藏，当前不含遮挡测试。不要再乘 DPR。详见<a href="SCENE_COORDINATES.md">坐标换算</a>。</li>
+<li>道路和配角车挂到 <code>getEnvironmentGroup()</code> 下各自的子组，使用默认图层。地面 Y=0，车头 +Z，车左 +X。扩展只移除自己的子组，禁止向主车根节点挂载道路或调用 <code>api.dispose()</code> 卸载单一页面。</li>
+</ul>
+<h2>自检</h2>
+<p>在第二终端执行 <code>npm test</code>、<code>node scripts/camera-check.mjs</code> 和 <code>node scripts/integration-check.mjs</code>。缺测试浏览器时执行 <code>npx playwright install chromium</code>。检查进度早订阅、重复切章、镜头打断、屏幕投影与反复挂卸。联调脚本使用最小示例，真实 UI 的布局、触摸与负载仍需另测。</p>
+<p><a href="INTEGRATION_TESTS.md">联调测试记录</a> · <a href="VEHICLE_API.md">接口与全部机位</a> · <a href="API_CONTRACT.md">事件契约</a> · <a href="CAMERA_REFINEMENT.md">摄影说明</a> · <a href="TEAM_ROLES.md">协作归属</a></p>
+<h2>车型数据与切换</h2>
+<p>用 getVehicleList() 枚举只读配置的 brand、name、year、thumbnail、paints、wraps。缩略图和年款可能为 null。不要把包围盒宽度直接标成官方车宽。onVehicleReady 首次绑定，onVehicleChange 成功后更新选中项和功能、机位、标注锚点。可用 <a href="../examples/c.js">示例 C</a> 复验投影。每帧用 projectToScreen 更新 CSS 坐标，页面卸载时移除环境组下自己的子树。</p>
+<p>按 getVehicleFeatures() 隐藏缺失的车衣、座舱和灯光入口。doors、activeAero 为 false 时不要显示动作按钮。读取 getCameraPresets() 过滤机位。切换时 await switchVehicle(id)，到成功事件再替换旧界面。按 id 和 operation 隔离预载进度。遇 AbortError 忽略过期请求，其他错误显示给用户并保留原选择。<a href="VEHICLE_SWITCHING.md">车型 API</a> · <a href="VEHICLE_TEST_REPORT.md">测试与实测边界</a>。</p>

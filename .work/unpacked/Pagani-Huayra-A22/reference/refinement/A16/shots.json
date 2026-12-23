@@ -1,0 +1,84 @@
+{
+  "device": {
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+  },
+  "records": [
+    {
+      "command": "engine",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.18,
+        2.44,
+        -1.74
+      ],
+      "meshes": 28,
+      "error": 0
+    },
+    {
+      "command": "exhaust",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.2165845488922648,
+        0.8924887172171257,
+        -3.1889501899663575
+      ],
+      "meshes": 28,
+      "error": 0
+    },
+    {
+      "command": "rear45",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        5.2898921712435145,
+        1.5739965021967248,
+        -5.700831030228395
+      ],
+      "meshes": 28,
+      "error": 0
+    },
+    {
+      "command": "rear",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        5.951089466190718e-16,
+        1.0021159985178891,
+        -6.672565119290209
+      ],
+      "meshes": 28,
+      "error": 0
+    },
+    {
+      "command": "top",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.0013168874871548996,
+        8.269510818080157,
+        -0.03360218357142709
+      ],
+      "meshes": 28,
+      "error": 0
+    }
+  ]
+}

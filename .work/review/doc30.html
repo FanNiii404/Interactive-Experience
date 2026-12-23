@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>精修棚光候选</h1>
+<p>在浏览器控制台运行 <code>pagani.setLook(&#39;balanced&#39;)</code>。复位用 <code>pagani.setLook(&#39;A&#39;)</code>。API 不持久化美术选择。相同车、青蓝、1920×1080，未使用自动曝光或布景照片替代渲染。</p>
+<table>
+<thead>
+<tr>
+<th>调用名</th>
+<th>侧面</th>
+<th>前斜</th>
+<th>取舍</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>reference</td>
+<td><a href="../reference/refinement/A17/side~reference~cyan.png">侧面</a></td>
+<td><a href="../reference/refinement/A17/frontLeft~reference~cyan.png">前斜</a></td>
+<td>对照 0–4、85–100 秒顶板、侧面尺度和倒影，白板较亮、轮廓较柔</td>
+</tr>
+<tr>
+<td>studio</td>
+<td><a href="../reference/refinement/A17/side~studio~cyan.png">侧面</a></td>
+<td><a href="../reference/refinement/A17/frontLeft~studio~cyan.png">前斜</a></td>
+<td>侧条与背光不对称，压暗地面，强化轮拱过渡</td>
+</tr>
+<tr>
+<td>balanced</td>
+<td><a href="../reference/refinement/A17/side~balanced~cyan.png">侧面</a></td>
+<td><a href="../reference/refinement/A17/frontLeft~balanced~cyan.png">前斜</a></td>
+<td>降低可见顶板亮度，保留车门和前唇细节，参考 32–40 秒环绕构图</td>
+</tr>
+</tbody></table>
+<p>另保留 <a href="../reference/refinement/A17/side~A~cyan.png">A</a>、<a href="../reference/refinement/A17/side~B~cyan.png">B</a>、<a href="../reference/refinement/A17/side~C~cyan.png">C</a> 参数。不同车身轮廓、轴距及 UI 留白导致对照不可能逐像素一致。最终选择归负责人。</p>
+<p>配置见 <code>src/lighting/index.js</code> 与 <code>src/materials/finish.js</code>。线性 HDR 经 PMREM 过滤，实体主光与画面顶部可见丝幕分离。新增候选用两侧长条、前补和后缘矩形光，原环境包含反射板。以 ACES Filmic 压缩亮部，半浮点 MSAA 后期最终一次输出 sRGB。倒影复用单主相机，按需更新，1080p 主视图对应 960×540 反射，保留 mip 链和接触图。近处采样集中，远处扩大采样并按距离衰减。画面外的物体受平面反射视锥限制。</p>

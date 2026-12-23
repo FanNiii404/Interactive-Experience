@@ -1,0 +1,120 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>参考镜头和灯光</h1>
+<h2>从录屏测量</h2>
+<p>原文件长约 105.17 秒，画幅 1280 × 662，30 fps。使用解码帧检查 0–4 秒、32–40 秒、85–100 秒，另对章节转换取样。有效区去除顶部 22 像素的浏览器栏，按约 2:1 构图。原片中的界面、指针、作者标记仅存在于参考帧。</p>
+<table>
+<thead>
+<tr>
+<th>原片位置</th>
+<th>观察</th>
+<th>交给 B、C 的调用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–2 秒</td>
+<td>左向正侧、车体约占宽 65%，车身中心在有效高约 53%，顶部白色柔光板可见约 7% 的画高。车底暗，反射过渡到前景</td>
+<td>初始 hero，side，cyan</td>
+</tr>
+<tr>
+<td>3–4 秒</td>
+<td>左前转向后压暗棚灯，出现高速光轨</td>
+<td>由交互方调用 setCameraPreset(&#39;frontLeft&#39;, 1.2) 与 setLightingPreset(&#39;speed&#39;)。光轨由 B 绘制</td>
+</tr>
+<tr>
+<td>24 秒</td>
+<td>近垂直俯拍，车头向上</td>
+<td>setCameraPreset(&#39;radarTop&#39;)，需要明亮棚灯时用 setLightingPreset(&#39;studio&#39;)</td>
+</tr>
+<tr>
+<td>32–36 秒</td>
+<td>后侧回转至前侧，尺寸线出现。高光沿车肩移动，灯板透视改变</td>
+<td>reflection → dimensions，尺寸线和文案由 C 控制</td>
+</tr>
+<tr>
+<td>37–40 秒</td>
+<td>回到首页，再进入近正前尺寸镜头</td>
+<td>hero → dimensions，可插入 front</td>
+</tr>
+<tr>
+<td>48–57 秒</td>
+<td>顶光存在，车体周围显现白色等高线</td>
+<td>aerodynamics 默认保持亮棚，等高线由 B 控制</td>
+</tr>
+<tr>
+<td>60–70 秒</td>
+<td>黑底、暗车身、局部头灯和气流</td>
+<td>setLightingPreset(&#39;flow&#39;)，气流由 B 控制</td>
+</tr>
+<tr>
+<td>72–84 秒</td>
+<td>斜俯远景，背景变暗，车辆缩小</td>
+<td>radar → radarWide，扫描、道路和配角车分别交给 B、C</td>
+</tr>
+<tr>
+<td>85–87 秒</td>
+<td>从后侧回到正侧，灯板恢复全亮</td>
+<td>setChapter(&#39;hero&#39;)</td>
+</tr>
+<tr>
+<td>88–96 秒</td>
+<td>橄榄绿、银灰、紫灰、粉、橙、黄</td>
+<td>setCarColor，过渡默认 0.65 秒，由 C 决定触发时刻</td>
+</tr>
+<tr>
+<td>97–100 秒</td>
+<td>蓝白和深蓝两款车衣</td>
+<td>setWrap(&#39;wrap1&#39;) 或 setWrap(&#39;wrap2&#39;)</td>
+</tr>
+</tbody></table>
+<p>章节调度不自动播放 105 秒录屏。表中的箭头表示可选调用顺序。灯光预设在共享时间中指数过渡。调用新的章节会恢复对应的默认棚灯，相同章节重复调用不重置。手动恢复时用 setLightingPreset(&#39;studio&#39;)。</p>
+<h2>成像</h2>
+<ul>
+<li>车辆用原模型的分离法线、线性工作空间与 sRGB 输出。实际照明来自 3.2 × 5.2 米的 RectAreaLight，以及 <a href="../public/hdr/studio.hdr">自建棚灯 HDR</a> 的 PMREM。HDR 含两侧大面积渐变柔光板、水平窄条、前方补光、后缘高光和低强度地面反弹。没有户外全景。执行 <code>node scripts/environment.mjs</code> 可再生成。</li>
+<li>画面顶部的柔光布为单独的可见平面。其机架根据方位角和取景调整位置与倾角，使投影近似原片。进入近景和俯视时淡出，实际顶灯与反射环境保持在世界空间。</li>
+<li>地面遮蔽由部署 GLB 的最低表面按 64 像素/米栅格化，以近、中、远三层距离卷积形成 256 × 384 的单通道接触图。轮胎与底盘参与计算。更换车辆几何后执行 <code>node scripts/contact.mjs</code>。这是静态环境遮蔽，不会跟随单独移动的车轮。</li>
+<li>倒影用同一台相机临时反射观察矩阵，绘制后立即恢复。采用独立图层、半分辨率目标、渐进模糊、视角衰减和接触图遮挡。只在相机、车漆、光照、画幅改变时重绘倒影。图层 1 预留，B、C 的场景物体请留在默认图层。</li>
+<li>EffectComposer 执行场景通道和输出通道。在半浮点渲染目标以最多 4 样本 MSAA 保留边缘。ACES 输出前仅对亮度峰值超过阈值的邻域叠加小范围辉光。透明灯罩、内层发光材质和仪表均沿用实车部件。</li>
+</ul>
+<h2>三个候选</h2>
+<p>A 是待选默认预览。B 提高顶灯与底漆金属度，收紧高光。C 增加柔光填充并减弱地板反射。A、B、C 表示备选灯光和材质组合，与三人职责代号无关。下图自上而下为 A、B、C，每行从左至右为侧视、左前 45° 和漆面近景。</p>
+<p><img src="../reference/candidates.jpg" alt="灯光与漆面方案对比"></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th align="right">A</th>
+<th align="right">B</th>
+<th align="right">C</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>环境强度</td>
+<td align="right">1.00</td>
+<td align="right">0.79</td>
+<td align="right">1.19</td>
+</tr>
+<tr>
+<td>顶灯强度</td>
+<td align="right">0.64</td>
+<td align="right">1.29</td>
+<td align="right">0.36</td>
+</tr>
+<tr>
+<td>ACES 曝光</td>
+<td align="right">0.92</td>
+<td align="right">0.90</td>
+<td align="right">0.91</td>
+</tr>
+<tr>
+<td>地面反射系数倍率</td>
+<td align="right">1.22</td>
+<td align="right">1.12</td>
+<td align="right">0.92</td>
+</tr>
+<tr>
+<td>近景</td>
+<td align="right"><a href="../reference/looks/A_paint.png">A</a></td>
+<td align="right"><a href="../reference/looks/B_paint.png">B</a></td>
+<td align="right"><a href="../reference/looks/C_paint.png">C</a></td>
+</tr>
+</tbody></table>
+<p>用 <code>api.setLook(&#39;B&#39;)</code> 切换。漆面参数见 <a href="MATERIAL_MAP.md">材质表</a>，完整图见 <a href="../reference/looks/">候选目录</a>。</p>

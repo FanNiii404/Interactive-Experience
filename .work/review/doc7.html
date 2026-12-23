@@ -1,0 +1,82 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>相机系统</h1>
+<p>A 维护唯一的透视相机。B、C 通过 <code>api.getCamera()</code> 读取矩阵，用 <code>api.setCameraPreset(name, seconds)</code> 发起转场。C 切换章节时调用一次 <code>api.setChapter()</code> 即可。共享相机随章节切换，无需重复请求相同镜头。</p>
+<pre><code class="language-js">api.onVehicleReady(() =&gt; {
+  api.setCameraPreset(&#39;frontLeft&#39;, 1.2)
+})
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>取景</th>
+<th>参考依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>side</td>
+<td>左侧正侧，车头在画面左侧</td>
+<td>1 秒、37 秒、91 秒</td>
+</tr>
+<tr>
+<td>dimensions</td>
+<td>右前方，保留尺寸线空间</td>
+<td>42 秒</td>
+</tr>
+<tr>
+<td>aerodynamics</td>
+<td>右前方抬高机位，保留周边空间</td>
+<td>48 秒</td>
+</tr>
+<tr>
+<td>radar</td>
+<td>右后方斜俯，车头朝右</td>
+<td>72 秒</td>
+</tr>
+<tr>
+<td>radarTop</td>
+<td>车头朝上的垂直远景，车高占画面约 58%</td>
+<td>24 秒</td>
+</tr>
+<tr>
+<td>radarWide</td>
+<td>左后方远景，保留近车道空间</td>
+<td>81 秒</td>
+</tr>
+<tr>
+<td>front / rear</td>
+<td>正前 / 正后</td>
+<td>检查造型对称性和灯具</td>
+</tr>
+<tr>
+<td>frontLeft / frontRight / rear45</td>
+<td>左前 / 右前 / 左后 45°</td>
+<td>检查车身转折和轮拱</td>
+</tr>
+<tr>
+<td>top</td>
+<td>近垂直俯视，车头朝左</td>
+<td>留 0.01° 防止朝向在极点翻转</td>
+</tr>
+<tr>
+<td>low / reflection</td>
+<td>低机位 / 左后侧，给地板反射留空间</td>
+<td>检查接地与倒影</td>
+</tr>
+<tr>
+<td>paint / carbon</td>
+<td>左后翼子板 / 中置排气上方的碳纤维外壳</td>
+<td>材质特写</td>
+</tr>
+<tr>
+<td>wheel / glass / headlight / exhaust</td>
+<td>左前轮 / 风挡和驾驶室 / 左前灯 / 车尾四出排气</td>
+<td>部件特写</td>
+</tr>
+</tbody></table>
+<p>参考视频未对每个局部近拍，表中这些特写用于检查原车。机位名称区分大小写。默认过渡为 1.2 秒，0 秒可用于截图定格。负数、非有限时长与未知机位均抛出 RangeError。新请求从当前机位接续，取消上一段过渡。完成后恢复最近一次 <code>api.setControlsEnabled(boolean)</code> 的值。拖动旋转，滚轮缩放，触屏支持单指旋转和双指缩放。</p>
+<h2>取景与运行</h2>
+<p>相机垂直视场为 23.5°。全车机位先抽样变换后的模型顶点，根据水平与垂直视锥求取距离，再按车顶和轮胎的投影修正纵向构图。横屏首页目标车宽 65%，中心高度为有效画面自上而下的 53.3%。窄屏提高横向占比至最多约 87%。特写焦点以米表示，轮毂从实测轮心偏向轮辋。更换模型时需要重新检查焦点。</p>
+<p>主循环以秒为单位推进暂停的 GSAP 补间。相机沿方位角短弧移动，按距离比例平滑变焦，镜头保持在车辆外扩 0.16 m 的包围盒之外，镜头高度下限为 0.095 m。过渡期间忽略拖动与滚轮，避免两套逻辑同时控制姿态。视口尺寸变化会重算命名镜头，手动拖动后保留观察方向。销毁时释放控制器和补间。</p>
+<h2>校验记录</h2>
+<p>以交付的 GLB 测试时，遍历全部顶点测得 side 在 1920 × 1080 画面的宽占比为 65.05%，中心为 (49.97%, 53.36%)。按视频有效区约 1280 × 640 计算，宽占比约为 65.0%。在 390 × 844 画面中为 87.16%。radarTop 在 1920 × 1080 画面中的高度占比为 58.22%，中心为 (50.00%, 55.92%)。取景按车身几何计算，不计阴影、地板、辉光。</p>
+<p>以 1/60 秒推进，在上述三种尺寸下逐一测试 20 × 20 种起止机位，逐帧检查镜头位置及结束位置。另在 Chromium 实际触发鼠标拖动和滚轮，检查输入锁定、转场期间拖动、完成后恢复操作，以及中断转场和改动窗口尺寸。详见<a href="INTERACTIONS.md">交互回归</a>。此处仅衡量几何取景与输入行为，最终材质、灯光及帧率见 A 项目截图和性能报告。</p>

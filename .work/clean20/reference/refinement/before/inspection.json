@@ -1,0 +1,462 @@
+{
+  "revision": "c079255",
+  "mode": "inspection",
+  "script": "index-CnVVE6Ob.js",
+  "device": {
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+  },
+  "shots": [
+    {
+      "file": "hood.jpg",
+      "name": "hood",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.55,
+        2.19,
+        3.05
+      ],
+      "orientation": [
+        -0.3726306371610089,
+        0.16279839915998962,
+        0.0665785924642409,
+        0.9111588119013094
+      ],
+      "fov": 32,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "paintMacro.jpg",
+      "name": "paintMacro",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        1.45,
+        0.685,
+        -0.129
+      ],
+      "orientation": [
+        -0.0093397498011317,
+        0.7272852304326717,
+        0.009898948175869657,
+        0.6862003887299681
+      ],
+      "fov": 13,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "taillight.jpg",
+      "name": "taillight",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        1.08,
+        0.91,
+        -2.89
+      ],
+      "orientation": [
+        -0.015175599799706703,
+        0.9798342433745373,
+        0.08186297157778996,
+        0.18163978244267184
+      ],
+      "fov": 21,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "tread.jpg",
+      "name": "tread",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        1.38,
+        0.13,
+        -2.61
+      ],
+      "orientation": [
+        0.0011344318355000656,
+        0.9624523245329869,
+        -0.004022703586496895,
+        0.2714185953860123
+      ],
+      "fov": 17,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "caliper.jpg",
+      "name": "caliper",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        1.48,
+        0.322,
+        1.028
+      ],
+      "orientation": [
+        -0.006923622638538639,
+        0.7545964310473579,
+        0.007962972901291217,
+        0.6561043215546765
+      ],
+      "fov": 29,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "engine.jpg",
+      "name": "engine",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.18,
+        2.44,
+        -1.74
+      ],
+      "orientation": [
+        -0.06216751319473994,
+        0.8386117432059398,
+        0.5322316111450911,
+        0.09795435956697959
+      ],
+      "fov": 26,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "cockpit.jpg",
+      "name": "cockpit",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        0,
+        0.904,
+        -0.32
+      ],
+      "orientation": [
+        0,
+        0.9871622246167117,
+        0.15972082609911872,
+        0
+      ],
+      "fov": 54,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "driver.jpg",
+      "name": "driver",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        -0.211,
+        0.833,
+        0.587
+      ],
+      "orientation": [
+        -0.12067193879640913,
+        -0.3233263156918082,
+        -0.041611338527349905,
+        0.9376389887767248
+      ],
+      "fov": 57,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "passenger.jpg",
+      "name": "passenger",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.119,
+        0.847,
+        0.529
+      ],
+      "orientation": [
+        -0.13806224988454024,
+        0.31830038514274017,
+        0.04691456314573218,
+        0.9367084411595997
+      ],
+      "fov": 61,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "stitching.jpg",
+      "name": "stitching",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.018,
+        0.762,
+        0.234
+      ],
+      "orientation": [
+        -0.18944156925572805,
+        -0.1991963742873309,
+        -0.03928093450797122,
+        0.9606714862495345
+      ],
+      "fov": 26,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "steering.jpg",
+      "name": "steering",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.292,
+        0.736,
+        -0.023
+      ],
+      "orientation": [
+        0.0023047238950475515,
+        0.9969899036737041,
+        0.07025816324690419,
+        -0.03270490357174532
+      ],
+      "fov": 50,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "gauges.jpg",
+      "name": "gauges",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.318,
+        0.824,
+        0.294
+      ],
+      "orientation": [
+        0.0014188996873964947,
+        0.983648234587491,
+        0.17992766972661262,
+        -0.007756995767715825
+      ],
+      "fov": 38,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "console.jpg",
+      "name": "console",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        -0.145,
+        0.694,
+        0.27
+      ],
+      "orientation": [
+        0.02052856001479354,
+        0.978927503363075,
+        0.12622681492027335,
+        -0.1592052529853802
+      ],
+      "fov": 58,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "shifter.jpg",
+      "name": "shifter",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        -0.277,
+        0.533,
+        0.336
+      ],
+      "orientation": [
+        0.10831128513425946,
+        0.8451239001761434,
+        0.18724951138393636,
+        -0.4888475011188113
+      ],
+      "fov": 52,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "seatbelt.jpg",
+      "name": "seatbelt",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.377,
+        0.852,
+        0.07
+      ],
+      "orientation": [
+        -0.036852702577476644,
+        -0.214815089157009,
+        -0.008111804336126075,
+        0.9759254860969738
+      ],
+      "fov": 37,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "door.jpg",
+      "name": "door",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.095,
+        0.676,
+        0.021
+      ],
+      "orientation": [
+        -0.05199278544408496,
+        -0.8477243611145433,
+        -0.08458801069340738,
+        0.5210614419448407
+      ],
+      "fov": 51,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "pedals.jpg",
+      "name": "pedals",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.252,
+        0.367,
+        0.532
+      ],
+      "orientation": [
+        0.0021926387279947585,
+        0.9967304176652365,
+        0.0753873620629992,
+        -0.02898986853150333
+      ],
+      "fov": 35,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    },
+    {
+      "file": "firstPerson.jpg",
+      "name": "firstPerson",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.323,
+        0.91,
+        -0.153
+      ],
+      "orientation": [
+        -0.004508593716072523,
+        0.9934971327079162,
+        0.10555778898673582,
+        0.042434338313261155
+      ],
+      "fov": 56,
+      "near": 0.012,
+      "far": 200,
+      "look": "A",
+      "chapter": "hero",
+      "meshes": 24
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+
+> pagani-huayra-experience@1.0.0 benchmark
+> node scripts/performance.mjs
+
+{
+  "date": "2026-12-23T06:52:26.531Z",
+  "url": "http://127.0.0.1:4173/",
+  "version": "161.0.8219.4",
+  "os": "macOS 26.5.2",
+  "cpu": "Apple M5",
+  "memory": 17179869184,
+  "glbBytes": 3954788,
+  "loads": [
+    {
+      "vehicleReadyMs": 127.89999997615814,
+      "submitMs": 275.30000001192093,
+      "glbMs": 5.800000011920929,
+      "totalPayloadBytes": 6945540,
+      "script": "index-CnVVE6Ob.js"
+    },
+    {
+      "vehicleReadyMs": 118.80000001192093,
+      "submitMs": 252.60000002384186,
+      "glbMs": 4.399999976158142,
+      "totalPayloadBytes": 6945540,
+      "script": "index-CnVVE6Ob.js"
+    },
+    {
+      "vehicleReadyMs": 120.19999998807907,
+      "submitMs": 254.19999998807907,
+      "glbMs": 4.300000011920929,
+      "totalPayloadBytes": 6945540,
+      "script": "index-CnVVE6Ob.js"
+    }
+  ],
+  "device": {
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+  },
+  "graphics": {
+    "geometryAttributeBytes": 6577328,
+    "vehicleMaterialTextures": 22,
+    "materialRGBA8BytesWithMips": 26554069.33333333,
+    "maxSamples": 8,
+    "gpuTimer": true,
+    "maxTextureSize": 16384
+  },
+  "idle": {
+    "frames": 480,
+    "durationMs": 7997.800000011921,
+    "fps": 60.0165045386587,
+    "medianMs": 16.600000023841858,
+    "p95Ms": 17.69999998807907,
+    "p99Ms": 17.899999976158142,
+    "maxMs": 18.19999998807907,
+    "over25ms": 0,
+    "counts": {
+      "28/160445/1920/1080": 481
+    },
+    "memory": {
+      "geometries": 28,
+      "textures": 29,
+      "programs": 20,
+      "heap": 18200000,
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "motion": {
+    "frames": 720,
+    "durationMs": 11996.400000035763,
+    "fps": 60.01800540144156,
+    "medianMs": 16.600000023841858,
+    "p95Ms": 17.69999998807907,
+    "p99Ms": 18.099999964237213,
+    "maxMs": 20.100000023841858,
+    "over25ms": 0,
+    "counts": {
+      "52/320883/1920/1080": 630,
+      "51/320067/1920/1080": 91
+    },
+    "memory": {
+      "geometries": 28,
+      "textures": 29,
+      "programs": 20,
+      "heap": 18200000,
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "cleanup": {
+    "before": {
+      "geometries": 28,
+      "textures": 31,
+      "programs": 20,
+      "heap": 18200000,
+      "width": 1920,
+      "height": 1080
+    },
+    "after": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "heap": 18200000,
+      "width": 1920,
+      "height": 1080
+    },
+    "objects": 0,
+    "webglError": 0
+  }
+}

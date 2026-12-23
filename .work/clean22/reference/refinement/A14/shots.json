@@ -1,0 +1,129 @@
+{
+  "device": {
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+  },
+  "records": [
+    {
+      "command": "stitching",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.018,
+        0.762,
+        0.234
+      ],
+      "meshes": 25,
+      "error": 0
+    },
+    {
+      "command": "driver",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        -0.211,
+        0.833,
+        0.587
+      ],
+      "meshes": 25,
+      "error": 0
+    },
+    {
+      "command": "passenger",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.119,
+        0.847,
+        0.529
+      ],
+      "meshes": 25,
+      "error": 0
+    },
+    {
+      "command": "seatbelt",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.377,
+        0.852,
+        0.07
+      ],
+      "meshes": 25,
+      "error": 0
+    },
+    {
+      "command": "door",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.095,
+        0.676,
+        0.021
+      ],
+      "meshes": 25,
+      "error": 0
+    },
+    {
+      "command": "glass",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        1.2511112034734087,
+        1.3115382528305053,
+        1.6613892685592964
+      ],
+      "meshes": 25,
+      "error": 0
+    },
+    {
+      "command": "driver~A~cyan~inside",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        -0.211,
+        0.833,
+        0.587
+      ],
+      "meshes": 25,
+      "error": 0
+    },
+    {
+      "command": "passenger~A~cyan~inside",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.119,
+        0.847,
+        0.529
+      ],
+      "meshes": 25,
+      "error": 0
+    }
+  ]
+}

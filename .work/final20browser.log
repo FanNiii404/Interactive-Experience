@@ -1,0 +1,193 @@
+
+> pagani-huayra-experience@1.0.0 test:browser
+> node scripts/probe.mjs && node scripts/interactions.mjs
+
+{
+  keys: [
+    'getScene',
+    'getRenderer',
+    'getCamera',
+    'getEnvironmentGroup',
+    'getVehicleAnchors',
+    'projectToScreen',
+    'getDepthInfo',
+    'registerPostPass',
+    'onVehicleLoadProgress',
+    'getVehicle',
+    'getVehicleBounds',
+    'getVehicleMeshes',
+    'getWheelPositions',
+    'getVehicleMaterials',
+    'getChapter',
+    'getElapsedTime',
+    'overrideVehicleMaterials',
+    'getOriginalMaterial',
+    'setLightsEnabled',
+    'getLightsEnabled',
+    'getDetailLevel',
+    'getQuality',
+    'setQuality',
+    'setCarColor',
+    'setWrap',
+    'setChapter',
+    'getCameraPresets',
+    'onCameraTransition',
+    'setCameraPreset',
+    'setControlsEnabled',
+    'registerUpdate',
+    'registerEffect',
+    'onVehicleReady',
+    'onChapterChange',
+    'setLook',
+    'getLook',
+    'setLightingPreset',
+    'dispose'
+  ],
+  events: [
+    true,
+    [ 'dimensions', 'hero' ],
+    [ 'hero', 'dimensions' ],
+    'disposed'
+  ],
+  scene: true,
+  camera: true,
+  renderer: true,
+  webgl: 'WebGL 2.0 (OpenGL ES 3.0 Chromium)',
+  gpu: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)',
+  ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36'
+}
+{
+  "url": "http://127.0.0.1:5173/",
+  "paths": {
+    "views": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1280,
+        640
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "paths": 1200,
+    "maxError": 8.293461403741098e-12
+  },
+  "device": {
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+  },
+  "landscape": {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 0.6505261746011632,
+    "height": 0.3127262363665452,
+    "center": [
+      0.4997369126994181,
+      0.5335632016844662
+    ]
+  },
+  "radarTop": {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 0.1731965845650563,
+    "height": 0.5821521474451599,
+    "center": [
+      0.5,
+      0.5592281708645657
+    ]
+  },
+  "portrait": {
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 0.8715663646596437,
+    "height": 0.10650968750469131,
+    "center": [
+      0.49921681767017734,
+      0.5331873455505418
+    ]
+  },
+  "pointerCapture": [
+    true,
+    false,
+    false,
+    true
+  ],
+  "camera": {
+    "presets": 20,
+    "events": [
+      [
+        "hero",
+        "dimensions"
+      ],
+      [
+        "dimensions",
+        "aerodynamics"
+      ],
+      [
+        "aerodynamics",
+        "radar"
+      ],
+      [
+        "radar",
+        "hero"
+      ]
+    ],
+    "frames": 748,
+    "failures": 0,
+    "minY": 0.19355958309078958
+  },
+  "paint": {
+    "cyan": {
+      "hex": "#08bdd1",
+      "fraction": 0.4128118287353545
+    },
+    "olive": {
+      "hex": "#71775e",
+      "fraction": 0.41198730468749994
+    },
+    "silver": {
+      "hex": "#d9dada",
+      "fraction": 0.41198730468750017
+    },
+    "mauve": {
+      "hex": "#625869",
+      "fraction": 0.41198730468749994
+    },
+    "pink": {
+      "hex": "#edcadc",
+      "fraction": 0.4111638792724728
+    },
+    "orange": {
+      "hex": "#ff782c",
+      "fraction": 0.4128118287353543
+    },
+    "yellow": {
+      "hex": "#ffc30a",
+      "fraction": 0.41116387927245807
+    }
+  },
+  "wrap": {
+    "first": 59.432180851063826,
+    "second": 69.29728132387707,
+    "between": 26.46764184397163,
+    "restored": 0
+  },
+  "contract": {
+    "invalid": 9,
+    "ready": 1,
+    "updates": 5,
+    "disposed": 1,
+    "releases": 1
+  }
+}

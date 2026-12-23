@@ -1,0 +1,60 @@
+M C2 [0.5, 0.5, 0.5, 1.0] []
+M Caliper_Color [0.28671327233314514, 0.0, 0.0, 1.0] ['Global_Texture_Calliper_Normal.png']
+M int_Color [0.1678321659564972, 0.1678321659564972, 0.1678321659564972, 1.0] ['Pagani_Huayra_2014_InteriorA_Normal.png', 'InteriorA_DiffuseAOSO.png']
+M int_Color_2 [0.5, 0.5, 0.5, 1.0] ['Pagani_Huayra_2014_InteriorA_Normal.png', 'InteriorA_DiffuseAOSO.png']
+M Light_glass [0.0, 0.0, 0.0, 1.0] []
+M Pagani_Huayra_2014CalliperGloss_Material [1.0, 1.0, 1.0, 1.0] ['Global_Texture_Calliper_diff.png', 'Global_Texture_Calliper_Normal.png', 'Global_Texture_Calliper_diff.png']
+M red_glass [0.5, 0.0, 0.0, 1.0] []
+M tempesta:Pagani_Huayra_2014_Wheel1D_3D_3DWheel1D_Material1 [1.0, 1.0, 1.0, 1.0] ['Wheel1D_DiffuseAOSO.png', 'Pagani_Huayra_2014_Wheel1A_Normal.png', 'Wheel1D_DiffuseAOSO.png']
+M tempesta:Pagani_Huayra_2014BadgeA_Material1 [1.0, 1.0, 1.0, 1.0] ['BadgeA_DiffuseAOSO.png', 'Pagani_Huayra_2014_BadgeA_Normal.png', 'BadgeA_DiffuseAOSO.png']
+M tempesta:Pagani_Huayra_2014Base_Material1 [0.0, 0.0, 0.0, 1.0] []
+M tempesta:Pagani_Huayra_2014CalliperBadgeA_Material1 [1.0, 1.0, 1.0, 1.0] ['CalliperBadgeA_Diffuse.png', 'CalliperBadgeA_Diffuse.png']
+M tempesta:Pagani_Huayra_2014Carbon1_Material1 [1.0, 1.0, 1.0, 1.0] ['common_carbon05_black_diff.png', 'common_carbon05_norm.png']
+M tempesta:Pagani_Huayra_2014Coloured_Material1 [1.0, 1.0, 1.0, 1.0] ['Global_Texture_Coloured_Diffuse_P.png']
+M tempesta:Pagani_Huayra_2014EngineA_Material1 [1.0, 1.0, 1.0, 1.0] ['EngineA_DiffuseAOSO.png', 'Pagani_Huayra_2014_EngineA_Normal.png', 'EngineA_DiffuseAOSO.png']
+M tempesta:Pagani_Huayra_2014Grille1A_Material1 [1.0, 1.0, 1.0, 1.0] ['Grille1A_DiffuseAOSO.png', 'Pagani_Huayra_2014_Grille1A_Normal.png', 'Grille1A_DiffuseAOSO.png']
+M tempesta:Pagani_Huayra_2014InteriorA_Material1 [1.0, 1.0, 1.0, 1.0] ['InteriorA_DiffuseAOSO.png', 'Pagani_Huayra_2014_InteriorA_Normal.png', 'InteriorA_DiffuseAOSO.png']
+M tempesta:Pagani_Huayra_2014LightA_Material1 [1.0, 1.0, 1.0, 1.0] ['Pagani_Huayra_2014_LightA_Diffuse.png', 'Pagani_Huayra_2014_LightA_Diffuse.png']
+M tempesta:Pagani_Huayra_2014ManufacturerPlateA_Material1 [1.0, 1.0, 1.0, 1.0] ['Pagani_Huayra_2014_ManufacturerPlateA_Diffuse.png', 'Pagani_Huayra_2014_ManufacturerPlateA_Diffuse.png']
+M tempesta:Pagani_Huayra_2014Paint_Material1 [0.1118881106376648, 0.0, 0.0, 1.0] []
+M tempesta:Pagani_Huayra_2014Window_Material1 [0.0, 0.0, 0.0, 1.0] []
+tempesta:Coloured_Geo_lodA_Coloured_Geo_lodA_Pagani_Hua_f1f5b90 - 8622 9095 ['tempesta:Pagani_Huayra_2014Coloured_Material1'] (-0.0119, -0.0235, 0.0007) (0.0119, 0.0212, 0.0113) ['map1'] True
+tempesta:Badge_Geo_lodA_Badge_Geo_lodA_Pagani_Huayra_20_e94160d - 638 494 ['tempesta:Pagani_Huayra_2014BadgeA_Material1'] (-0.0119, -0.0238, 0.0008) (0.0119, 0.0217, 0.009) ['map1'] True
+tempesta:Grille1_Geo_lodA_Grille1_Geo_lodA_Pagani_Huayr_8072f06 - 291 254 ['tempesta:Pagani_Huayra_2014Grille1A_Material1'] (-0.0095, -0.0235, 0.0009) (0.0095, 0.0211, 0.0085) ['map1'] True
+tempesta:Kit0_Carbon1_Geo_lodA_Kit0_Carbon1_Geo_lodA_Pa_a609d79 - 30973 39993 ['tempesta:Pagani_Huayra_2014Carbon1_Material1'] (-0.0119, -0.0244, 0.0004) (0.0119, 0.0216, 0.0113) ['map1'] True
+tempesta:Window_Geo_lodA_Window_Geo_lodA_Pagani_Huayra__e658ebf - 2259 1946 ['tempesta:Pagani_Huayra_2014Window_Material1', 'Light_glass', 'red_glass'] (-0.0094, -0.0223, 0.0019) (0.0094, 0.0215, 0.0113) ['map1'] True
+tempesta:Base_Geo_lodA_Base_Geo_lodA_Pagani_Huayra_2014_6ab74e6 - 538 423 ['tempesta:Pagani_Huayra_2014Base_Material1'] (-0.0091, -0.0173, 0.0005) (0.0091, 0.0152, 0.0109) [] True
+tempesta:Engine_Geo_lodA_Engine_Geo_lodA_Pagani_Huayra__d8932c7 - 40153 33837 ['tempesta:Pagani_Huayra_2014EngineA_Material1'] (-0.0096, -0.0223, 0.0007) (0.0096, 0.02, 0.0095) ['map1'] True
+tempesta:Interior_Geo_lodA_Interior_Geo_lodA_Pagani_Hua_e1239ec - 38183 45115 ['tempesta:Pagani_Huayra_2014InteriorA_Material1', 'int_Color', 'int_Color_2'] (-0.0096, -0.0135, 0.001) (0.0096, 0.0063, 0.0107) ['map1', 'uvSet'] True
+tempesta:Kit0_Paint_Geo_lodA_Kit0_Paint_Geo_lodA_Pagani_7d08d68 - 4001 6609 ['tempesta:Pagani_Huayra_2014Paint_Material1', 'C2'] (-0.0101, -0.0243, 0.0006) (0.0101, 0.0207, 0.009) ['map1'] True
+tempesta:ManufacturerPlate_Geo_lodA_ManufacturerPlate_G_8673943 - 48 66 ['tempesta:Pagani_Huayra_2014ManufacturerPlateA_Material1'] (-0.0015, -0.0, 0.0007) (0.0015, 0.0217, 0.0054) ['map1'] True
+tempesta:SeatBelt_Geo_lodA_SeatBelt_Geo_lodA_Pagani_Hua_56493e8 - 511 478 ['tempesta:Pagani_Huayra_2014Coloured_Material1'] (0.0, -0.0025, 0.0007) (0.0062, 0.002, 0.0086) ['map1'] True
+tempesta:WindowInside_Geo_lodA_WindowInside_Geo_lodA_Pa_10c6fe8 - 233 218 ['tempesta:Pagani_Huayra_2014Window_Material1'] (-0.0068, -0.014, 0.0074) (0.0068, 0.0112, 0.0113) ['map1'] True
+emiss:LightEmissive_Geo_lodA_LightEmissive_Geo_lodA_Pag_77ad47b - 841 892 ['tempesta:Pagani_Huayra_2014LightA_Material1'] (-0.0094, -0.0223, 0.0019) (0.0094, 0.0215, 0.0085) ['map1', 'uvSet'] True
+other Armature ARMATURE
+polySurface1 3DWheel Front L 3668 4881 ['tempesta:Pagani_Huayra_2014_Wheel1D_3D_3DWheel1D_Material1'] (0.0068, -0.0173, -0.0002) (0.0098, -0.0107, 0.0065) ['map1'] True
+3DWheel Front L Armature 0 0 [] (0.0083, -0.014, 0.0032) (0.0083, -0.014, 0.0032) [] False
+polySurface82 3DWheel Front R 4482 4881 ['tempesta:Pagani_Huayra_2014_Wheel1D_3D_3DWheel1D_Material1'] (-0.0098, -0.0173, -0.0002) (-0.0068, -0.0107, 0.0065) ['map1'] True
+3DWheel Front R Armature 0 0 [] (-0.0083, -0.014, 0.0032) (-0.0083, -0.014, 0.0032) [] False
+polySurface209 3DWheel Rear L 3701 4881 ['tempesta:Pagani_Huayra_2014_Wheel1D_3D_3DWheel1D_Material1'] (0.0066, 0.0104, -0.0002) (0.0102, 0.0175, 0.007) ['map1'] True
+3DWheel Rear L Armature 0 0 [] (0.0084, 0.0139, 0.0034) (0.0084, 0.0139, 0.0034) [] False
+polySurface290 3DWheel Rear R 4464 4881 ['tempesta:Pagani_Huayra_2014_Wheel1D_3D_3DWheel1D_Material1'] (-0.0102, 0.0104, -0.0002) (-0.0066, 0.0175, 0.007) ['map1'] True
+3DWheel Rear R Armature 0 0 [] (-0.0084, 0.0139, 0.0034) (-0.0084, 0.0139, 0.0034) [] False
+polySurface291 CalliperBadge Front L 4 2 ['tempesta:Pagani_Huayra_2014CalliperBadgeA_Material1'] (0.0092, -0.0131, 0.0018) (0.0092, -0.0121, 0.0034) ['map1'] True
+CalliperBadge Front L CalliperBody Front L 0 0 [] (0.0092, -0.0126, 0.0026) (0.0092, -0.0126, 0.0026) [] False
+polySurface295 CalliperBody Front L 257 244 ['Pagani_Huayra_2014CalliperGloss_Material', 'Caliper_Color'] (0.0076, -0.0138, 0.0007) (0.0092, -0.0114, 0.0044) ['map1'] True
+CalliperBody Front L Armature 0 0 [] (0.0084, -0.0126, 0.0026) (0.0084, -0.0126, 0.0026) [] False
+polySurface292 CalliperBadge Front R 4 2 ['tempesta:Pagani_Huayra_2014CalliperBadgeA_Material1'] (-0.0092, -0.0131, 0.0018) (-0.0092, -0.0121, 0.0034) ['map1'] True
+CalliperBadge Front R CalliperBody Front R 0 0 [] (-0.0092, -0.0126, 0.0026) (-0.0092, -0.0126, 0.0026) [] False
+polySurface318 CalliperBody Front R 257 244 ['Pagani_Huayra_2014CalliperGloss_Material', 'Caliper_Color'] (-0.0092, -0.0138, 0.0007) (-0.0076, -0.0114, 0.0044) ['map1'] True
+CalliperBody Front R Armature 0 0 [] (-0.0084, -0.0126, 0.0026) (-0.0084, -0.0126, 0.0026) [] False
+polySurface293 CalliperBadge Rear L 4 2 ['tempesta:Pagani_Huayra_2014CalliperBadgeA_Material1'] (0.0087, 0.0122, 0.0026) (0.0088, 0.0126, 0.0042) ['map1'] True
+CalliperBadge Rear L CalliperBody Rear L 0 0 [] (0.0087, 0.0124, 0.0034) (0.0087, 0.0124, 0.0034) [] False
+polySurface341 CalliperBody Rear L 264 248 ['Pagani_Huayra_2014CalliperGloss_Material', 'Caliper_Color'] (0.0072, 0.012, 0.002) (0.0088, 0.0128, 0.0048) ['map1'] True
+CalliperBody Rear L Armature 0 0 [] (0.008, 0.0124, 0.0034) (0.008, 0.0124, 0.0034) [] False
+CalliperParking Rear L Armature 121 134 ['Pagani_Huayra_2014CalliperGloss_Material'] (0.0078, 0.0154, 0.0026) (0.0083, 0.016, 0.0041) ['UV0'] True
+polySurface294 CalliperBadge Rear R 4 2 ['tempesta:Pagani_Huayra_2014CalliperBadgeA_Material1'] (-0.0088, 0.0121, 0.0026) (-0.0087, 0.0125, 0.0042) ['map1'] True
+CalliperBadge Rear R CalliperBody Rear R 0 0 [] (-0.0087, 0.0123, 0.0034) (-0.0087, 0.0123, 0.0034) [] False
+polySurface366 CalliperBody Rear R 264 248 ['Pagani_Huayra_2014CalliperGloss_Material', 'Caliper_Color'] (-0.0088, 0.012, 0.002) (-0.0072, 0.0128, 0.0048) ['map1'] True
+CalliperBody Rear R Armature 0 0 [] (-0.008, 0.0124, 0.0034) (-0.008, 0.0124, 0.0034) [] False
+CalliperParking Rear R Armature 121 134 ['Pagani_Huayra_2014CalliperGloss_Material'] (-0.0083, 0.0154, 0.0026) (-0.0078, 0.016, 0.0041) ['UV0'] True

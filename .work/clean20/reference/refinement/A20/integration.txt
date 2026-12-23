@@ -1,0 +1,41 @@
+{
+  mode: 'A',
+  ready: 1,
+  frames: 13,
+  b: undefined,
+  c: undefined,
+  chapters: 4,
+  progress: [ 0.55, 0.85, 1 ],
+  disposed: true
+}
+{
+  mode: 'A+B',
+  ready: 1,
+  frames: 17,
+  b: 16,
+  c: undefined,
+  chapters: 4,
+  progress: [ 0.55, 0.85, 1 ],
+  disposed: true
+}
+{
+  mode: 'A+C',
+  ready: 1,
+  frames: 13,
+  b: undefined,
+  c: 12,
+  chapters: 4,
+  progress: [ 0.55, 0.85, 1 ],
+  disposed: true
+}
+{
+  mode: 'A+B+C',
+  ready: 1,
+  frames: 17,
+  b: 16,
+  c: 16,
+  chapters: 4,
+  progress: [ 0.55, 0.85, 1 ],
+  disposed: true
+}
+{ mode: 'cancel during GLB load', ready: 0, ticks: 0 }

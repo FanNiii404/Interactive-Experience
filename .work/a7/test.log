@@ -1,0 +1,43 @@
+
+> pagani-huayra-experience@1.0.0 test
+> node --test tests/*.test.js && node scripts/model-check.mjs && node scripts/material-check.mjs
+
+✔ early chapter, readiness, copies and cancellation (1.956417ms)
+✔ one clock, idempotent removal, reverse teardown and duplicate detection (0.148458ms)
+✔ releases failed registration before reusing its name (0.063292ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55.1895
+{
+  meshes: 24,
+  vertices: 147656,
+  triangles: 160438,
+  maxNormalError: 4.848220425124339e-8,
+  contacts: {
+    frontLeft: 3.469446951953614e-18,
+    frontRight: 3.469446951953614e-18,
+    rearLeft: 0,
+    rearRight: 0.00000219231219489302
+  },
+  digest: 'c9c2c29c365c55a5ca5c6fb3ef18a952a8b63edd9c5f4f991b482c14657045e6'
+}
+OK: 7 finishes, 2 wraps, smooth interruptions, optical invariants, 3 looks, caller ownership.
+{
+  "Geometry": 39,
+  "vertices": 144906,
+  "nonempty": 27,
+  "polygons": 160204,
+  "triangles": 160442,
+  "NodeAttribute": 6,
+  "Model": 45,
+  "Material": 20,
+  "Video": 20,
+  "Texture": 20,
+  "uniqueImageFiles": 18,
+  "availablePngs": 47
+}

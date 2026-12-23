@@ -1,0 +1,110 @@
+import {
+  Mesh, PlaneGeometry, PMREMGenerator, RectAreaLight, ShaderMaterial, UniformsLib
+} from 'three'
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js'
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js'
+import { createSilk } from './silk.js'
+import { backdrop } from './backdrop.js'
+import { createFloor } from './floor.js'
+
+const lighting = Object.freeze({ studio:1, speed:.12, flow:.18, radar:.27 })
+const looks = {
+  A: {env:1.0, key:.64, ground:1.15, mirror:1.22, exposure:.92, rotation:0},
+  B: {env:.79, key:1.29, ground:.9, mirror:1.12, exposure:.90, rotation:.24},
+  C: {env:1.19, key:.36, ground:1.18, mirror:.92, exposure:.91, rotation:-.16}
+}
+
+async function lightProbe(renderer) {
+  const hdr=await new HDRLoader().loadAsync(import.meta.env.BASE_URL+'hdr/studio.hdr')
+  const pmrem=new PMREMGenerator(renderer)
+  try { return pmrem.fromEquirectangular(hdr) }
+  finally { hdr.dispose(); pmrem.dispose() }
+}
+
+export async function createStudio(context, car) {
+  const {scene,renderer,camera}=context
+  const strength={value:1}, halo={value:1}
+  const [hdr,ground]=await Promise.allSettled([lightProbe(renderer),createFloor(context,car,strength,halo)])
+  if (hdr.status==='rejected' || ground.status==='rejected') {
+    hdr.value?.dispose()
+    ground.value?.dispose()
+    throw hdr.reason ?? ground.reason
+  }
+  const probe=hdr.value, floor=ground.value
+  scene.environment=probe.texture
+  RectAreaLightUniformsLib.init()
+  const key=new RectAreaLight(0xfffefe,1,3.2,5.2)
+  key.position.set(0,2.78,0)
+  key.rotation.x=-Math.PI/2
+  key.layers.enable(1)
+  key.name='Studio • key'
+  const {panel,place}=createSilk()
+  const cyclorama=new Mesh(new PlaneGeometry(2,2),new ShaderMaterial({
+    depthWrite:false, depthTest:false,
+    uniforms:{strength,halo},
+    vertexShader:`
+      varying vec2 pos;
+      void main(){pos=position.xy;gl_Position=vec4(position.xy,1.,1.);}
+    `,
+    fragmentShader:`
+      uniform float strength, halo;
+      varying vec2 pos;
+      ${backdrop}
+      void main(){
+        gl_FragColor=vec4(backdrop(pos,halo)*strength,1.);
+      }
+    `
+  }))
+  cyclorama.frustumCulled=false
+  cyclorama.renderOrder=-10000
+  cyclorama.name='Studio • black cyclorama'
+  scene.add(cyclorama,key,panel)
+  let config=looks.A, target=1
+  function illuminate() {
+    const x=strength.value
+    scene.environmentIntensity=config.env*x
+    key.intensity=config.key*x
+    floor.invalidate()
+  }
+  function setLook(name) {
+    config=looks[name]
+    scene.environmentRotation.y=config.rotation
+    renderer.toneMappingExposure=config.exposure
+    floor.setLook(config)
+    illuminate()
+  }
+  setLook('A')
+  return {
+    setLook,resize:floor.resize,reflect:floor.reflect,invalidate:floor.invalidate,
+    setChapter(chapter) {
+      // The 48 s contour shot still has the full ceiling light.
+      target=chapter==='radar'?lighting.radar:lighting.studio
+    },
+    setLightingPreset(name) {
+      if (!Object.hasOwn(lighting,name)) throw new RangeError('Unknown lighting preset: '+name)
+      target=lighting[name]
+    },
+    update(dt) {
+      if (strength.value!==target) {
+        strength.value+=(target-strength.value)*(1-Math.exp(-5.5*dt))
+        if (Math.abs(strength.value-target)<.001) strength.value=target
+        illuminate()
+      }
+      halo.value=place(camera,strength.value)
+    },
+    dispose() {
+      scene.remove(key,panel,cyclorama)
+      scene.environment=null
+      key.dispose()
+      for (const name of ['LTC_FLOAT_1','LTC_FLOAT_2','LTC_HALF_1','LTC_HALF_2']) {
+        UniformsLib[name]?.dispose()
+      }
+      for (const m of [panel,cyclorama]) {
+        m.geometry.dispose()
+        m.material.dispose()
+      }
+      probe.dispose()
+      floor.dispose()
+    }
+  }
+}

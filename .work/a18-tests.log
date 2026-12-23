@@ -1,0 +1,103 @@
+
+> pagani-huayra-experience@1.0.0 test:browser
+> node scripts/probe.mjs && node scripts/interactions.mjs
+
+{
+  keys: [
+    'getScene',
+    'getRenderer',
+    'getCamera',
+    'getVehicle',
+    'getVehicleBounds',
+    'getVehicleMeshes',
+    'getWheelPositions',
+    'getVehicleMaterials',
+    'getChapter',
+    'getElapsedTime',
+    'overrideVehicleMaterials',
+    'getOriginalMaterial',
+    'setLightsEnabled',
+    'getLightsEnabled',
+    'getQuality',
+    'setQuality',
+    'setCarColor',
+    'setWrap',
+    'setChapter',
+    'getCameraPresets',
+    'onCameraTransition',
+    'setCameraPreset',
+    'setControlsEnabled',
+    'registerUpdate',
+    'registerEffect',
+    'onVehicleReady',
+    'onChapterChange',
+    'setLook',
+    'getLook',
+    'setLightingPreset',
+    'dispose'
+  ],
+  events: [
+    true,
+    [ 'dimensions', 'hero' ],
+    [ 'hero', 'dimensions' ],
+    'disposed'
+  ],
+  scene: true,
+  camera: true,
+  renderer: true,
+  webgl: 'WebGL 2.0 (OpenGL ES 3.0 Chromium)',
+  gpu: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)',
+  ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36'
+}
+{
+  report: {
+    url: 'http://127.0.0.1:5173/',
+    paths: { views: [Array], paths: 1200, maxError: 8.293461403741098e-12 },
+    device: {
+      webgl: 'WebGL 2.0 (OpenGL ES 3.0 Chromium)',
+      gpu: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)',
+      ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36'
+    },
+    landscape: {
+      viewport: [Array],
+      width: 0.6505261746011632,
+      height: 0.3127262363665452,
+      center: [Array]
+    },
+    radarTop: {
+      viewport: [Array],
+      width: 0.1731965845650563,
+      height: 0.5821521474451599,
+      center: [Array]
+    },
+    portrait: {
+      viewport: [Array],
+      width: 0.8715663646596437,
+      height: 0.10650968750469131,
+      center: [Array]
+    },
+    pointerCapture: [ true, false, false, true ],
+    camera: {
+      presets: 20,
+      events: [Array],
+      frames: 749,
+      failures: 0,
+      minY: 0.19355958309078958
+    }
+  },
+  errors: []
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+jsHandle.evaluate: Error: Unexpected non-paint or PBR change
+    at check (eval at evaluate (:377:30), <anonymous>:3:50)
+    at t.stable (eval at evaluate (:377:30), <anonymous>:12:22)
+    at eval (eval at evaluate (:377:30), <anonymous>:23:9)
+    at async <anonymous>:388:23
+    at /Users/ximu/Documents/ChatGPT/车/scripts/interactions.mjs:209:29 {
+  log: []
+}
+
+Node.js v24.18.1

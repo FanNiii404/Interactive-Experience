@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>A21 · 实拍验收与差异</h1>
+<p><a href="../reference/refinement/A21/index.html">本地滑动对照图册</a> · <a href="../reference/refinement/A21/README.md">独立图片索引</a> · <a href="REAL_CAR_DETAILS.md">实车图录和部件对照</a> · <a href="../reference/refinement/A21/manifest.json">拍摄元数据</a></p>
+<p>三维画面由生产 WebGL 2 实时绘制。默认主车与 c079255 对齐，统一高画质，30 个标准角度和 9 个车漆车衣选项使用 A 灯光，另外 3 张切换到新增候选。对照图未替换车辆与背景。原视频 1280×662 先去 22 px 浏览器栏，再和同为 1280×640 的 WebGL 页面一起裁去上 56、下 4 px。每边 1280×580，无缩放拉伸。29 组参考中复用相近机位的秒点，SU7 仅供构图、运动节点和棚光参考。实车比对依据对应版本的公开图录，未打包第三方摄影原图。</p>
+<table>
+<thead>
+<tr>
+<th>范围</th>
+<th>实现及核验</th>
+<th>剩余差异</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01–06 整车与顶面</td>
+<td>侧面约 65%，检查前后两端外形、四片翼板、镜杆与接地</td>
+<td>车型、车高、前后悬和轴距与视频不同。静态资产的棱角在近看时仍可见</td>
+</tr>
+<tr>
+<td>07–11 前盖、微粒、编织、灯组</td>
+<td>分开清漆和底漆微粒。降低前盖灰反光，斜视保留树脂亮带。前后灯另见 A13 的开关对照</td>
+<td>合并的反射碗与密封细节仍依赖源图集</td>
+</tr>
+<tr>
+<td>12–17 行走机构、排气、玻璃和倒影</td>
+<td>摩擦带细纹、橡胶暗部、罩光层与四出排气可见。门缝未被平滑跨越</td>
+<td>轮圈小标、轮胎文字、盘孔深度受原贴图约束。平面反射不覆盖所有视域</td>
+</tr>
+<tr>
+<td>18–25 舱内、座椅、仪表、换挡</td>
+<td>实际座舱、几何针脚、表镜、换挡座螺栓，保留原配色和阴影</td>
+<td>原仪表的局部字符与屏幕内容无法按工程精度还原。微小图标未全部重绘</td>
+</tr>
+<tr>
+<td>26–30 约束件、门板、踏板、机舱、第一人称</td>
+<td>带环及红扣、双踏板、后窗管线接头与交叉支撑均有近照</td>
+<td>座轨、工程轴和隐藏隔热层缺资料；未验证机械运动</td>
+</tr>
+<tr>
+<td>七色、两款车衣、三款新增棚光</td>
+<td>同车型同机位。另见 <a href="STUDIO.md">灯光配置</a> 与 <a href="MATERIAL_MAP.md">材料映射</a></td>
+<td>视觉选型待负责人。气动章节保留，正式气流、标注和 UI 由 B/C 接入后复验</td>
+</tr>
+</tbody></table>
+<p>复拍需 ffmpeg 和 Playwright Chromium。开启生产预览后用 <code>OUT=.work/view-check COMPARE=reference/refinement/A21 node scripts/views-delivery.mjs</code>。旧的 69 张原始截图和 29 组对照仍在原目录。</p>

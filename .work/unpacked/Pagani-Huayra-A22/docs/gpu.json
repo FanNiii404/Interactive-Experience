@@ -1,0 +1,25 @@
+{
+  "supported": true,
+  "width": 1920,
+  "height": 1080,
+  "idle": {
+    "submitted": 120,
+    "valid": 120,
+    "disjoints": 0,
+    "medianMs": 11.497999,
+    "p95Ms": 13.91525
+  },
+  "motion": {
+    "submitted": 120,
+    "valid": 120,
+    "disjoints": 0,
+    "medianMs": 11.59425,
+    "p95Ms": 13.628708
+  },
+  "glError": 0,
+  "device": {
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+  }
+}

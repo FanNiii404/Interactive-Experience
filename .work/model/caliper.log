@@ -1,0 +1,27 @@
+5.2.2 LTS
+FBX version: 7700
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+polySurface1 dn [-0.004  0.792  0.949  0.994  1.   ] corners 0.023 faces 0.026 pos0 [ 0.93  -1.262  0.497] n0 [0.811 0.33  0.484] f0 [0.811 0.33  0.484]
+by tyre 0.25775117 0.33292127 780 wheel 0.27186522 4101 corner count <.25 0
+tyre other 0
+polySurface82 dn [-0.004  0.792  0.949  0.994  1.   ] corners 0.022 faces 0.024 pos0 [-0.93  -1.262  0.497] n0 [-0.811  0.338  0.476] f0 [-0.811  0.33   0.484]
+polySurface209 dn [-0.004  0.793  0.946  0.992  1.   ] corners 0.032 faces 0.031 pos0 [0.906 1.259 0.533] n0 [ 0.815 -0.324  0.479] f0 [ 0.815 -0.34   0.469]
+polySurface290 dn [-0.004  0.791  0.945  0.992  1.   ] corners 0.031 faces 0.03 pos0 [-0.911  1.618  0.264] n0 [-0.825  0.538 -0.169] f0 [-0.826  0.541 -0.159]
+polySurface291 dn [1. 1. 1. 1. 1.] corners 0.0 faces 0.0 pos0 [ 0.919 -1.254  0.287] n0 [1.    0.    0.026] f0 [ 1.    -0.     0.026]
+polySurface295 dn [0.321 0.672 0.777 0.881 1.   ] corners 0.043 faces 0.061 pos0 [ 0.879 -1.294  0.194] n0 [ 1.    -0.     0.026] f0 [ 1.    -0.     0.026]
+polySurface292 dn [1. 1. 1. 1. 1.] corners 0.0 faces 0.0 pos0 [-0.919 -1.242  0.282] n0 [ 1.     0.    -0.026] f0 [ 1.     0.    -0.026]
+polySurface318 dn [-1.    -0.881 -0.777 -0.672 -0.321] corners 0.043 faces -0.061 pos0 [-0.879 -1.294  0.194] n0 [-0.999 -0.022  0.025] f0 [ 1.     0.    -0.026]
+polySurface293 dn [1. 1. 1. 1. 1.] corners 0.0 faces 0.0 pos0 [0.874 1.237 0.366] n0 [-1.     0.    -0.017] f0 [-1.    -0.    -0.017]
+polySurface341 dn [-0.999 -0.862 -0.751 -0.645 -0.283] corners 0.043 faces -0.055 pos0 [0.83  1.251 0.338] n0 [0.991 0.13  0.037] f0 [-1.    -0.    -0.019]
+CalliperParking Rear L dn [-0.257  0.262  0.441  0.927  1.   ] corners 0.015 faces 0.024 pos0 [0.82  1.567 0.342] n0 [ 0.988 -0.151  0.016] f0 [ 0.999 -0.043  0.018]
+polySurface294 dn [1. 1. 1. 1. 1.] corners -0.0 faces 0.0 pos0 [-0.874  1.241  0.366] n0 [-1.     0.     0.017] f0 [-1.     0.     0.017]
+polySurface366 dn [0.283 0.645 0.751 0.862 0.999] corners 0.043 faces 0.055 pos0 [-0.83   1.251  0.338] n0 [-0.991  0.13   0.037] f0 [-1.     0.     0.019]
+CalliperParking Rear R dn [-0.257  0.262  0.441  0.927  1.   ] corners 0.015 faces 0.024 pos0 [-0.82   1.567  0.342] n0 [-0.988 -0.151  0.016] f0 [-0.999 -0.043  0.018]
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:49:19)
+
+Blender quit

@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>本地车辆资产导入检查</h1>
+<p>网页装载已整理的同源 GLB 或 glTF。ZIP、FBX、OBJ 在离线工作目录处理，不上传给第三方，不增加任意文件上传入口。现有 Huayra 继续使用原部署路径。导入新车时不要覆盖现有模型、图集和转换脚本的输出。</p>
+<h2>归档与使用权限</h2>
+<p>先记录来源、车型版本、作者、文件大小、校验值、许可范围和允许的分发方式。未知权限在配置中使用 <code>status: &quot;unverified&quot;</code> 和 <code>redistribution: null</code>。保留原件，在空工作目录处理副本。将未公开素材、原始压缩包和授权凭证留在发布目录外。</p>
+<h2>ZIP 检查</h2>
+<ol>
+<li>先列出条目，不直接解压到仓库。可在本地用 <code>python3 -m zipfile -l &quot;vehicle.zip&quot;</code> 查看名称、日期和大小，Windows 可使用 <code>py -m zipfile -l &quot;vehicle.zip&quot;</code>。列出目录并不代表归档可信。</li>
+<li>检查所有条目，统一考虑正反斜线、绝对路径、盘符、网络路径、<code>..</code>、控制字符、大小写碰撞、重复名称及 Unicode 规范化后的冲突。拒绝越出目标目录的路径、符号链接、硬链接和设备文件。目标目录中也不能已有跳转链接。</li>
+<li>核对条目数、单文件大小、累计展开量、压缩比、剩余磁盘与内存。异常体积或无法判断的嵌套归档先隔离。使用有配额的独立目录，解压过程中继续限制实际写入量。压缩包清单不能保证最终展开量。<a href="https://docs.python.org/3/library/zipfile.html#decompression-pitfalls">Python ZIP 文档的安全与资源限制说明</a></li>
+<li>只提取需要的模型、贴图和说明文件。禁止运行归档自带脚本、安装器、宏或未审核的插件。每层嵌套包单独检查。不要覆盖同名文件。解压后复查真实路径仍位于目标目录，再复制所需文件到资产工作区。</li>
+</ol>
+<h2>FBX 和 OBJ 转换</h2>
+<p>使用项目已有的离线 DCC 工作流，在空白场景中导入副本并导出 glTF 2.0。先确认场景单位、车头朝向、轮心基准、零件名称和原始材质槽。建议保留一份带未合并层级的可编辑工程。</p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>重点检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FBX</td>
+<td>核对单位换算、父子变换、负缩放、局部枢轴、骨架和默认姿态。贴图若单独提供，重新关联并排除绝对路径。记录轮轴和可动件轴向后再决定哪些静态零件允许合并</td>
+</tr>
+<tr>
+<td>OBJ</td>
+<td>保持 OBJ、MTL 和贴图相对关系，检查材质名、UV、平滑组及法线。用已知尺寸确立统一比例。依据实际几何另测轮心和机位，勿假定存在动画、铰链或明确单位</td>
+</tr>
+<tr>
+<td>GLB / glTF</td>
+<td>检查默认场景、节点、图元、材质和扩展。重导出前确认是否需要保留额外 UV、切线、透明裁切、顶点色和法线贴图</td>
+</tr>
+</tbody></table>
+<p>项目坐标采用右手系，Y 向上，+Z 朝车头，+X 朝车左，线性尺寸为米。详见 <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#coordinate-system-and-units">Khronos glTF 2.0 规范</a>。先对照已知车长与轴距，再统一修正比例。若源资产已对齐，配置中保持 <code>scale: 1</code> 和零旋转，避免二次换算。测过的车模尺寸和官方规格分开保存。</p>
+<p>导出前排除辅助地面、空场景残片、摄影棚灯光和多余相机。需要单独控制的玻璃、车漆、灯组、轮胎和座舱结构保留可辨认的节点或槽。核对外表面法线、接缝、透明排序、UV 岛、镜像文字、轮胎最低点及内外饰裁切。准备车衣的车漆必须具备可用 UV0，留意两侧共用或镜像 UV。</p>
+<h2>打包与同源依赖</h2>
+<ul>
+<li>优先交付可独立读取的 GLB。若使用分离式 glTF，把 <code>.bin</code> 和每张图片按其 URI 的相对关系一起复制，保持大小写一致。检查模型内部引用，去除磁盘路径、跨域资源、外部跳转和无关文件。内嵌数据不需要外部网络。</li>
+<li>配置路径以 <code>public/</code> 为基准。模型内部依赖相对于模型目录，二者不要混淆。<a href="../src/vehicle/load.js">加载器</a>按同源策略获取模型，并检查依赖位置。仅在 <code>textures</code> 字典填写图片不能替代 glTF 的材质绑定。</li>
+<li>当前装载器接入 Meshopt。首次接入可先用未压缩版本验证，再检查压缩后节点名、材质槽、尺寸与图像差异。使用需要额外解码器的 Draco 或 KTX2 前先完成宿主兼容验证。不要把依赖未接入解码器的文件直接列为生产模型。</li>
+<li>色彩纹理按 sRGB，法线、金属度、粗糙度和遮蔽数据按线性处理。校验透明材质、灯芯自发光与多材质网格。核对图片实际分辨率、显存开销、首次请求体积及许可。</li>
+</ul>
+<h2>到站复核</h2>
+<p>按<a href="ADD_NEW_VEHICLE.md">新车型接入</a>校验 JSON，先在 Vite 中检查独立实例，核对<a href="VEHICLE_ADAPTER.md">缺失映射与轮心</a>，再试切车辆。浏览器网络面板应只出现预期的同源请求。检查 GLB、缓冲区和图片响应内容，避免把返回 HTML 的回退页误认为加载成功。确认生产构建可离线使用随包资产，保留画面对照和资源释放记录。</p>

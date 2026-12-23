@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>Pagani Huayra 协作规则</h1>
+<p>目标是用用户提供的 2014 硬顶车静态资产在浏览器实时演示。SU7 录屏只对照构图、节奏、棚光与交互。不得以图像代替车辆。实车规格和网格测量分开记录。最终视觉方案与集成由负责人决定。</p>
+<h2>启动与自测</h2>
+<p>Node 24、npm 锁文件、JavaScript ESM、Vite 7.3.8、Three.js 0.180.0、WebGL 2、GSAP 3.13、Meshopt、Playwright。保留 package-lock.json。</p>
+<ul>
+<li>安装与开发用 <code>npm ci</code>、<code>npm run dev</code>，默认 5173。测试浏览器缺失时运行 <code>npx playwright install chromium</code>。</li>
+<li><code>npm test</code>、<code>node scripts/camera-check.mjs</code>、<code>node scripts/details-check.mjs hardware bay</code> 检查模型、材质、相机、附加件及接口。开发服另跑 <code>npm run test:browser</code>、<code>node scripts/override-check.mjs</code> 和 <code>node scripts/integration-check.mjs</code>。</li>
+<li>用 <code>npm run build</code> 后 <code>npm run preview</code> 启动 4173 生产预览。实机计时用 <code>OUT=.work/metrics.json node scripts/measure-performance.mjs</code>，避免与其他 GPU 任务并行。实拍和清理后计数都要检查，模拟与正式联调分开。</li>
+</ul>
+<h2>归属与接口</h2>
+<p>A 管理 src/main.js、engine、core、vehicle、materials、lighting、camera、shared，public 车辆和棚景，以及相应测试和文档。B 独立维护特效，C 独立维护界面、道路、配角与标注。examples 下仅为接入演示。未经协调不改他人目录、入口、依赖或公开签名。</p>
+<p>通过传入的 api 初始化。全局仅一个主场景、WebGLRenderer、相机控制器、循环和章节状态。借用资源不可销毁。B 用 registerEffect、registerUpdate、overrideVehicleMaterials，C 用 getEnvironmentGroup、projectToScreen、setChapter 与 setCameraPreset。释放挂载物、事件和自有材质。详见 <a href="docs/API_CONTRACT.md">接口合约</a> 与 <a href="docs/TEAM_ROLES.md">分工</a>。</p>
+<h2>Git</h2>
+<p>先核对状态、分支、历史和远程。本地预期 A 为 feature/vehicle，B 为 feature/effects，C 为 feature/frontend。负责人从 dev 集成，main 仅供稳定发布。保留既有改动，每段测试后独立提交，不重写历史、不强推、不擅自合并和删除分支。上传前需有明确授权及资产许可。模型、贴图、视频和参考图均不得擅自公开分发。</p>
+<h2>A22 新车</h2>
+<p>新增车型按 <a href="docs/VEHICLE_IMPORT_GUIDE.md">导入指引</a>、<a href="examples/vehicle-template.json">配置模板</a> 与 <a href="docs/ADD_NEW_VEHICLE.md">注册步骤</a> 处理。通用车走 src/vehicle 的 registry、catalog、adapter、load、cache 和 manager，不改引擎、相机、B 或 C 的核心代码。只按真实映射声明功能，不把测试夹具注册到默认列表。切车后必须通知 B/C 重新绑定。开发服执行 <code>node scripts/vehicle-switch-check.mjs</code> 和 <code>node scripts/post-check.mjs</code>。生产复拍用 <code>OUT=.work/review-new COMPARE=reference/refinement/A21 node scripts/views-delivery.mjs</code>，切勿覆盖历史证据。</p>

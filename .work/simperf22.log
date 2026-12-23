@@ -1,0 +1,15 @@
+normal idle 59.99 FPS, P95 18.50 ms
+normal orbit 60.01 FPS, P95 19.00 ms
+normal zoom 60.07 FPS, P95 18.80 ms
+normal paints 60.02 FPS, P95 18.60 ms
+normal wraps 60.37 FPS, P95 18.60 ms
+normal transitions 60.05 FPS, P95 18.30 ms
+normal cabin 59.50 FPS, P95 18.50 ms
+high idle 59.98 FPS, P95 18.40 ms
+high orbit 59.97 FPS, P95 18.50 ms
+high zoom 60.09 FPS, P95 18.50 ms
+high paints 60.03 FPS, P95 18.30 ms
+high wraps 60.30 FPS, P95 18.50 ms
+high transitions 60.08 FPS, P95 18.70 ms
+high cabin 59.98 FPS, P95 18.80 ms
+reference/refinement/A22/simulated.json 51.5 s

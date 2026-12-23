@@ -1,0 +1,1359 @@
+{
+  "machine": {
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+  },
+  "manifest": [
+    {
+      "output": "screenshots/01_front.png",
+      "preset": "front",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        0,
+        1.032896192014877,
+        7.366040312718823
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/02_side.png",
+      "preset": "side",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/03_rear.png",
+      "preset": "rear",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        -0.000005593252859876608,
+        1.044253346472428,
+        -7.199490398295384
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/04_front45.png",
+      "preset": "frontLeft",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        6.025501063257467,
+        1.8594308790704703,
+        6.194751003600926
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/05_rear45.png",
+      "preset": "rear45",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        5.90234559339474,
+        1.704734577973398,
+        -6.284182710382373
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/06_top.png",
+      "preset": "top",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        0.0014623819812675273,
+        9.12324488806839,
+        -0.030579889801228166
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/07_paint_detail.png",
+      "preset": "paint",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        2.14606853468496,
+        1.2493318669170073,
+        -1.9839656105935282
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/08_carbon_detail.png",
+      "preset": "carbon",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        0.4236746167835745,
+        1.37517731440448,
+        -2.6224016984425957
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/09_wheel_detail.png",
+      "preset": "wheel",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        3.089135226631859,
+        0.5585741130763663,
+        1.6773751666400842
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/10_glass_detail.png",
+      "preset": "glass",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        1.5943506541672592,
+        1.4463930252312647,
+        2.0294685155294414
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/11_headlight_detail.png",
+      "preset": "headlight",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        1.2256533501327536,
+        1.0502355231197564,
+        2.758303746357897
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/12_reflection.png",
+      "preset": "reflection",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        8.821435034960475,
+        1.2607857098632973,
+        -4.058744926691952
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/13_front_right.png",
+      "preset": "frontRight",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        -6.025850688122534,
+        1.8558755549949728,
+        6.195071607895229
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/14_radar_top.png",
+      "preset": "radarTop",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        1.6628438569613683e-16,
+        19.532858726739985,
+        0.4553167433068618
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/15_low.png",
+      "preset": "low",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        6.939065509945862,
+        0.1935595830907898,
+        4.957729089739866
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/16_exhaust.png",
+      "preset": "exhaust",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        0.24039620730007008,
+        0.9147506569098195,
+        -3.300975235068334
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "screenshots/17_dimensions.png",
+      "preset": "dimensions",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        -8.423662591672823,
+        2.095038792386326,
+        5.520529819262152
+      ],
+      "chapter": "dimensions"
+    },
+    {
+      "output": "screenshots/18_aerodynamics.png",
+      "preset": "aerodynamics",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        -7.424510373750737,
+        4.561842766103736,
+        10.337897880654449
+      ],
+      "chapter": "aerodynamics"
+    },
+    {
+      "output": "screenshots/19_radar.png",
+      "preset": "radar",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        -15.170541852732908,
+        11.270344953807726,
+        -5.59764728387832
+      ],
+      "chapter": "radar"
+    },
+    {
+      "output": "screenshots/20_radar_wide.png",
+      "preset": "radarWide",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        15.79417909200713,
+        18.214532463702945,
+        -27.61183065185433
+      ],
+      "chapter": "radar"
+    },
+    {
+      "output": "finishes/cyan.png",
+      "preset": "side",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "finishes/olive.png",
+      "preset": "side",
+      "finish": "olive",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "finishes/silver.png",
+      "preset": "side",
+      "finish": "silver",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "finishes/mauve.png",
+      "preset": "side",
+      "finish": "mauve",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "finishes/pink.png",
+      "preset": "side",
+      "finish": "pink",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "finishes/orange.png",
+      "preset": "side",
+      "finish": "orange",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "finishes/yellow.png",
+      "preset": "side",
+      "finish": "yellow",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "finishes/wrap1.png",
+      "preset": "side",
+      "finish": "wrap1",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "finishes/wrap2.png",
+      "preset": "side",
+      "finish": "wrap2",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "stages/speed.png",
+      "preset": "frontLeft",
+      "light": "speed"
+    },
+    {
+      "output": "stages/flow.png",
+      "preset": "frontLeft",
+      "light": "flow"
+    },
+    {
+      "output": "looks/A_side.png",
+      "preset": "side",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "looks/A_frontLeft.png",
+      "preset": "frontLeft",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        6.025501063257467,
+        1.8594308790704703,
+        6.194751003600926
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "looks/A_paint.png",
+      "preset": "paint",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        2.14606853468496,
+        1.2493318669170073,
+        -1.9839656105935282
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "looks/B_side.png",
+      "preset": "side",
+      "finish": "cyan",
+      "look": "B",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "looks/B_frontLeft.png",
+      "preset": "frontLeft",
+      "finish": "cyan",
+      "look": "B",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        6.025501063257467,
+        1.8594308790704703,
+        6.194751003600926
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "looks/B_paint.png",
+      "preset": "paint",
+      "finish": "cyan",
+      "look": "B",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        2.14606853468496,
+        1.2493318669170073,
+        -1.9839656105935282
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "looks/C_side.png",
+      "preset": "side",
+      "finish": "cyan",
+      "look": "C",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        9.680044833926209,
+        1.0629796535129763,
+        -0.02828047881185055
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "looks/C_frontLeft.png",
+      "preset": "frontLeft",
+      "finish": "cyan",
+      "look": "C",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        6.025501063257467,
+        1.8594308790704703,
+        6.194751003600926
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "looks/C_paint.png",
+      "preset": "paint",
+      "finish": "cyan",
+      "look": "C",
+      "size": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "camera": [
+        2.14606853468496,
+        1.2493318669170073,
+        -1.9839656105935282
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/01_front.png",
+      "preset": "front",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        0,
+        0.9590617587641025,
+        6.667284336620538
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/02_side.png",
+      "preset": "side",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/03_rear.png",
+      "preset": "rear",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        5.873795842120231e-16,
+        0.9864808393452615,
+        -6.609450085531657
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/04_front45.png",
+      "preset": "frontLeft",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        5.340518335738493,
+        1.6847034173281838,
+        5.542186723122937
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/05_rear45.png",
+      "preset": "rear45",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        5.2166538462843395,
+        1.546450982605537,
+        -5.631782254298494
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/06_top.png",
+      "preset": "top",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        0.0014205766049381805,
+        8.878390715100792,
+        -0.03401613792823732
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/07_paint_detail.png",
+      "preset": "paint",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        2.14606853468496,
+        1.2493318669170073,
+        -1.9839656105935282
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/08_carbon_detail.png",
+      "preset": "carbon",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        0.4236746167835745,
+        1.37517731440448,
+        -2.6224016984425957
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/09_wheel_detail.png",
+      "preset": "wheel",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        3.089135226631859,
+        0.5585741130763663,
+        1.6773751666400842
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/10_glass_detail.png",
+      "preset": "glass",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        1.5943506541672592,
+        1.4463930252312647,
+        2.0294685155294414
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/11_headlight_detail.png",
+      "preset": "headlight",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        1.2256533501327536,
+        1.0502355231197564,
+        2.758303746357897
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/12_reflection.png",
+      "preset": "reflection",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        7.853560635939865,
+        1.168375114585999,
+        -3.6386333322802913
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/13_front_right.png",
+      "preset": "frontRight",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        -5.341945790249652,
+        1.6812811007864055,
+        5.54434355624899
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/14_radar_top.png",
+      "preset": "radarTop",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        1.6628438569613683e-16,
+        19.532858726739985,
+        0.4553167433068618
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/15_low.png",
+      "preset": "low",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        6.179062769092467,
+        0.22855819819798123,
+        4.454194335101289
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/16_exhaust.png",
+      "preset": "exhaust",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        0.24039620730007008,
+        0.9147506569098195,
+        -3.300975235068334
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/17_dimensions.png",
+      "preset": "dimensions",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        -7.505955561500496,
+        1.9066439556057218,
+        4.9460504252523325
+      ],
+      "chapter": "dimensions"
+    },
+    {
+      "output": "matched/18_aerodynamics.png",
+      "preset": "aerodynamics",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        -6.5882741933948985,
+        4.078234566213469,
+        9.217600895774975
+      ],
+      "chapter": "aerodynamics"
+    },
+    {
+      "output": "matched/19_radar.png",
+      "preset": "radar",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        -13.494351853566366,
+        10.06186133439031,
+        -4.990902688640586
+      ],
+      "chapter": "radar"
+    },
+    {
+      "output": "matched/20_radar_wide.png",
+      "preset": "radarWide",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        14.025848860245212,
+        16.225003814492133,
+        -24.562159263420664
+      ],
+      "chapter": "radar"
+    },
+    {
+      "output": "matched/cyan.png",
+      "preset": "side",
+      "finish": "cyan",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/olive.png",
+      "preset": "side",
+      "finish": "olive",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/silver.png",
+      "preset": "side",
+      "finish": "silver",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/mauve.png",
+      "preset": "side",
+      "finish": "mauve",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/pink.png",
+      "preset": "side",
+      "finish": "pink",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/orange.png",
+      "preset": "side",
+      "finish": "orange",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/yellow.png",
+      "preset": "side",
+      "finish": "yellow",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/wrap1.png",
+      "preset": "side",
+      "finish": "wrap1",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "chapter": "hero"
+    },
+    {
+      "output": "matched/wrap2.png",
+      "preset": "side",
+      "finish": "wrap2",
+      "look": "A",
+      "size": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "camera": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "chapter": "hero"
+    }
+  ]
+}

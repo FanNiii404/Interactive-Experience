@@ -1,0 +1,77 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/ximu/Documents/ChatGPT/%E8%BD%A6/docs/"><style>body{max-width:980px;margin:30px auto;font:16px/1.6 system-ui;color:#222}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #ccd1d5;padding:6px}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:15px}a{color:#075583}</style><h1>共享 API 契约</h1>
+<p><a href="VEHICLE_API.md">公开接口速查</a>列出完整签名、参数和返回值。A7 冻结的 17 个方法和已有 <code>getChapter</code>、<code>getElapsedTime</code>、<code>getLook</code>、<code>setLook</code>、<code>setLightingPreset</code>、<code>dispose</code> 均保留。外部入口是冻结的 <code>api</code> 对象。返回的 Three.js 实例仍可变，接入方按只读借用。以下以 <a href="../src/core/platform.js">platform.js</a>、<a href="../src/main.js">主入口</a> 和<a href="../src/camera/index.js">相机管理器</a>为准。</p>
+<h2>A20 加载与帧顺序</h2>
+<ol>
+<li>先创建场景、渲染器、主相机、后期和环境组，再公开 <code>window.pagani</code>。订阅接口可立即使用。宿主异步加载车辆，公开方法本身均同步，不返回 Promise。</li>
+<li><code>onVehicleLoadProgress(fn)</code> 接收 <code>{ id, progress }</code>。Huayra 的 <code>id</code> 为 <code>pagani-huayra-2014</code>，阶段依次为开始 0、模型完成 0.55、材质及细件完成 0.85、挂载完成 1。它是阶段进度，不代表已下载字节比例。只派发后续事件，迟注册可错过开始。</li>
+<li>宿主先把根节点加入场景，再标记 <code>vehicle-ready</code>、安装车辆与相机、适配已有章节，随后一次性触发 <code>onVehicleReady(root)</code>，再派发进度 1。就绪后新增的就绪监听会立即调用。<code>vehicle-first-submit</code> 表示第一次绘制指令提交完毕。加载失败由页面报告错误并清理，加载中卸载后迟到的结果不能重新挂入。</li>
+<li>每帧先推进相机、细节层级、车漆及棚灯，再按注册顺序执行帧回调和模块更新，随后提交倒影、场景、扩展后期及输出。<code>deltaTime</code>、<code>elapsed</code> 都是秒，单帧步长限制为 0 到 0.0667。<code>elapsed</code> 是累计模拟时间，不能用来推算网络耗时。</li>
+</ol>
+<h2>章节、机位与控制</h2>
+<p><code>setChapter(next)</code> 先修改章节，已挂载时请求对应机位并设置棚灯，再同步通知 <code>onChapterChange((next, previous) =&gt; …)</code>。重复值直接返回。若提前切章，挂载时以零秒应用目标机位。一次切章只改变状态和相关机位、棚灯，B 与 C 分别响应自己的业务。</p>
+<p><code>onCameraTransition(fn)</code> 的事件是 <code>{ type, id, from, to, duration, reason }</code>。<code>id</code> 在当前相机控制器内递增，<code>from</code> 为上一请求的机位名，<code>to</code> 为本次目标，<code>duration</code> 以秒计。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>可观察顺序</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>普通请求</td>
+<td>同步 <code>start</code>，共享循环到达终点后 <code>end</code></td>
+</tr>
+<tr>
+<td>零秒定格</td>
+<td>同一调用栈依次 <code>start</code>、<code>end</code></td>
+</tr>
+<tr>
+<td>连续请求</td>
+<td>旧请求 <code>interrupt</code>，原因为 <code>superseded</code>，随后新请求 <code>start</code>。旧请求不会再发 <code>end</code></td>
+</tr>
+<tr>
+<td>重新适配</td>
+<td>若打断既有运动，原因为 <code>refit</code></td>
+</tr>
+<tr>
+<td>整页卸载</td>
+<td>宿主清空订阅，不依赖最后一次 <code>end</code> 或 <code>interrupt</code> 做资源回收</td>
+</tr>
+</tbody></table>
+<p>机位请求不主动改章节。转场时输入被临时锁定，结束后遵循最近的 <code>setControlsEnabled</code>。座舱内外切换经过暗场，标注可在 <code>start</code> 时隐藏，并按同一 <code>id</code> 的终态决定恢复或等待新请求。转场通知可能早于章节变化回调。</p>
+<h2>注册与所有权</h2>
+<ul>
+<li><code>registerEffect(name, effect)</code> 在注册期同步调用 <code>init(api)</code>，成功后进入每帧 <code>update(dt)</code>，移除时调用 <code>dispose()</code>。重名拒绝。初始化抛错时撤销登记、尝试卸载并向调用方抛出。不要把返回 Promise 当成宿主等待的初始化信号。异步加载应由模块自己中止或在卸载后忽略并释放结果。</li>
+<li>每个订阅返回幂等注销函数。同一监听集合按函数引用去重，独立订阅使用不同函数。分发中新增的监听等下一次通知，尚未执行就被注销的监听本轮跳过。已登记监听抛错会写入控制台，其余监听继续。已就绪时的即时回调直接执行，异常回到调用方。</li>
+<li>材质覆盖按优先级从大到小选择，同级最新注册者生效。后期 Pass 按数字从小到大执行，同级按注册顺序。两者都借用接入方提供的对象。先调用返回的注销函数，再由所有者释放自有资源。详见 <a href="B_HANDOFF.md">B 接入</a>。</li>
+<li>宿主 <code>dispose()</code> 可重复调用。停止主循环，逆序移除扩展，清空订阅和覆盖，释放相机控制、车辆、棚景、后期与渲染器并移除全局入口。已销毁的 API 不再接受注册。独立模块不得销毁宿主。</li>
+<li>几何和材质引用、内部贴图、环境容器、深度纹理均归 A。世界坐标副本和数组副本可由调用者计算。外部车衣由提供者持有，切色淡出完成前继续保留。颜色计算使用线性空间，sRGB 色值和颜色纹理在输入时转换。</li>
+</ul>
+<h2>错误与复验</h2>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>车辆尚未就绪时改漆、改车衣、控镜、读写灯芯、覆盖材质</td>
+<td>抛出要求等待 <code>onVehicleReady()</code> 的 Error</td>
+</tr>
+<tr>
+<td>未知章节、机位、画质、棚景、灯光，或非法时长</td>
+<td>RangeError。时长必须是有限非负数字</td>
+</tr>
+<tr>
+<td>无效颜色、车衣、监听、覆盖参数或无效后期注册</td>
+<td>TypeError。后期需要唯一名称、具有 <code>render</code> 和 <code>setSize</code> 的 Pass、有限优先级</td>
+</tr>
+<tr>
+<td>空或重复的模块名，销毁后注册</td>
+<td>Error。旧模块先解绑，重新初始化时使用新宿主</td>
+</tr>
+</tbody></table>
+<p>执行 <code>npm test</code>、<code>node scripts/camera-check.mjs</code>。启动 Vite 开发服后执行 <code>node scripts/integration-check.mjs</code>，覆盖提前订阅、模拟 B/C、回调顺序、加载中退出及资源释放。详见<a href="INTEGRATION.md">联调说明</a>。</p>
+<h2>A22 多车型增量</h2>
+<p>A20 表格描述原同步入口。新增 <a href="VEHICLE_SWITCHING.md">车型接口与时序</a> 是附加契约，只有 <code>loadVehicle</code>、<code>switchVehicle</code>、<code>preloadVehicle</code> 返回 Promise。getVehicle() 继续返回当前根。onVehicleReady 不承担后续切换，再绑定使用 onVehicleChange。预加载、切换和首次启动的阶段事件以 operation 区分。onVehicleLoadProgress 的既有字段 id 和 progress 保留。实际功能与读数见 <a href="VEHICLE_ADAPTER.md">语义适配</a>，有缺项时读取 getVehicleDiagnostics() 并按功能降级。</p>

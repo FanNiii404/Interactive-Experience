@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pagani Huayra · 视觉验收册</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#101212;color:#edf2ef;font:14px/1.5 -apple-system,"PingFang SC",sans-serif;max-width:1690px;padding:28px 4vw 18px}
+header,nav,footer,.row{display:flex;align-items:center;flex-wrap:wrap;gap:15px}header{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3.2vw,43px);font-weight:560;letter-spacing:-.03em}
+small,#counter{font:12px ui-monospace,monospace;color:#94d7d3;letter-spacing:.07em}
+a{color:#b9cfca;text-decoration:none}a:hover{text-decoration:underline}nav{gap:4px;margin:18px 0 14px;border-bottom:1px solid #303535}
+button{font:inherit;color:#bfc9c7;cursor:pointer;background:none;border:none;padding:10px 14px}
+button:hover{color:white;background:#1d2322}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #87e0d5;outline-offset:-2px}
+nav button{border-bottom:2px solid transparent}nav button[aria-selected=true]{color:#9ee7e0;border-color:#9ee7e0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 238px;gap:20px}
+#stage{position:relative;aspect-ratio:16/9;background:#050606;overflow:hidden;--split:50%}
+img{display:block;width:100%}#before,#after{position:absolute;inset:0;height:100%;object-fit:contain}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#rule{position:absolute;top:0;bottom:0;left:var(--split);width:1px;background:#fff9;pointer-events:none}
+#rule::after{content:'‹ ›';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#faffffeb;color:#101212;border-radius:50%;width:37px;height:37px;text-align:center;font:24px/34px sans-serif;white-space:nowrap}
+input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize}#stage:focus-within{outline:2px solid #9ee7e0}
+#stage.video{aspect-ratio:2560/580}#stage.video #rule,#stage.video input,#stage.video #before{display:none}
+#left,#right{position:absolute;top:12px;background:#101212b5;padding:4px 8px;font-size:12px;pointer-events:none}#left{left:12px}#right{right:12px}
+#list{height:0;min-height:100%;overflow:auto;scrollbar-color:#545f5d transparent}
+#list button{display:flex;width:100%;align-items:center;text-align:left;padding:7px 8px;gap:10px;border-left:2px solid transparent}
+#list button[aria-current=true]{background:#202c2b;border-color:#99e0da;color:white}#list img{width:72px;aspect-ratio:16/9;object-fit:cover;background:black}#list.video img{object-fit:contain}
+.row{justify-content:space-between;margin-top:14px;gap:10px}.row>div{display:flex;align-items:center;gap:12px}h2{font-size:18px;font-weight:500}
+#actions button{font-size:18px;border:1px solid #333c3b;border-radius:50%;padding:3px;width:36px;height:36px}#desc,footer{font-size:13px;color:#9da8a6;margin-top:10px}
+footer{padding-top:14px;border-top:1px solid #2b3332;margin-top:24px;justify-content:space-between}
+@media(max-width:850px){body{padding:18px 4vw}main{display:block}#list{display:flex;height:auto;min-height:0;margin-top:14px}#list button{font-size:12px;flex-direction:column;min-width:102px;gap:4px;text-align:center}nav{gap:0}nav button{padding:8px 6px;font-size:13px}
+#stage.video{aspect-ratio:1280/1160}#stage.video #after,#stage.video #before{display:block;position:absolute;width:200%;height:50%;object-fit:fill;clip-path:none}#stage.video #after{top:50%;left:-100%}#stage.video #right{top:calc(50% + 8px);left:8px;right:auto}#left,#right{font-size:10px;top:8px}#left{left:8px}#right{right:8px}}
+</style>
+<header><div><small>2014 · HUAYRA / C9</small><h1>Pagani Huayra</h1></div><div class="row"><a href="views.jpg">机位总览</a><a href="options.jpg">漆色与灯光</a><a href="manifest.json">采集记录</a></div></header>
+<nav aria-label="检查类别"></nav>
+<main>
+<section>
+<div id="stage"><img id="after" alt="精修后"><img id="before" alt="精修前"><span id="left"></span><span id="right"></span><div id="rule"></div><input type="range" value="50" min="0" max="100" aria-label="调整前后对照分界"></div>
+<div class="row"><div><small id="counter"></small><h2></h2></div><div id="actions"><a id="old" target="_blank">基准原图</a><a id="current" target="_blank">交付原图</a><button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button></div></div>
+<p id="desc"></p>
+</section>
+<aside id="list" aria-label="图片列表"></aside>
+</main>
+<footer><span>仅查看 A 的车辆、镜头与棚景。B 的特效和 C 的网页、道路尚未接入本组截图。</span><a href="../../../docs/REAL_CAR_DETAILS.md">实车图录与限制 ↗</a></footer>
+<script>
+const all=[{"file":"views/01_side.jpg","label":"首页正侧面","preset":"side","before":"../before/side.jpg","look":"A"},{"file":"views/02_frontLeft.jpg","label":"前 45°","preset":"frontLeft","before":"../before/frontLeft.jpg","look":"A"},{"file":"views/03_front.jpg","label":"正前","preset":"front","before":"../before/front.jpg","look":"A"},{"file":"views/04_rear45.jpg","label":"后 45°","preset":"rear45","before":"../before/rear45.jpg","look":"A"},{"file":"views/05_rear.jpg","label":"正后","preset":"rear","before":"../before/rear.jpg","look":"A"},{"file":"views/06_top.jpg","label":"顶视","preset":"top","before":"../before/top.jpg","look":"A"},{"file":"views/07_hood.jpg","label":"前盖","preset":"hood","before":"../before/hood.jpg","look":"A"},{"file":"views/08_paintMacro.jpg","label":"车漆颗粒","preset":"paintMacro","before":"../before/paintMacro.jpg","look":"A"},{"file":"views/09_carbon.jpg","label":"碳纤维","preset":"carbon","before":"../before/carbon.jpg","look":"A"},{"file":"views/10_headlight.jpg","label":"前灯","preset":"headlight","before":"../before/headlight.jpg","look":"A"},{"file":"views/11_taillight.jpg","label":"尾灯","preset":"taillight","before":"../before/taillight.jpg","look":"A"},{"file":"views/12_wheel.jpg","label":"轮毂","preset":"wheel","before":"../before/wheel.jpg","look":"A"},{"file":"views/13_tread.jpg","label":"胎纹","preset":"tread","before":"../before/tread.jpg","look":"A"},{"file":"views/14_caliper.jpg","label":"刹车卡钳","preset":"caliper","before":"../before/caliper.jpg","look":"A"},{"file":"views/15_exhaust.jpg","label":"排气管","preset":"exhaust","before":"../before/exhaust.jpg","look":"A"},{"file":"views/16_glass.jpg","label":"玻璃反射","preset":"glass","before":"../before/glass.jpg","look":"A"},{"file":"views/17_reflection.jpg","label":"地面倒影","preset":"reflection","before":"../before/reflection.jpg","look":"A"},{"file":"views/18_cockpit.jpg","label":"驾驶舱全景","preset":"cockpit","before":"../before/cockpit.jpg","look":"A"},{"file":"views/19_driver.jpg","label":"驾驶座","preset":"driver","before":"../before/driver.jpg","look":"A"},{"file":"views/20_passenger.jpg","label":"副驾驶座","preset":"passenger","before":"../before/passenger.jpg","look":"A"},{"file":"views/21_stitching.jpg","label":"皮革缝线","preset":"stitching","before":"../before/stitching.jpg","look":"A"},{"file":"views/22_steering.jpg","label":"方向盘","preset":"steering","before":"../before/steering.jpg","look":"A"},{"file":"views/23_gauges.jpg","label":"仪表","preset":"gauges","before":"../before/gauges.jpg","look":"A"},{"file":"views/24_console.jpg","label":"中控","preset":"console","before":"../before/console.jpg","look":"A"},{"file":"views/25_shifter.jpg","label":"机械挡杆","preset":"shifter","before":"../before/shifter.jpg","look":"A"},{"file":"views/26_seatbelt.jpg","label":"安全带","preset":"seatbelt","before":"../before/seatbelt.jpg","look":"A"},{"file":"views/27_door.jpg","label":"门内饰","preset":"door","before":"../before/door.jpg","look":"A"},{"file":"views/28_pedals.jpg","label":"踏板","preset":"pedals","before":"../before/pedals.jpg","look":"A"},{"file":"views/29_engine.jpg","label":"发动机可见区域","preset":"engine","before":"../before/engine.jpg","look":"A"},{"file":"views/30_firstPerson.jpg","label":"第一人称","preset":"firstPerson","before":"../before/firstPerson.jpg","look":"A"},{"file":"finishes/cyan.jpg","label":"青蓝","preset":"side","before":"../../finishes/cyan.png","look":"A"},{"file":"finishes/olive.jpg","label":"橄榄绿","preset":"side","before":"../../finishes/olive.png","look":"A"},{"file":"finishes/silver.jpg","label":"银灰","preset":"side","before":"../../finishes/silver.png","look":"A"},{"file":"finishes/mauve.jpg","label":"灰紫","preset":"side","before":"../../finishes/mauve.png","look":"A"},{"file":"finishes/pink.jpg","label":"浅粉","preset":"side","before":"../../finishes/pink.png","look":"A"},{"file":"finishes/orange.jpg","label":"橙色","preset":"side","before":"../../finishes/orange.png","look":"A"},{"file":"finishes/yellow.jpg","label":"黄色","preset":"side","before":"../../finishes/yellow.png","look":"A"},{"file":"finishes/wrap1.jpg","label":"车衣一","preset":"side","before":"../../finishes/wrap1.png","look":"A"},{"file":"finishes/wrap2.jpg","label":"车衣二","preset":"side","before":"../../finishes/wrap2.png","look":"A"},{"file":"lighting/reference.jpg","label":"视频参考","preset":"frontLeft","before":"../before/frontLeft.jpg","look":"reference"},{"file":"lighting/studio.jpg","label":"写实棚拍","preset":"frontLeft","before":"../before/frontLeft.jpg","look":"studio"},{"file":"lighting/balanced.jpg","label":"折中方案","preset":"frontLeft","before":"../before/frontLeft.jpg","look":"balanced"},{"file":"video/01_front.jpg","label":"近正前，比较玻璃与光带","preset":"front","second":40,"look":"A"},{"file":"video/02_side.jpg","label":"首页左侧与车辆占比","preset":"side","second":1,"look":"A"},{"file":"video/03_rear.jpg","label":"原片为后侧，检查尾灯与轮廓","preset":"rear","second":32,"look":"A"},{"file":"video/04_front45.jpg","label":"左前方，比较轮拱和侧面高光","preset":"frontLeft","second":33,"look":"A"},{"file":"video/05_rear45.jpg","label":"左后方，比较后肩与地面","preset":"rear45","second":30,"look":"A"},{"file":"video/06_top.jpg","label":"原片车头向上，右侧为横向检查视图","preset":"top","second":24,"look":"A"},{"file":"video/07_paint_detail.jpg","label":"检查侧漆，从整车参考取色","preset":"paint","second":86,"look":"A"},{"file":"video/08_carbon_detail.jpg","label":"原片无同款碳壳，检查后部明暗","preset":"carbon","second":32,"look":"A"},{"file":"video/09_wheel_detail.jpg","label":"轮圈、轮胎接地与制动结构","preset":"wheel","second":37,"look":"A"},{"file":"video/10_glass_detail.jpg","label":"风挡与内饰可见度","preset":"glass","second":40,"look":"A"},{"file":"video/11_headlight_detail.jpg","label":"灯罩与独立灯芯","preset":"headlight","second":36,"look":"A"},{"file":"video/12_reflection.jpg","label":"后侧，检查地面模糊与衰减","preset":"reflection","second":32,"look":"A"},{"file":"video/13_front_right.jpg","label":"右前侧","preset":"frontRight","second":36,"look":"A"},{"file":"video/14_radar_top.jpg","label":"正俯视与竖向占比","preset":"radarTop","second":24,"look":"A"},{"file":"video/15_low.jpg","label":"低机位，原片正开始转场","preset":"low","second":3,"look":"A"},{"file":"video/16_exhaust.jpg","label":"原片无四出排气，检查尾部亮度","preset":"exhaust","second":30,"look":"A"},{"file":"video/17_dimensions.jpg","label":"尺寸章节取景，不含标注","preset":"dimensions","second":42,"look":"A"},{"file":"video/18_aerodynamics.jpg","label":"空气动力学取景，不含流线","preset":"aerodynamics","second":48,"look":"A"},{"file":"video/19_radar.jpg","label":"雷达章节取景，不含道路","preset":"radar","second":72,"look":"A"},{"file":"video/20_radar_wide.jpg","label":"雷达远景，不含扫描效果","preset":"radarWide","second":81,"look":"A"},{"file":"video/cyan.jpg","label":"青蓝","preset":"side","second":86,"look":"A"},{"file":"video/olive.jpg","label":"橄榄绿","preset":"side","second":88,"look":"A"},{"file":"video/silver.jpg","label":"银灰","preset":"side","second":90,"look":"A"},{"file":"video/mauve.jpg","label":"灰紫","preset":"side","second":91,"look":"A"},{"file":"video/pink.jpg","label":"浅粉","preset":"side","second":93,"look":"A"},{"file":"video/orange.jpg","label":"橙色","preset":"side","second":94,"look":"A"},{"file":"video/yellow.jpg","label":"黄色","preset":"side","second":96,"look":"A"},{"file":"video/wrap1.jpg","label":"车衣一","preset":"side","second":97,"look":"A"},{"file":"video/wrap2.jpg","label":"车衣二","preset":"side","second":99,"look":"A"}]
+const groups=[['机位',0,30],['车漆与车衣',30,39],['灯光',39,42],['视频对照',42,71]]
+const $=s=>document.querySelector(s), stage=$('#stage'), slider=$('input'), list=$('#list')
+let index=-1, tab=-1
+function openAt(n) {
+  index=(n+all.length)%all.length
+  const p=all[index], video=p.second!==undefined
+  const k=groups.findIndex(([,a,b])=>index>=a&&index<b)
+  const [,a,b]=groups[k]
+  if(tab!==k) {
+    tab=k
+    document.querySelectorAll('nav button').forEach((el,i)=>el.setAttribute('aria-selected',i===tab))
+    list.replaceChildren(...all.slice(a,b).map((r,i)=>{
+      const el=document.createElement('button'), img=document.createElement('img')
+      img.src=r.file; img.alt=''; img.loading='lazy'; el.append(img,document.createTextNode(video?r.second+' 秒 · '+r.preset:r.label))
+      el.onclick=()=>openAt(a+i)
+      return el
+    }))
+  }
+  Array.from(list.children).forEach((el,i)=>el.setAttribute('aria-current',i===index-a))
+  list.children[index-a].scrollIntoView({block:'nearest',inline:'nearest'})
+  stage.classList.toggle('video',video)
+  list.classList.toggle('video',video)
+  $('#after').src=p.file; $('#before').src=video?p.file:p.before
+  $('#after').alt=video?'参考视频与实时网页':p.label+'精修后'
+  $('#before').alt=video?'参考视频':p.label+'精修前'
+  $('#left').textContent=video?'SU7 · '+p.second+' 秒':'精修前'
+  $('#right').textContent=video?'Huayra · WebGL':'精修后'
+  $('#counter').textContent=String(index-a+1).padStart(2,'0')+' / '+(b-a)
+  $('h2').textContent=p.label
+  if(video)$('#counter').textContent+=' · '+p.preset
+  $('#current').href=p.file; $('#current').textContent=video?'打开并排大图':'交付原图'
+  $('#old').hidden=video; $('#old').href=p.before||p.file
+  $('#desc').textContent=video?'每侧 1280 × 580，同裁幅。局部特写参照最接近的整车帧。':p.preset+' · '+p.look+' · 1920 × 1080  /  拖动分界线比较，方向键切换图片。'
+}
+groups.forEach(([title,a,b])=>{const btn=document.createElement('button');btn.textContent=title+' '+(b-a);btn.onclick=()=>openAt(a);$('nav').append(btn)})
+slider.oninput=()=>stage.style.setProperty('--split',slider.value+'%')
+$('#prev').onclick=()=>openAt(index-1);$('#next').onclick=()=>openAt(index+1)
+document.onkeydown=e=>{if(e.target===slider)return;if(e.key==='ArrowRight')openAt(index+1);if(e.key==='ArrowLeft')openAt(index-1)}
+openAt(0)
+</script></html>

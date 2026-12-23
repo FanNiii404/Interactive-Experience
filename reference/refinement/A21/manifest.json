@@ -1,0 +1,2707 @@
+{
+  "script": "index-CZ7sPEsT.js",
+  "hardware": {
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+  },
+  "quality": "high",
+  "referenceRevision": "c079255",
+  "counts": {
+    "views": 30,
+    "paints": 7,
+    "wraps": 2,
+    "lighting": 3,
+    "pairs": 29
+  },
+  "maxPoseError": 2.5885758380556068e-12,
+  "errors": [],
+  "crop": {
+    "source": [
+      1280,
+      662
+    ],
+    "viewport": [
+      1280,
+      640
+    ],
+    "browserBar": 22,
+    "top": 56,
+    "bottom": 4,
+    "panel": [
+      1280,
+      580
+    ]
+  },
+  "records": [
+    {
+      "file": "views/01_side.jpg",
+      "label": "首页正侧面",
+      "preset": "side",
+      "before": "../before/side.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        9.680044833926209,
+        1.062979653512976,
+        -0.028280478811850546
+      ],
+      "orientation": [
+        -0.014808527113977728,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.220446049250313e-16,
+      "sha256": "3bd2ede3bd720e01f76a7e57cf9ebdff202ff06e9e09795e678f0c4096d099eb"
+    },
+    {
+      "file": "views/02_frontLeft.jpg",
+      "label": "前 45°",
+      "preset": "frontLeft",
+      "before": "../before/frontLeft.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        6.025501063257467,
+        1.8594308790704703,
+        6.194751003600926
+      ],
+      "orientation": [
+        -0.0724867526822997,
+        0.3815037470572471,
+        0.03002499605339286,
+        0.9210315202417607
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 0,
+      "sha256": "e54f738b191ae6e9cd99b6ae8c64a157fc437ad569049b09a694fe4266ccce3b"
+    },
+    {
+      "file": "views/03_front.jpg",
+      "label": "正前",
+      "preset": "front",
+      "before": "../before/front.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0,
+        1.0328961920148774,
+        7.366040312718827
+      ],
+      "orientation": [
+        -0.03489949670250094,
+        0,
+        0,
+        0.9993908270190959
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 4.440892098500626e-15,
+      "sha256": "48b08fde3c296f940796b68ab8c105b42bbc90cd1d7492781eb8bcc94d7e6134"
+    },
+    {
+      "file": "views/04_rear45.jpg",
+      "label": "后 45°",
+      "preset": "rear45",
+      "before": "../before/rear45.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        5.90234559339474,
+        1.704734577973398,
+        -6.284182710382373
+      ],
+      "orientation": [
+        -0.026694646802087142,
+        0.9216290084041122,
+        0.06444657835235834,
+        0.38175123475745054
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 0,
+      "sha256": "963fdfcb5ee74b562faf9ad40f1de92a8bbf1e7b15fed3b9fab80f51f7cd831a"
+    },
+    {
+      "file": "views/05_rear.jpg",
+      "label": "正后",
+      "preset": "rear",
+      "before": "../before/rear.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        -0.000005593252859876608,
+        1.044253346472428,
+        -7.199490398295384
+      ],
+      "orientation": [
+        -2.1369773510856265e-18,
+        0.9993908270190958,
+        0.034899496702500934,
+        6.119502468554212e-17
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 0,
+      "sha256": "64b826f693151517ff0ffd507391bea50131fa11c415c89f5911681c2cd847d2"
+    },
+    {
+      "file": "views/06_top.jpg",
+      "label": "顶视",
+      "preset": "top",
+      "before": "../before/top.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.0014623819838561032,
+        9.12324488806839,
+        -0.030579889801228166
+      ],
+      "orientation": [
+        -0.49995636486489664,
+        0.5000436313273856,
+        0.49995636486489664,
+        0.5000436313273856
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.5885758380556068e-12,
+      "sha256": "c381a007908f861a01e9be8a2d41c4c21e03c422b7003a620b688ef40b12abc1"
+    },
+    {
+      "file": "views/07_hood.jpg",
+      "label": "前盖",
+      "preset": "hood",
+      "before": "../before/hood.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.5500000000000002,
+        2.19,
+        3.05
+      ],
+      "orientation": [
+        -0.3726306371610089,
+        0.16279839915998962,
+        0.0665785924642409,
+        0.9111588119013094
+      ],
+      "fov": 32,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 1.1102230246251565e-16,
+      "sha256": "86b02bbdc1cbb860330aba4bc8f4cb2dfb526ebf07909b10ba137a0d9b799af2"
+    },
+    {
+      "file": "views/08_paintMacro.jpg",
+      "label": "车漆颗粒",
+      "preset": "paintMacro",
+      "before": "../before/paintMacro.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        1.45,
+        0.685,
+        -0.12900000000000006
+      ],
+      "orientation": [
+        -0.009339749801131699,
+        0.7272852304326717,
+        0.009898948175869657,
+        0.6862003887299681
+      ],
+      "fov": 13,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 5.551115123125783e-17,
+      "sha256": "5536127bf180e980c85929f420e812abd37862bf17c46147448d818a22fa77fa"
+    },
+    {
+      "file": "views/09_carbon.jpg",
+      "label": "碳纤维",
+      "preset": "carbon",
+      "before": "../before/carbon.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.42367461678357443,
+        1.37517731440448,
+        -2.6224016984425957
+      ],
+      "orientation": [
+        -0.08776556817677084,
+        0.9118917567987864,
+        0.29629159261635296,
+        0.2701146443084799
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 5.551115123125783e-17,
+      "sha256": "7cde44ead6ac66a8344c611a3317685964df059cab318478b167783ed3f2cae6"
+    },
+    {
+      "file": "views/10_headlight.jpg",
+      "label": "前灯",
+      "preset": "headlight",
+      "before": "../before/headlight.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        1.2256533501327531,
+        1.0502355231197562,
+        2.758303746357897
+      ],
+      "orientation": [
+        -0.19301759527306678,
+        0.24535355151601074,
+        0.049917744227703446,
+        0.9487117905268703
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 6.661338147750939e-16,
+      "sha256": "82c98797fb94f0c3ae12e06e580e3c15a5ad264c12105f2c513192a722aa786f"
+    },
+    {
+      "file": "views/11_taillight.jpg",
+      "label": "尾灯",
+      "preset": "taillight",
+      "before": "../before/taillight.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        1.08,
+        0.9099999999999999,
+        -2.89
+      ],
+      "orientation": [
+        -0.015175599799706695,
+        0.9798342433745373,
+        0.0818629715777899,
+        0.18163978244267187
+      ],
+      "fov": 21,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 1.1102230246251565e-16,
+      "sha256": "2dccbad143f08df16c52c8057e0b27be25797a40eff0659b3704059d370e346b"
+    },
+    {
+      "file": "views/12_wheel.jpg",
+      "label": "轮毂",
+      "preset": "wheel",
+      "before": "../before/wheel.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        3.089135226631857,
+        0.5585741130763661,
+        1.677375166640084
+      ],
+      "orientation": [
+        -0.03365779160340495,
+        0.6354728147554533,
+        0.027745342284949286,
+        0.7708901677623435
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.6645352591003757e-15,
+      "sha256": "c20e16e72aef04ace853ee7768eb5f7f78dd3f5fa34992e423118d9ec402b716"
+    },
+    {
+      "file": "views/13_tread.jpg",
+      "label": "胎纹",
+      "preset": "tread",
+      "before": "../before/tread.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        1.3799999999999997,
+        0.12999999999999998,
+        -2.61
+      ],
+      "orientation": [
+        0.001134431835500069,
+        0.9624523245329869,
+        -0.004022703586496909,
+        0.27141859538601215
+      ],
+      "fov": 17,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.220446049250313e-16,
+      "sha256": "dae178025cf4c022a05bdfbc8587f3b7dc12417af123b39df581d4b50ec39ec9"
+    },
+    {
+      "file": "views/14_caliper.jpg",
+      "label": "刹车卡钳",
+      "preset": "caliper",
+      "before": "../before/caliper.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        1.48,
+        0.322,
+        1.028
+      ],
+      "orientation": [
+        -0.006923622638538639,
+        0.7545964310473579,
+        0.007962972901291217,
+        0.6561043215546765
+      ],
+      "fov": 29,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 0,
+      "sha256": "6ce2f0593bc42e24fe1df766731d678241326294c64cc50ed56f7fb1cdff6b5b"
+    },
+    {
+      "file": "views/15_exhaust.jpg",
+      "label": "排气管",
+      "preset": "exhaust",
+      "before": "../before/exhaust.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.24039620730006994,
+        0.9147506569098194,
+        -3.3009752350683335
+      ],
+      "orientation": [
+        -0.010018609221670837,
+        0.9899433138425004,
+        0.09532069945941167,
+        0.10404723495778552
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 4.440892098500626e-16,
+      "sha256": "fcfed51cedf8b0cd8b8cde3cd46dcffcb460e9e0328ccd41b6cc1dabb908580a"
+    },
+    {
+      "file": "views/16_glass.jpg",
+      "label": "玻璃反射",
+      "preset": "glass",
+      "before": "../before/glass.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        1.5943506541672592,
+        1.4463930252312647,
+        2.0294685155294414
+      ],
+      "orientation": [
+        -0.12144386232333462,
+        0.36336575792300235,
+        0.047838009568300324,
+        0.9224577167076963
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 0,
+      "sha256": "b9587004934bc614f693a0e303350952ed194cb59a6642cef51d7287635355ca"
+    },
+    {
+      "file": "views/17_reflection.jpg",
+      "label": "地面倒影",
+      "preset": "reflection",
+      "before": "../before/reflection.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        8.821435034960475,
+        1.2607857098632973,
+        -4.058744926691952
+      ],
+      "orientation": [
+        -0.023756821042603248,
+        0.8378723393989225,
+        0.03658229637511778,
+        0.5441206593358219
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 0,
+      "sha256": "15d306db22d37a1b5aceb30981595d738da205a4faaab0124a07d1f0ff31291e"
+    },
+    {
+      "file": "views/18_cockpit.jpg",
+      "label": "驾驶舱全景",
+      "preset": "cockpit",
+      "before": "../before/cockpit.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0,
+        0.904,
+        -0.32
+      ],
+      "orientation": [
+        -9.780079921972842e-18,
+        0.9871622246167117,
+        0.15972082609911878,
+        6.044625293080182e-17
+      ],
+      "fov": 54,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 6.044625293080182e-17,
+      "sha256": "d69c4a63ede7ccb544f1b7b493aacacba8b01e1a6944f0728e37988a0be1097d"
+    },
+    {
+      "file": "views/19_driver.jpg",
+      "label": "驾驶座",
+      "preset": "driver",
+      "before": "../before/driver.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        -0.211,
+        0.833,
+        0.587
+      ],
+      "orientation": [
+        -0.12067193879640908,
+        -0.32332631569180814,
+        -0.041611338527349884,
+        0.937638988776725
+      ],
+      "fov": 57,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.220446049250313e-16,
+      "sha256": "3451cb25d50f38e31683a9eeca78838f1df047a287b086ce005175cefb57def2"
+    },
+    {
+      "file": "views/20_passenger.jpg",
+      "label": "副驾驶座",
+      "preset": "passenger",
+      "before": "../before/passenger.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.119,
+        0.847,
+        0.529
+      ],
+      "orientation": [
+        -0.13806224988454024,
+        0.31830038514274017,
+        0.04691456314573219,
+        0.9367084411595997
+      ],
+      "fov": 61,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 6.938893903907228e-18,
+      "sha256": "253efb361cf6113c0dc5357c55ba8b5436b149128efa0f5a4af945d3dfe9b1f0"
+    },
+    {
+      "file": "views/21_stitching.jpg",
+      "label": "皮革缝线",
+      "preset": "stitching",
+      "before": "../before/stitching.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.018,
+        0.762,
+        0.234
+      ],
+      "orientation": [
+        -0.18944156925572805,
+        -0.1991963742873309,
+        -0.03928093450797122,
+        0.9606714862495345
+      ],
+      "fov": 26,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 0,
+      "sha256": "a3d9527c28d39bab8e729946dd6d5d353fbfc64cd0b79c5398f7e8af2f4424ec"
+    },
+    {
+      "file": "views/22_steering.jpg",
+      "label": "方向盘",
+      "preset": "steering",
+      "before": "../before/steering.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.292,
+        0.736,
+        -0.023
+      ],
+      "orientation": [
+        0.0023047238950475554,
+        0.9969899036737041,
+        0.07025816324690416,
+        -0.03270490357174538
+      ],
+      "fov": 50,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 6.245004513516506e-17,
+      "sha256": "d11928fd8a8843705ee3cb653cc6def17de03f896ffbe278a8dc78f146691c02"
+    },
+    {
+      "file": "views/23_gauges.jpg",
+      "label": "仪表",
+      "preset": "gauges",
+      "before": "../before/gauges.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.318,
+        0.824,
+        0.294
+      ],
+      "orientation": [
+        0.0014188996873964789,
+        0.983648234587491,
+        0.17992766972661262,
+        -0.007756995767715739
+      ],
+      "fov": 38,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 8.586881206085195e-17,
+      "sha256": "54874d325e8b80cfaa5cf4e6aea166713de499e8bf62a404f6f71deb1cbeac04"
+    },
+    {
+      "file": "views/24_console.jpg",
+      "label": "中控",
+      "preset": "console",
+      "before": "../before/console.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        -0.145,
+        0.694,
+        0.27
+      ],
+      "orientation": [
+        0.02052856001479355,
+        0.978927503363075,
+        0.12622681492027335,
+        -0.15920525298538032
+      ],
+      "fov": 58,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 1.1102230246251565e-16,
+      "sha256": "1f136a9435e0bc062e5d3e9b05848c2e5d4bb44e7125a11e1715872aec47fdd7"
+    },
+    {
+      "file": "views/25_shifter.jpg",
+      "label": "机械挡杆",
+      "preset": "shifter",
+      "before": "../before/shifter.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        -0.277,
+        0.533,
+        0.336
+      ],
+      "orientation": [
+        0.10831128513425944,
+        0.8451239001761435,
+        0.1872495113839364,
+        -0.4888475011188112
+      ],
+      "fov": 52,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 1.1102230246251565e-16,
+      "sha256": "445ec1286ef81977a7be2d1d2c0ee85b3dd513abdc13d95ac6fb693866b285c1"
+    },
+    {
+      "file": "views/26_seatbelt.jpg",
+      "label": "安全带",
+      "preset": "seatbelt",
+      "before": "../before/seatbelt.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.377,
+        0.852,
+        0.07
+      ],
+      "orientation": [
+        -0.036852702577476644,
+        -0.214815089157009,
+        -0.008111804336126075,
+        0.9759254860969738
+      ],
+      "fov": 37,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 0,
+      "sha256": "ca615dc273518d621be4ca528e0580b519ee03b0024951463e53bbbd53d71c77"
+    },
+    {
+      "file": "views/27_door.jpg",
+      "label": "门内饰",
+      "preset": "door",
+      "before": "../before/door.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.095,
+        0.676,
+        0.021
+      ],
+      "orientation": [
+        -0.05199278544408498,
+        -0.8477243611145432,
+        -0.08458801069340736,
+        0.5210614419448408
+      ],
+      "fov": 51,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 1.1102230246251565e-16,
+      "sha256": "c71ac7ba8934bca04f82356502baf880232926d13e3ffd4bd771310ae1dccb93"
+    },
+    {
+      "file": "views/28_pedals.jpg",
+      "label": "踏板",
+      "preset": "pedals",
+      "before": "../before/pedals.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.252,
+        0.367,
+        0.532
+      ],
+      "orientation": [
+        0.002192638727994755,
+        0.9967304176652365,
+        0.0753873620629992,
+        -0.02898986853150328
+      ],
+      "fov": 35,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 4.85722573273506e-17,
+      "sha256": "f01cf0f82c6396880b2b696c656e2710fa08ed63feb9a84a8033f77f2bfd06d0"
+    },
+    {
+      "file": "views/29_engine.jpg",
+      "label": "发动机可见区域",
+      "preset": "engine",
+      "before": "../before/engine.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.18000000000000008,
+        2.44,
+        -1.7400000000000002
+      ],
+      "orientation": [
+        -0.06216751319473997,
+        0.8386117432059398,
+        0.5322316111450911,
+        0.09795435956697963
+      ],
+      "fov": 26,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.220446049250313e-16,
+      "sha256": "107da6c3ddef8a18c049f3178f96be306d6cee47a626b7c6c934e0cd5c83815c"
+    },
+    {
+      "file": "views/30_firstPerson.jpg",
+      "label": "第一人称",
+      "preset": "firstPerson",
+      "before": "../before/firstPerson.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        0.323,
+        0.91,
+        -0.153
+      ],
+      "orientation": [
+        -0.004508593716072529,
+        0.9934971327079162,
+        0.10555778898673583,
+        0.04243433831326122
+      ],
+      "fov": 56,
+      "near": 0.012,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 6.245004513516506e-17,
+      "sha256": "10a3db44b9bcabdc07b2c64ecd2815056518f528e4efcc8563b3ef54cb9d55d0"
+    },
+    {
+      "file": "finishes/cyan.jpg",
+      "label": "青蓝",
+      "preset": "side",
+      "finish": "cyan",
+      "before": "../../finishes/cyan.png",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        9.680044833926209,
+        1.062979653512976,
+        -0.028280478811850546
+      ],
+      "orientation": [
+        -0.014808527113977728,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.220446049250313e-16,
+      "sha256": "3bd2ede3bd720e01f76a7e57cf9ebdff202ff06e9e09795e678f0c4096d099eb"
+    },
+    {
+      "file": "finishes/olive.jpg",
+      "label": "橄榄绿",
+      "preset": "side",
+      "finish": "olive",
+      "before": "../../finishes/olive.png",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "71775e",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        9.680044833926209,
+        1.062979653512976,
+        -0.028280478811850546
+      ],
+      "orientation": [
+        -0.014808527113977728,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.220446049250313e-16,
+      "sha256": "96669eb42047ce7a20e200c459c650a6eed43becbcd063f0b91f3d2d0151dc8c"
+    },
+    {
+      "file": "finishes/silver.jpg",
+      "label": "银灰",
+      "preset": "side",
+      "finish": "silver",
+      "before": "../../finishes/silver.png",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "d9dada",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        9.680044833926209,
+        1.062979653512976,
+        -0.028280478811850546
+      ],
+      "orientation": [
+        -0.014808527113977728,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.220446049250313e-16,
+      "sha256": "59559fa105dfa7d066b084d41e91a2234e9d298c4ac9db583807aa8f738beb0e"
+    },
+    {
+      "file": "finishes/mauve.jpg",
+      "label": "灰紫",
+      "preset": "side",
+      "finish": "mauve",
+      "before": "../../finishes/mauve.png",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "625869",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        9.680044833926209,
+        1.062979653512976,
+        -0.028280478811850546
+      ],
+      "orientation": [
+        -0.014808527113977728,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.220446049250313e-16,
+      "sha256": "0e46bf5f33161a0be6dd2c521deaf7c31394a95939486e8bce9a5e926de36136"
+    },
+    {
+      "file": "finishes/pink.jpg",
+      "label": "浅粉",
+      "preset": "side",
+      "finish": "pink",
+      "before": "../../finishes/pink.png",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "edcadc",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        9.680044833926209,
+        1.062979653512976,
+        -0.028280478811850546
+      ],
+      "orientation": [
+        -0.014808527113977728,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.220446049250313e-16,
+      "sha256": "203cc506411ab2af536b50eb4805126608aae72dbd8456fcca1b94114d47b99b"
+    },
+    {
+      "file": "finishes/orange.jpg",
+      "label": "橙色",
+      "preset": "side",
+      "finish": "orange",
+      "before": "../../finishes/orange.png",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "ff782c",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        9.680044833926209,
+        1.062979653512976,
+        -0.028280478811850546
+      ],
+      "orientation": [
+        -0.014808527113977728,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.220446049250313e-16,
+      "sha256": "b7601c0474bf99a1940749261ce4736ca613aec9aab368568f8046cb499904a3"
+    },
+    {
+      "file": "finishes/yellow.jpg",
+      "label": "黄色",
+      "preset": "side",
+      "finish": "yellow",
+      "before": "../../finishes/yellow.png",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "ffc30a",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        9.680044833926209,
+        1.062979653512976,
+        -0.028280478811850546
+      ],
+      "orientation": [
+        -0.014808527113977728,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.220446049250313e-16,
+      "sha256": "21dd4f04c6716908a9dc7b8ef055e109d901e459bcc4e6d3e5b4b41a6d160a6d"
+    },
+    {
+      "file": "finishes/wrap1.jpg",
+      "label": "车衣一",
+      "preset": "side",
+      "finish": "wrap1",
+      "before": "../../finishes/wrap1.png",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        9.680044833926209,
+        1.062979653512976,
+        -0.028280478811850546
+      ],
+      "orientation": [
+        -0.014808527113977728,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.220446049250313e-16,
+      "sha256": "8239bbc0ba77d4da6c038864f2d81db13bcfd5c56b8f912bc313b7a5f8f09ba1"
+    },
+    {
+      "file": "finishes/wrap2.jpg",
+      "label": "车衣二",
+      "preset": "side",
+      "finish": "wrap2",
+      "before": "../../finishes/wrap2.png",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        9.680044833926209,
+        1.062979653512976,
+        -0.028280478811850546
+      ],
+      "orientation": [
+        -0.014808527113977728,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 2.220446049250313e-16,
+      "sha256": "846e145586e18c64f84cfe9a59bb51f2de3c284316729101c90907092cda5fa2"
+    },
+    {
+      "file": "lighting/reference.jpg",
+      "label": "视频参考",
+      "preset": "frontLeft",
+      "look": "reference",
+      "before": "../before/frontLeft.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        6.025501063257467,
+        1.8594308790704703,
+        6.194751003600926
+      ],
+      "orientation": [
+        -0.0724867526822997,
+        0.3815037470572471,
+        0.03002499605339286,
+        0.9210315202417607
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 0,
+      "sha256": "84b2c07fa85989c94a5b308030e2d119ecc9464208c27404def7b45909f0f616"
+    },
+    {
+      "file": "lighting/studio.jpg",
+      "label": "写实棚拍",
+      "preset": "frontLeft",
+      "look": "studio",
+      "before": "../before/frontLeft.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        6.025501063257467,
+        1.8594308790704703,
+        6.194751003600926
+      ],
+      "orientation": [
+        -0.0724867526822997,
+        0.3815037470572471,
+        0.03002499605339286,
+        0.9210315202417607
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 0,
+      "sha256": "49653b8b3bcd6364f77060ec55fd6798742ec893239e5774d20dd2853141f6cc"
+    },
+    {
+      "file": "lighting/balanced.jpg",
+      "label": "折中方案",
+      "preset": "frontLeft",
+      "look": "balanced",
+      "before": "../before/frontLeft.jpg",
+      "chapter": "hero",
+      "finish": "cyan",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "position": [
+        6.025501063257467,
+        1.8594308790704703,
+        6.194751003600926
+      ],
+      "orientation": [
+        -0.0724867526822997,
+        0.3815037470572471,
+        0.03002499605339286,
+        0.9210315202417607
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "poseError": 0,
+      "sha256": "3c00de49322929d4c4a08b542b56f49a62e8b730cbcf01dc7385b909179b1d8c"
+    },
+    {
+      "file": "video/01_front.jpg",
+      "preset": "front",
+      "second": 40,
+      "label": "近正前，比较玻璃与光带",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        0,
+        0.9590617587641027,
+        6.667284336620541
+      ],
+      "orientation": [
+        -0.03489949670250094,
+        0,
+        0,
+        0.9993908270190959
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "21117fedae82462ce7117843e74adaf3260232897dd167f50a918beb771495f7"
+    },
+    {
+      "file": "video/02_side.jpg",
+      "preset": "side",
+      "second": 1,
+      "label": "首页左侧与车辆占比",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "orientation": [
+        -0.014808527113977727,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "4f8738345a4e8e509d1a0b73085aa53f3f6f713af5126c6adbbbd0aa943c7180"
+    },
+    {
+      "file": "video/03_rear.jpg",
+      "preset": "rear",
+      "second": 32,
+      "label": "原片为后侧，检查尾灯与轮廓",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        5.873795842120231e-16,
+        0.9864808393452615,
+        -6.609450085531657
+      ],
+      "orientation": [
+        -2.1369778464285686e-18,
+        0.9993908270190957,
+        0.034899496702500934,
+        6.119503887030809e-17
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "387e5969c7f340f193926eff6fc137f1b1474c1e1bf910a78eaa6f6266a67c85"
+    },
+    {
+      "file": "video/04_front45.jpg",
+      "preset": "frontLeft",
+      "second": 33,
+      "label": "左前方，比较轮拱和侧面高光",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        5.340518335738493,
+        1.6847034173281836,
+        5.542186723122937
+      ],
+      "orientation": [
+        -0.07248675268229969,
+        0.3815037470572471,
+        0.030024996053392858,
+        0.9210315202417607
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "4e3007dac698f26c94cfecc7a50473f7a891e23cc31fc072b7ff1b3699ba4400"
+    },
+    {
+      "file": "video/05_rear45.jpg",
+      "preset": "rear45",
+      "second": 30,
+      "label": "左后方，比较后肩与地面",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        5.2166538462843395,
+        1.546450982605537,
+        -5.631782254298494
+      ],
+      "orientation": [
+        -0.026694646802087142,
+        0.9216290084041122,
+        0.06444657835235834,
+        0.38175123475745054
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "f211232b220cd59d656e7b63011f3ddad804c32e44360b9466662663c70797a5"
+    },
+    {
+      "file": "video/06_top.jpg",
+      "preset": "top",
+      "second": 24,
+      "label": "原片车头向上，右侧为横向检查视图",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        0.001420576607452603,
+        8.878390715100792,
+        -0.03401613792823732
+      ],
+      "orientation": [
+        -0.49995636486489664,
+        0.5000436313273856,
+        0.49995636486489664,
+        0.5000436313273856
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "cd47f9c6287fbf631b8c279dbac7988219cf06864cf57f50a6d3d8ff739437cf"
+    },
+    {
+      "file": "video/07_paint_detail.jpg",
+      "preset": "paint",
+      "second": 86,
+      "label": "检查侧漆，从整车参考取色",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        2.14606853468496,
+        1.2493318669170073,
+        -1.9839656105935277
+      ],
+      "orientation": [
+        -0.09684288515158812,
+        0.8457986059405902,
+        0.16440659449098324,
+        0.4982134537247543
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "a373e38589621a709103f3ab721e7ffde6416d2c7cae5ed9fa7dc8559a02c6b5"
+    },
+    {
+      "file": "video/08_carbon_detail.jpg",
+      "preset": "carbon",
+      "second": 32,
+      "label": "原片无同款碳壳，检查后部明暗",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        0.42367461678357443,
+        1.37517731440448,
+        -2.6224016984425957
+      ],
+      "orientation": [
+        -0.08776556817677084,
+        0.9118917567987864,
+        0.29629159261635296,
+        0.2701146443084799
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "0baabe4fb02fb8651f5fa4afa2817198c0aaea3256700881953575ff3dfb1f50"
+    },
+    {
+      "file": "video/09_wheel_detail.jpg",
+      "preset": "wheel",
+      "second": 37,
+      "label": "轮圈、轮胎接地与制动结构",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        3.089135226631857,
+        0.5585741130763661,
+        1.677375166640084
+      ],
+      "orientation": [
+        -0.03365779160340495,
+        0.6354728147554533,
+        0.027745342284949286,
+        0.7708901677623435
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "da21580cb60a51353365d8b1c99e4a10b05f0a9b39d970e122dda491588b9a50"
+    },
+    {
+      "file": "video/10_glass_detail.jpg",
+      "preset": "glass",
+      "second": 40,
+      "label": "风挡与内饰可见度",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        1.5943506541672592,
+        1.4463930252312647,
+        2.0294685155294414
+      ],
+      "orientation": [
+        -0.12144386232333462,
+        0.36336575792300235,
+        0.047838009568300324,
+        0.9224577167076963
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "52c02ff7013c149a3e373104dfa764e6b38ed3850ff10b329acceb5729ff3ba8"
+    },
+    {
+      "file": "video/11_headlight_detail.jpg",
+      "preset": "headlight",
+      "second": 36,
+      "label": "灯罩与独立灯芯",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        1.2256533501327531,
+        1.0502355231197562,
+        2.758303746357897
+      ],
+      "orientation": [
+        -0.19301759527306678,
+        0.24535355151601074,
+        0.049917744227703446,
+        0.9487117905268703
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "f844f94796a79a93a0eaff591804b0e62473554324cf500baf685782145acec1"
+    },
+    {
+      "file": "video/12_reflection.jpg",
+      "preset": "reflection",
+      "second": 32,
+      "label": "后侧，检查地面模糊与衰减",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        7.853560635939867,
+        1.1683751145859993,
+        -3.638633332280292
+      ],
+      "orientation": [
+        -0.023756821042603255,
+        0.8378723393989225,
+        0.036582296375117784,
+        0.544120659335822
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "eb717d76af6d0dffb902fe731aa449774c39f8623c3793da667ccf5d8c80e17b"
+    },
+    {
+      "file": "video/13_front_right.jpg",
+      "preset": "frontRight",
+      "second": 36,
+      "label": "右前侧",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        -5.341945790249652,
+        1.6812811007864055,
+        5.54434355624899
+      ],
+      "orientation": [
+        -0.0724867526822997,
+        -0.3815037470572471,
+        -0.03002499605339286,
+        0.9210315202417607
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "ecd6e371ebd5ac941ce0862880caf8c3baf18258bac8b94010ac00a3fd101272"
+    },
+    {
+      "file": "video/14_radar_top.jpg",
+      "preset": "radarTop",
+      "second": 24,
+      "label": "正俯视与竖向占比",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        1.6628438569683985e-16,
+        19.532858726739985,
+        0.45531674330112065
+      ],
+      "orientation": [
+        -4.3294024200822926e-17,
+        0.7071684852014807,
+        0.7070450717866883,
+        4.330158109299279e-17
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "e213dbc7cd561314133034b7c59ec8c9aacb30cd013f2ee4d8d6e37323ee7668"
+    },
+    {
+      "file": "video/15_low.jpg",
+      "preset": "low",
+      "second": 3,
+      "label": "低机位，原片正开始转场",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        6.179062769092467,
+        0.22855819819798123,
+        4.454194335101289
+      ],
+      "orientation": [
+        0.023993025514128248,
+        0.4615796597131468,
+        -0.012489978525702538,
+        0.8866862764823878
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "2919a67cb051430133a5e5cf516da21b4a6e6c52137835c6e0af80a3464d5bfb"
+    },
+    {
+      "file": "video/16_exhaust.jpg",
+      "preset": "exhaust",
+      "second": 30,
+      "label": "原片无四出排气，检查尾部亮度",
+      "chapter": "hero",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        0.24039620730006994,
+        0.9147506569098194,
+        -3.3009752350683335
+      ],
+      "orientation": [
+        -0.010018609221670837,
+        0.9899433138425004,
+        0.09532069945941167,
+        0.10404723495778552
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "aae18a152d0b3f5810dd0d51b0a08e7f2d402d27f91291574747c0733a051e97"
+    },
+    {
+      "file": "video/17_dimensions.jpg",
+      "preset": "dimensions",
+      "second": 42,
+      "label": "尺寸章节取景，不含标注",
+      "chapter": "dimensions",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        -7.505955561500496,
+        1.9066439556057218,
+        4.9460504252523325
+      ],
+      "orientation": [
+        -0.061303182845292396,
+        -0.4759964255015315,
+        -0.033284912531828754,
+        0.8766763583447144
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "386c8666c90ad6b44c3bd8225ff00944dbc860c086186179e5adf594d691021f"
+    },
+    {
+      "file": "video/18_aerodynamics.jpg",
+      "preset": "aerodynamics",
+      "second": 48,
+      "label": "空气动力学取景，不含流线",
+      "chapter": "aerodynamics",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        -6.5882741933948985,
+        4.078234566213469,
+        9.217600895774975
+      ],
+      "orientation": [
+        -0.14057510362456554,
+        -0.3056227094852433,
+        -0.04567561996760318,
+        0.9406099815696282
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "58c0078fd0904a34d7267600e3c02901d965f7b911b499e20f7a84ba2b7c29c5"
+    },
+    {
+      "file": "video/19_radar.jpg",
+      "preset": "radar",
+      "second": 72,
+      "label": "雷达章节取景，不含道路",
+      "chapter": "radar",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        -13.49435185356636,
+        10.06186133439031,
+        -4.990902688640583
+      ],
+      "orientation": [
+        -0.16290450928428982,
+        -0.7854191459219093,
+        -0.2326517502236608,
+        0.5499564066287531
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "a39517d2cb0c38194fae35c3ff0795a768a786644bb2b8af513ac7c5d0e52e8e"
+    },
+    {
+      "file": "video/20_radar_wide.jpg",
+      "preset": "radarWide",
+      "second": 81,
+      "label": "雷达远景，不含扫描效果",
+      "chapter": "radar",
+      "finish": "cyan",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        14.025848860245212,
+        16.225003814492133,
+        -24.562159263420664
+      ],
+      "orientation": [
+        -0.06480311356213579,
+        0.9351588095020354,
+        0.24184851230254661,
+        0.2505750478009205
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "bf9d0f5f7df113e193269bb9f0a5dcec2280992025911a5365f23c30a9f8b0be"
+    },
+    {
+      "file": "video/cyan.jpg",
+      "preset": "side",
+      "second": 86,
+      "label": "青蓝",
+      "finish": "cyan",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "orientation": [
+        -0.014808527113977727,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "d3015c7b51b42fb6a94355def4596a42a62c899df7bca3f65b8077b532d7b83d"
+    },
+    {
+      "file": "video/olive.jpg",
+      "preset": "side",
+      "second": 88,
+      "label": "橄榄绿",
+      "finish": "olive",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "71775e",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "orientation": [
+        -0.014808527113977727,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "bde8937743157341bbdb40febf4ecd21fa9423a38b67a70d6417696190f039eb"
+    },
+    {
+      "file": "video/silver.jpg",
+      "preset": "side",
+      "second": 90,
+      "label": "银灰",
+      "finish": "silver",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "d9dada",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "orientation": [
+        -0.014808527113977727,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "fa0641680850fcb96394644ddac436fd663f54fdf652314449c7c772846d1909"
+    },
+    {
+      "file": "video/mauve.jpg",
+      "preset": "side",
+      "second": 91,
+      "label": "灰紫",
+      "finish": "mauve",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "625869",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "orientation": [
+        -0.014808527113977727,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "6f0ef21a5649ea2ad8b16913510e51e67fb6f9d911dfbc5a876ae3ed70aa6e13"
+    },
+    {
+      "file": "video/pink.jpg",
+      "preset": "side",
+      "second": 93,
+      "label": "浅粉",
+      "finish": "pink",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "edcadc",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "orientation": [
+        -0.014808527113977727,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "031424492cdea71f26d968046a44308273c50d3032e1d67a84e1f94599c16906"
+    },
+    {
+      "file": "video/orange.jpg",
+      "preset": "side",
+      "second": 94,
+      "label": "橙色",
+      "finish": "orange",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "ff782c",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "orientation": [
+        -0.014808527113977727,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "c2da485463b3f2d691674f67af13e1879464023b8007564656c8dbb2c0cb66e0"
+    },
+    {
+      "file": "video/yellow.jpg",
+      "preset": "side",
+      "second": 96,
+      "label": "黄色",
+      "finish": "yellow",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "ffc30a",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "orientation": [
+        -0.014808527113977727,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "861dd30780747c7c4b28b74c85d1642d9c8d455240fa882ebb4e9826bf389355"
+    },
+    {
+      "file": "video/wrap1.jpg",
+      "preset": "side",
+      "second": 97,
+      "label": "车衣一",
+      "finish": "wrap1",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "orientation": [
+        -0.014808527113977727,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "2633d190e1ae9a80b5ac026de33c8a649dec9a20eec47667afb38a2cc12910cc"
+    },
+    {
+      "file": "video/wrap2.jpg",
+      "preset": "side",
+      "second": 99,
+      "label": "车衣二",
+      "finish": "wrap2",
+      "chapter": "hero",
+      "look": "A",
+      "quality": "high",
+      "lights": true,
+      "color": "08bdd1",
+      "resolution": [
+        1280,
+        640
+      ],
+      "viewport": [
+        1280,
+        640
+      ],
+      "position": [
+        8.640432296209903,
+        1.0016160020412008,
+        -0.031592140187596846
+      ],
+      "orientation": [
+        -0.014808527113977727,
+        0.7069517009843844,
+        0.014808527113977727,
+        0.7069517009843845
+      ],
+      "fov": 23.5,
+      "near": 0.035,
+      "far": 200,
+      "meshes": 28,
+      "error": 0,
+      "sha256": "6d318236a8a55b925854305f27248dadc393ffcf65c7a63735a5520b82fa800e"
+    }
+  ]
+}
