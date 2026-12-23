@@ -14,6 +14,7 @@ function emit(list, ...args) {
 
 // One host owns all state. Extensions only see the frozen public facade.
 export function createPlatform({scene, renderer, camera}, shutdown) {
+  const transitions=new Set()
   const updates = new Set(), effects = new Map(), ready = new Set(), changes = new Set()
   let chapter = 'hero', vehicle, rig, studio, elapsed = 0, destroyed = false, look = 'A', paintTime = 0
   let quality='normal'
@@ -81,6 +82,8 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
       studio?.setChapter(next)
       emit(changes, next, previous)
     },
+    getCameraPresets:()=>rig?.getPresets()??[],
+    onCameraTransition:fn=>subscribe(transitions,fn),
     setCameraPreset(name, seconds) { needVehicle(); rig.setCameraPreset(name, seconds) },
     setControlsEnabled(enabled) { needVehicle(); rig.setControlsEnabled(Boolean(enabled)) },
     registerUpdate: callback => subscribe(updates, callback),
@@ -107,6 +110,7 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
       vehicle = car
       rig = cameraRig
       studio = lighting
+      rig.onTransition?.(event=>emit(transitions,event))
       rig.fit(car.bounds, car.wheels, car.root)
       if (chapter !== 'hero') {
         rig.setCameraPreset(CHAPTERS[chapter], 0)
@@ -129,6 +133,7 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
       destroyed = true
       emit(new Set([...effects.values()].reverse()))
       updates.clear()
+      transitions.clear()
       changes.clear()
       ready.clear()
       overrides.clear()

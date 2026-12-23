@@ -65,3 +65,9 @@
 `node scripts/stage.mjs A17` 按 shots.json 十三图通过。新增 4 块实际矩形补光，调整可见顶板亮度和地板模糊，A/B/C 仍可选。[候选对照](STUDIO.md)供负责人定版。换光复查机舱和换挡座后加深螺帽埋入区以覆盖原贴片空隙，`node scripts/details-check.mjs hardware bay` 复测通过。
 
 [浏览器证据](../reference/refinement/A17/)
+
+## A18 继承二十机位并开放十八个内饰和细节角度
+
+`node scripts/camera-check.mjs` 4,332 条路径、`npm run test:browser` 原 1,200 条和 `node scripts/stage.mjs A18` 十三图通过。[相机验收](CAMERA_REFINEMENT.md)。首次浏览器测试捕获切色改动公开 normalScale，已把微粒参数移到独立 uniform，原断言未放宽，车衣恢复像素差为零。补记八个翼片侧耳的实测候选轴。
+
+[浏览器证据](../reference/refinement/A18/)

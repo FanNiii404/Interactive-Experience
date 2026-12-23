@@ -1,5 +1,5 @@
 import {
-  Color, DataTexture, LinearFilter, LinearMipmapLinearFilter, MeshPhysicalMaterial,
+  ShaderChunk, Color, DataTexture, LinearFilter, LinearMipmapLinearFilter, MeshPhysicalMaterial,
   RepeatWrapping, Vector2,
 } from 'three'
 import { gsap } from 'gsap'
@@ -71,15 +71,14 @@ export function createFinish(textures) {
   peel.repeat.setScalar(18)
   const pigment = [...pigments.cyan]
   let quality='normal'
-  const roughnessBias={value:0}
+  const roughnessBias={value:0}, slopes={value:new Vector2()}
   const paint = new MeshPhysicalMaterial({
     color: PALETTE.cyan, ...finishes.A, ior: 1.5,
     clearcoatNormalMap: peel, clearcoatNormalScale: new Vector2(), normalMap: flakes, normalScale: new Vector2(0.055, 0.055),
   })
   function settle() {
     const [flake,bias,peelSlope]=pigment
-    paint.normalScale.setScalar(flake*(quality==='high'?1:.75))
-    paint.clearcoatNormalScale.setScalar(quality==='high'?peelSlope:0)
+    slopes.value.set(flake*(quality==='high'?1:.75),quality==='high'?peelSlope:0)
     roughnessBias.value=bias
   }
   function setQuality(value) {
@@ -92,6 +91,7 @@ export function createFinish(textures) {
   const mix = { value: 0 }
   paint.customProgramCacheKey = () => 'huayra-paint-v2'
   paint.onBeforeCompile = shader => {
+    shader.uniforms.pigmentSlopes = slopes
     shader.uniforms.pigmentBias = roughnessBias
     shader.uniforms.coatingMap = wrap
     shader.uniforms.coatingWeight = mix
@@ -101,9 +101,12 @@ export function createFinish(textures) {
     shader.fragmentShader = `
       varying vec2 paintUV;
       uniform sampler2D coatingMap;
+      uniform vec2 pigmentSlopes;
       uniform float coatingWeight, pigmentBias;
-    ` + shader.fragmentShader.replace('#include <normal_fragment_maps>', `
-      #include <normal_fragment_maps>
+    ` + shader.fragmentShader.replace('#include <clearcoat_normal_fragment_maps>',
+      ShaderChunk.clearcoat_normal_fragment_maps.replace('clearcoatNormalScale;', 'pigmentSlopes.y;')
+    ).replace('#include <normal_fragment_maps>', `
+      ${ShaderChunk.normal_fragment_maps.replace('normalScale;', 'pigmentSlopes.x;')}
       roughnessFactor += mix(pigmentBias, 0.022, coatingWeight);
       if (coatingWeight > 0.0) {
         vec4 film = texture2D(coatingMap, paintUV);
