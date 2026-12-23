@@ -51,6 +51,11 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
       return overrides.apply(needVehicle().meshes,groups,priority)
     },
     getOriginalMaterial: mesh => overrides.original(mesh),
+    setLightsEnabled(value) {
+      needVehicle().finish.setLightsEnabled(value)
+      studio?.invalidate()
+    },
+    getLightsEnabled:()=>needVehicle().finish.getLightsEnabled(),
     getQuality:()=>quality,
     setQuality(value) {
       needVehicle().finish.setQuality(value)

@@ -35,3 +35,9 @@
 `node scripts/model-check.mjs` 与 `node scripts/stage.mjs A12 tread wheel caliper low side` 通过。四轮最低点对地偏差 0–0.0022 mm。胎肩和轮辐保留源轮廓与原有中心锁，未移动轮心。提升暗部及原胎纹、胎字对比，按轮轴距离给盘面增加滤波的环切高光。盘孔及胎纹深度为原图集法线，侧壁小字和中心图案受原图分辨率限制。
 
 [浏览器证据](../reference/refinement/A12/)
+
+## A13 车灯开关、镜片高光与车窗透视
+
+`node scripts/stage.mjs A13` 按 shots.json 的八个参数通过，前后灯各开关两态、前挡、正前、后斜、正侧。保持原灯碗、灯芯、密封和透镜图集，用 UV1 控制发光，保留关灯后的内部反光。对已有内外片的玻璃采用 FrontSide、depthTest、无深度写入，灯罩排序 2、玻璃 3，镜片按不透明金属。调整斜角菲涅尔和透明度。物理透射需另存场景颜色且与同层玻璃排序复杂，未启用，后视镜仍为环境反射。
+
+[浏览器证据](../reference/refinement/A13/)

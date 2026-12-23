@@ -70,13 +70,13 @@ function glazing(color, opacity, roughness) {
   // suppress depth writes so a rear pane never hides cockpit details.
   const glass = physical({
     color, opacity, transparent: true, depthWrite: false, roughness,
-    ior: 1.51, metalness: 0, specularIntensity: 0.59,
+    ior: 1.51, metalness: 0, specularIntensity: 0.69,
   })
-  glass.customProgramCacheKey = () => 'huayra-glazing-v1'
+  glass.customProgramCacheKey = () => 'huayra-glazing-v2'
   glass.onBeforeCompile = shader => {
     shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
       float grazing = pow(1.0 - clamp(dot(nonPerturbedNormal, normalize(vViewPosition)), 0.0, 1.0), 4.0);
-      diffuseColor.a = mix(opacity, 0.88, grazing);
+      diffuseColor.a = mix(opacity, 0.79, grazing);
       #include <opaque_fragment>
     `)
   }
@@ -114,18 +114,18 @@ function machinedRim(wheel) {
 
 function lightAssembly(t) {
   const bulb = standard({
-    map: t.light, metalness: 0.62, roughness: 0.26, emissive: 0xffffff,
-    emissiveMap: t.lightEmission, emissiveIntensity: 3.3,
+    map: t.light, metalness: 0.72, roughness: 0.20, emissive: 0xffffff,
+    emissiveMap: t.lightEmission, emissiveIntensity: 2.62,
   })
   // The upper-right UV1 island contains the projector. The blue channel in
   // the source is clipped here, while green still carries the optical falloff.
-  bulb.customProgramCacheKey = () => 'huayra-projector-v1'
+  bulb.customProgramCacheKey = () => 'huayra-projector-v2'
   bulb.onBeforeCompile = shader => {
     shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', `
       #include <emissivemap_fragment>
       if (vEmissiveMapUv.x > 0.56 && vEmissiveMapUv.y < 0.44) {
         float centre = smoothstep(0.56, 0.94, emissiveColor.g);
-        totalEmissiveRadiance *= mix(0.054, 1.0, centre);
+        totalEmissiveRadiance *= mix(0.042, 0.96, centre);
       }
     `)
   }
@@ -138,15 +138,15 @@ function catalogue(t, paint) {
     map: t.interior, normalMap: t.interiorNormal, normalScale: scale(0.5),
     metalness: 0, roughness: 0.58, sheen: 0.16, sheenColor: 0x615955, sheenRoughness: 0.77,
   }
-  const rearLens = glazing(0x93070c, 0.52, 0.14)
+  const rearLens = glazing(0x860409, 0.48, 0.105)
   rearLens.emissive.set(0xd90608)
-  rearLens.emissiveIntensity = 0.46
+  rearLens.emissiveIntensity = 0.26
   return [
     [/2014Paint_Material1$/, 'paint', paint],
     [/^C2$/, 'trim', physical({ color: 0xc4c7ca, metalness: 0.92, roughness: 0.24, clearcoat: 0.28, anisotropy: 0.42 })],
     [/2014Carbon1_/, 'carbon', resin(t)],
-    [/2014Window_/, 'glass', glazing(0x0a151b, 0.38, 0.085)],
-    [/^Light_glass$/, 'lights', glazing(0x25303d, 0.13, 0.06)],
+    [/2014Window_/, 'glass', glazing(0x0c171d, 0.276, 0.069)],
+    [/^Light_glass$/, 'lights', glazing(0x1c2c39, 0.18, 0.047)],
     [/^red_glass$/, 'lights', rearLens],
     [/2014LightA_/, 'lights', lightAssembly(t)],
     [/2014InteriorA_/, 'interior', standard({
@@ -230,6 +230,13 @@ export async function createMaterials(root, { look = 'A' } = {}) {
     dispose()
     throw error
   }
+  const sources=materials.lights.filter(m=>m.emissiveIntensity>0 && (m.emissiveMap||m.emissive.getHex()))
+    .map(m=>[m,m.emissiveIntensity])
+  let lightsEnabled=true
+  function setLightsEnabled(value) {
+    lightsEnabled=Boolean(value)
+    for(const [material,power] of sources)material.emissiveIntensity=lightsEnabled?power:0
+  }
   const { setCarColor, setWrap, setLook, update } = finish
-  return { materials, setQuality:finish.setQuality, setCarColor, setWrap, setLook, update, dispose }
+  return { materials, setLightsEnabled, getLightsEnabled:()=>lightsEnabled, setQuality:finish.setQuality, setCarColor, setWrap, setLook, update, dispose }
 }
