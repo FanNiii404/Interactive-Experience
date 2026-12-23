@@ -1,3 +1,4 @@
+import {addSeats} from './vehicle/seat.js'
 import { createContext } from './engine/context.js'
 import { startRuntime } from './engine/runtime.js'
 import { createPlatform } from './core/platform.js'
@@ -33,6 +34,7 @@ async function boot(){
   try {
     car.finish=await createMaterials(car.root)
     if(disposed) return car.dispose()
+    car.details.push(addSeats(car))
     studio=await createStudio(context,car)
     if(disposed) { car.dispose(); studio.dispose(); return }
   } catch(error) {

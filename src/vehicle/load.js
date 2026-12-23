@@ -26,9 +26,10 @@ export async function loadVehicle() {
   const bounds = new Box3().setFromObject(root, true)
   const wheels = Object.fromEntries(Object.entries(data.wheels).map(([k,v]) => [k,new Vector3(...v)]))
   return {
-    root, wheels, meshes, bounds,
+    root, wheels, meshes, bounds, details:[],
     dispose() {
       root.removeFromParent()
+      for (const release of this.details.splice(0)) release()
       this.finish?.dispose()
       geometries.forEach(g => g.dispose())
       originals.forEach(m => m.dispose())

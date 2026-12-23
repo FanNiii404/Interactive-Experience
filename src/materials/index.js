@@ -1,3 +1,4 @@
+import {upholstery} from './leather.js'
 import {rollingSurface} from './wheels.js'
 import { Color, DoubleSide, MeshPhysicalMaterial, MeshStandardMaterial, Vector2 } from 'three'
 import { createFinish } from './finish.js'
@@ -25,6 +26,10 @@ function useBakedOcclusion(material) {
       .replace('#include <aomap_fragment>', `
         #include <aomap_fragment>
         float visibility = vColor.r;
+        #ifdef CABIN_BOUNCE
+          visibility=mix(visibility,sqrt(visibility),.64);
+          reflectedLight.indirectDiffuse+=diffuseColor.rgb*.31;
+        #endif
         reflectedLight.indirectDiffuse *= visibility;
         reflectedLight.indirectSpecular *= visibility;
         reflectedLight.directDiffuse *= mix(0.15, 1.0, visibility);
@@ -136,7 +141,7 @@ function catalogue(t, paint) {
   const wheel = { map: t.wheel, normalMap: t.wheelNormal }
   const leather = {
     map: t.interior, normalMap: t.interiorNormal, normalScale: scale(0.5),
-    metalness: 0, roughness: 0.58, sheen: 0.16, sheenColor: 0x615955, sheenRoughness: 0.77,
+    metalness: 0, roughness: 0.53, sheen: 0.22, sheenColor: 0x827874, sheenRoughness: 0.77,
   }
   const rearLens = glazing(0x860409, 0.48, 0.105)
   rearLens.emissive.set(0xd90608)
@@ -154,8 +159,8 @@ function catalogue(t, paint) {
       metalness: 0.53, roughness: 0.32, emissive: 0xffffff,
       emissiveMap: t.interiorEmission, emissiveIntensity: 0.65,
     })],
-    [/^int_Color$/, 'interior', physical({ ...leather, color: 0x695044 })],
-    [/^int_Color_2$/, 'interior', physical({ ...leather, color: 0x95867b })],
+    [/^int_Color$/, 'interior', upholstery(physical({ ...leather, color: 0x695044 }))],
+    [/^int_Color_2$/, 'interior', upholstery(physical({ ...leather, color: 0x95867b }))],
     [/2014EngineA_/, 'engine', standard({
       map: t.engine, normalMap: t.engineNormal, normalScale: scale(0.68),
       metalness: 0.75, roughness: 0.34, alphaTest: 0.32,
@@ -214,6 +219,7 @@ export async function createMaterials(root, { look = 'A' } = {}) {
       const [, group, material] = entry
       material.name = original.name
       material.userData.group = group
+      if (group==='interior') material.defines.CABIN_BOUNCE=1
       if (mesh.geometry.hasAttribute('color')) useBakedOcclusion(material)
       materials[group] ??= []
       if (!materials[group].includes(material)) materials[group].push(material)

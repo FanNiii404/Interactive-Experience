@@ -41,3 +41,9 @@
 `node scripts/stage.mjs A13` 按 shots.json 的八个参数通过，前后灯各开关两态、前挡、正前、后斜、正侧。保持原灯碗、灯芯、密封和透镜图集，用 UV1 控制发光，保留关灯后的内部反光。对已有内外片的玻璃采用 FrontSide、depthTest、无深度写入，灯罩排序 2、玻璃 3，镜片按不透明金属。调整斜角菲涅尔和透明度。物理透射需另存场景颜色且与同层玻璃排序复杂，未启用，后视镜仍为环境反射。
 
 [浏览器证据](../reference/refinement/A13/)
+
+## A14 两座几何缝线、皮革微表面与舱内反弹光
+
+`node scripts/details-check.mjs` 三次生成、挂载和回收，新增 29,320 面，退化及反向为零。`node scripts/stage.mjs A14` 按 shots.json 的八个参数复拍，含两张分离图。座椅双线和包边可见，门板与带扣保留原色。见 [拆检表](COCKPIT.md)，导轨、座底和卷收器不能独立确认。
+
+[浏览器证据](../reference/refinement/A14/)
