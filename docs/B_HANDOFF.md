@@ -46,3 +46,11 @@ const stopB = api.registerEffect('mock-b', b)
 开发服运行时在第二终端执行 `npm test`、`node scripts/override-check.mjs`、`node scripts/post-check.mjs` 和 `node scripts/integration-check.mjs`。首次缺少测试浏览器时执行 `npx playwright install chromium`。检查重复挂载、同优先级覆盖、覆盖期间切色换衣、反复注销、加载中退出及销毁后资源计数。测试中的 B/C 是模拟模块。正式负载和移动端表现需另外验证。
 
 [联调测试记录](INTEGRATION_TESTS.md) · [完整接口](VEHICLE_API.md) · [事件与错误](API_CONTRACT.md) · [材质组](MATERIAL_MAP.md) · [协作归属](TEAM_ROLES.md)
+
+## 换车后重新绑定
+
+[示例 B](../examples/b.js) 以 root 身份去重。onVehicleReady 首次绑定，之后监听 onVehicleChange。先撤销借出的覆盖、移除本模块产生的几何、取消旧粒子采样，再读新车。旧车释放后不得继续读其 geometry。effect.dispose 还应注销这两个监听。
+
+- 光轨、等高线、流线、透视与雷达位置取自当前包围盒、语义槽、世界变换和轮心。缺少轮心时关闭依赖轮轴的效果。缺少独立挡风或门板语义时不按节点序号猜测。
+- 必须在当前车上重新申请 overrideVehicleMaterials。getVehiclePartByRole 返回槽引用。透视覆盖中的源材质用 getOriginalMaterial，遇数组再取 materialIndex。支持组级覆盖，合批材质没有自动拆分能力。
+- 切换失败时旧效果继续，AbortError 表示该请求已被取代。请按 [完整时序](VEHICLE_SWITCHING.md) 处理，复测命令为 `node scripts/vehicle-switch-check.mjs`。夹具不等价于第二辆真实车。

@@ -82,3 +82,9 @@ p.onVehicleReady(() => {
 ## 实拍与比对
 
 解压后可直接打开 [交互式对照图册](reference/refinement/A21/index.html)。[三十个标准角度](reference/refinement/A21/views.jpg)、[七色、车衣和棚灯](reference/refinement/A21/options.jpg)、[分项差异](docs/VISUAL_ACCEPTANCE.md)与[视频对照](reference/refinement/A21/README.md)均来自本地实时渲染。
+
+## A22 · 多车型
+
+默认只有 2014 Pagani Huayra。浏览器就绪后通过 `pagani.getVehicleList()` 查看配置，`pagani.getVehicleFeatures()` 查看当前车实际能力。扩展沿用当前引擎、摄影棚与控制器。新增资源不需要修改以往车型。
+
+[交付报告](docs/DELIVERY_A22.md) · [架构图](docs/MULTI_VEHICLE_ARCHITECTURE.md) · [新增车型](docs/ADD_NEW_VEHICLE.md) · [切换和回滚](docs/VEHICLE_SWITCHING.md) · [联调测试](docs/VEHICLE_TEST_REPORT.md)

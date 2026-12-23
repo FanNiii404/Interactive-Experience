@@ -67,3 +67,15 @@ node scripts/gpu.mjs
 采用现有 Meshopt 和 mipmaps，保留共享 atlas，几何在载入时一次生成。近景（包围盒距离低于 1.68 m）启用四组附加几何，退到 1.92 m 以上隐藏。常规与超过 12 m 的远景共用原网格，未另做简化轮廓，以免表面特效跳变。保留帧时间驱动的 85% 分辨率回退。本次未触发。原贴图和 GLB 体积下暂未引入 Draco 或 KTX2 的解码路径。未测低端移动设备。
 
 在本地 4173 运行构建预览后，使用 `OUT=reference/refinement/A19/metrics.json node scripts/measure-performance.mjs` 和 `node scripts/performance-report.mjs reference/refinement/A19/metrics.json`。若要保留历史报告，请改用新输出文件名。
+
+## A22 最终构建
+
+同一生产入口 index-Crwf6T1c.js，Apple M5、16 GiB、macOS 26.5.2、Chromium 161 Metal，DPR 1，实际 1920×1080。两次独立运行，均有两档共十四个场景和三轮初始化。
+
+| 模式 | FPS 范围 | 最慢场景帧时间 P95 | 运动 GPU P95 普通 / 高 | 证据 |
+|---|---:|---:|---:|---|
+| A 独立 | 59.53–60.09 | 18.5 ms | 9.95 / 10.88 ms | [完整指标](../reference/refinement/A22/metrics.md) |
+| A+B+C 最小示例 | 59.50–60.37 | 19.0 ms | 12.36 / 10.02 ms | [完整指标](../reference/refinement/A22/simulated.md) |
+| 真实 B+C | 未测 | 未测 | 未测 | 未提供正式模块 |
+
+A 独立首轮 GLB 请求 7.3 ms，进入就绪点 168.6 ms，接受控制请求 174.0 ms，首次提交 374.5 ms。测量使用本机服务，外网下载不在范围。历史与当前约 60 FPS 均受显示节奏影响。模拟的普通档运动 P95 到 16.67 ms 仅相差约 4.31 ms。该差值未扣除峰值波动、复杂特效和道路，不能视为可保证的预算。主 JS 约 1,026 kB，gzip 约 322 kB，Vite 分块提示保留。

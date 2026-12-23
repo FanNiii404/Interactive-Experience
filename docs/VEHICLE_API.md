@@ -64,3 +64,7 @@
 | 新增座舱 | `cockpit`、`driver`、`passenger`、`stitching`、`steering`、`gauges`、`console`、`shifter`、`seatbelt`、`door`、`pedals`、`firstPerson` |
 
 [事件与错误](API_CONTRACT.md) · [快速启动](INTEGRATION.md) · [B 示例](B_HANDOFF.md) · [C 示例](C_HANDOFF.md)
+
+## A22 新增方法
+
+[车型读取、载入、卸载、缓存及所有事件的签名与例子](VEHICLE_SWITCHING.md)。表内同步规则仅适用于 A20 及之前的接口。读取车型能力用 `getVehicleFeatures()`，缺失角色返回空数组。控制当前车前等待 onVehicleReady，以后每次 onVehicleChange 重新取得车辆引用。

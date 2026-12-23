@@ -43,3 +43,7 @@
 | 空或重复的模块名，销毁后注册 | Error。旧模块先解绑，重新初始化时使用新宿主 |
 
 执行 `npm test`、`node scripts/camera-check.mjs`。启动 Vite 开发服后执行 `node scripts/integration-check.mjs`，覆盖提前订阅、模拟 B/C、回调顺序、加载中退出及资源释放。详见[联调说明](INTEGRATION.md)。
+
+## A22 多车型增量
+
+A20 表格描述原同步入口。新增 [车型接口与时序](VEHICLE_SWITCHING.md) 是附加契约，只有 `loadVehicle`、`switchVehicle`、`preloadVehicle` 返回 Promise。getVehicle() 继续返回当前根。onVehicleReady 不承担后续切换，再绑定使用 onVehicleChange。预加载、切换和首次启动的阶段事件以 operation 区分。onVehicleLoadProgress 的既有字段 id 和 progress 保留。实际功能与读数见 [语义适配](VEHICLE_ADAPTER.md)，有缺项时读取 getVehicleDiagnostics() 并按功能降级。

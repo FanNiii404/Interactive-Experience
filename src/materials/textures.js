@@ -49,3 +49,4 @@ export async function loadTextures() {
   }
   return Object.fromEntries(entries.map(item => item.value))
 }
+export { files as HUAYRA_TEXTURES }

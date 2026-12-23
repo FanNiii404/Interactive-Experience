@@ -56,3 +56,7 @@ npm run build
 检查 A 独立、A+B、A+C 和 A+B+C 模拟，覆盖延迟 GLB、重复挂卸、同时覆盖、控制权切换和整页退出。真实团队模块的 GPU 成本需要在正式代码接入后另行实测。正式分支整合与发布由负责人决定。不要推送未核实分发许可的车辆资产。
 
 [联调测试记录](INTEGRATION_TESTS.md) · [接口签名](VEHICLE_API.md) · [事件契约](API_CONTRACT.md) · [B 指南](B_HANDOFF.md) · [C 指南](C_HANDOFF.md) · [场景坐标](SCENE_COORDINATES.md)
+
+## A22 · 激活车型变化
+
+沿用当前入口与 host。已更新的 [B 最小模块](../examples/b.js) 和 [C 最小模块](../examples/c.js) 订阅 onVehicleChange，并在首次调用 onVehicleReady 时绑定。按根去重，卸载时释放两种订阅。接入前先核验 [事件顺序](VEHICLE_SWITCHING.md) 和 [缺件行为](VEHICLE_ADAPTER.md)。开发服执行 `node scripts/vehicle-switch-check.mjs`，夹具只存在于测试页。实车接入按 [新增车型](ADD_NEW_VEHICLE.md)。

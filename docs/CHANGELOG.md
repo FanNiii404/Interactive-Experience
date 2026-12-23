@@ -89,3 +89,9 @@
 生产预览 `node scripts/views-delivery.mjs` 完成 30 个标准角度、7 色、2 款车衣、3 套精修候选与 29 组等幅对照。最大机位误差 2.59e−12，无浏览器错误。[差异表](VISUAL_ACCEPTANCE.md)。交接示例核对后补入加载时序与路径检查，`node scripts/assets-check.mjs` 通过。保留实车外链与 B/C 限制。
 
 [浏览器证据](../reference/refinement/A21/)
+
+## A22 多车型注册、可回滚切换与资源管理
+
+`npm test` 23/23，模型与材质校验、`npm run test:browser`、`node scripts/camera-check.mjs`、`node scripts/integration-check.mjs`、`node scripts/post-check.mjs`、`node scripts/override-check.mjs`、`node scripts/vehicle-switch-check.mjs`、生产构建、双组性能与 71 项重拍一致性通过。[完整复验](VEHICLE_TEST_REPORT.md)。正式列表仅原车，额外车为内存夹具。加载回滚、单例相机与缓存回收通过，未验证第二辆实车或真实三方。
+
+[浏览器证据](../reference/refinement/A22/)

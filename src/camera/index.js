@@ -428,3 +428,4 @@ export function createCameraRig(camera, domElement) {
 
   return { fit, resize, setCameraPreset, setControlsEnabled, update, dispose, onTransition, getPresets: () => presets }
 }
+export { HUAYRA as HUAYRA_CAMERA }

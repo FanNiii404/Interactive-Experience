@@ -16,7 +16,9 @@ function emit(list, ...args) {
 
 // One host owns all state. Extensions only see the frozen public facade.
 export function createPlatform({scene, renderer, camera, post}, shutdown) {
-  const environment=new Group(), progressEvents=new Set()
+  const environment=new Group()
+  const signals=Object.fromEntries(['start','progress','change','complete','error'].map(name=>[name,new Set()]))
+  let manager
   environment.name='C • environment'
   scene?.add?.(environment)
   const assertLive=()=>{if(destroyed)throw new Error('Experience disposed')}
@@ -53,7 +55,7 @@ export function createPlatform({scene, renderer, camera, post}, shutdown) {
     getEnvironmentGroup:()=>environment,
     getVehicleAnchors() {
       if(!vehicle)return null
-      return {...api.getWheelPositions(),center:vehicle.bounds.getCenter(new Vector3())}
+      return Object.fromEntries(Object.entries(vehicle.anchors??vehicle.wheels).map(([k,v])=>[k,v.clone()]))
     },
     projectToScreen(point) {
       const v=point.clone().project(camera)
@@ -66,7 +68,28 @@ export function createPlatform({scene, renderer, camera, post}, shutdown) {
       assertLive()
       return post.register(name,pass,priority)
     },
-    onVehicleLoadProgress:fn=>subscribe(progressEvents,fn),
+    onVehicleLoadStart:fn=>subscribe(signals.start,fn),
+    onVehicleLoadProgress:fn=>subscribe(signals.progress,fn),
+    onVehicleLoadComplete:fn=>subscribe(signals.complete,fn),
+    onVehicleLoadError:fn=>subscribe(signals.error,fn),
+    onVehicleChange:fn=>subscribe(signals.change,fn),
+    getVehicleList:()=>manager?.list()??[],
+    getCurrentVehicle:()=>api.getVehicle(),
+    getCurrentVehicleId:()=>vehicle?.config?.id??null,
+    getVehicleConfig:()=>vehicle?.config??null,
+    getVehicleFeatures:()=>vehicle?.features??null,
+    getVehicleDimensions:()=>vehicle?.dimensions??null,
+    getVehicleParts:()=>vehicle?.parts??null,
+    getVehiclePartByRole:role=>Object.hasOwn(vehicle?.parts??{},role)?vehicle.parts[role]:[],
+    getVehicleDiagnostics:()=>vehicle?.config?{
+      unresolved:[...vehicle.unresolved],missingSelectors:[...vehicle.missingSelectors],
+      sphere:vehicle.sphere.clone(),minY:vehicle.bounds.min.y
+    }:null,
+    getVehicleCacheInfo:()=>manager?.info()??null,
+    loadVehicle:id=>manager.switchVehicle(id),
+    switchVehicle:id=>manager.switchVehicle(id),
+    preloadVehicle:id=>manager.preload(id),
+    unloadVehicle:id=>manager.unload(id),
     getVehicle: () => vehicle?.root ?? null,
     getVehicleBounds: () => vehicle?.bounds.clone() ?? null,
     getVehicleMeshes: () => vehicle ? [...vehicle.meshes] : [],
@@ -133,8 +156,30 @@ export function createPlatform({scene, renderer, camera, post}, shutdown) {
   })
   return {
     api,
-    progress(progress,id='pagani-huayra-2014') {
-      if(!destroyed)emit(progressEvents,Object.freeze({id,progress}))
+    connect(value){manager=value},
+    notify(name,event){if(!destroyed)emit(signals[name],event)},
+    replace(car) {
+      const previous=needVehicle()
+      car.finish.setLook(look)
+      car.finish.setQuality(quality)
+      // All asynchronous preparation happens off-scene. Refit synchronously
+      // before notifying consumers so that they see one coherent vehicle.
+      try {
+        studio.setVehicle(car)
+        rig.fit(car.bounds,car.wheels,car.root,car.config.camera)
+      } catch(error){
+        studio.setVehicle(previous)
+        throw error
+      }
+      overrides.clear()
+      previous.paintTime=paintTime
+      previous.root.removeFromParent()
+      scene.add(car.root)
+      vehicle=car
+      level=1
+      details=car.meshes.filter(m=>m.userData?.detail)
+      paintTime=car.paintTime??0
+      studio.invalidate()
     },
     attach(car, cameraRig, lighting) {
       if (vehicle || destroyed) throw new Error('Invalid attach')
@@ -143,7 +188,7 @@ export function createPlatform({scene, renderer, camera, post}, shutdown) {
       rig = cameraRig
       studio = lighting
       rig.onTransition?.(event=>emit(transitions,event))
-      rig.fit(car.bounds, car.wheels, car.root)
+      rig.fit(car.bounds, car.wheels, car.root,car.config?.camera)
       if (chapter !== 'hero') {
         rig.setCameraPreset(CHAPTERS[chapter], 0)
         studio?.setChapter(chapter)
@@ -175,7 +220,7 @@ export function createPlatform({scene, renderer, camera, post}, shutdown) {
       if (destroyed) return
       destroyed = true
       emit(new Set([...effects.values()].reverse()))
-      progressEvents.clear()
+      for(const listeners of Object.values(signals))listeners.clear()
       environment.removeFromParent()
       updates.clear()
       transitions.clear()
@@ -183,7 +228,8 @@ export function createPlatform({scene, renderer, camera, post}, shutdown) {
       ready.clear()
       overrides.clear()
       rig?.dispose()
-      vehicle?.dispose()
+      if(manager)manager.dispose()
+      else vehicle?.dispose()
       studio?.dispose()
       details=[]
       vehicle = rig = studio = null

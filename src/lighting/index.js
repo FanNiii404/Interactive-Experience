@@ -40,24 +40,38 @@ export async function createStudio(context, car) {
   scene.environment=probe.texture
   RectAreaLightUniformsLib.init()
   const key=new RectAreaLight(0xfffefe,1,3.2,5.2)
-  key.position.set(0,2.78,0)
   key.rotation.x=-Math.PI/2
   key.layers.enable(1)
   key.name='Studio • key'
-  const softboxes=[
+  const boxes=[
     ['left',3.36,1.68,-.3,5.4,.36,0xe3f0ff],
     ['right',-3.2,1.48,.25,5.2,.46,0xfffaf6],
     ['fill',0,1.53,4.16,3.14,1.06,0xfff7ec],
     ['rim',0,2.25,-3.84,3.55,.49,0xdcecff]
-  ].map(([label,x,y,z,w,h,color])=>{
+  ]
+  const softboxes=boxes.map(([label,,,,w,h,color])=>{
     const light=new RectAreaLight(color,0,w,h)
     light.name='Studio • '+label
-    light.position.set(x,y,z)
-    light.lookAt(0,.56,0)
     light.layers.enable(1)
     scene.add(light)
     return light
   })
+  // Scale the physical emitters about the vehicle's contact plane. The silk
+  // remains locked to the camera for the same on-screen framing at every size.
+  function coverVehicle() {
+    const {x,y,z,sx,sy,sz}=floor.frame
+    key.position.set(x,y+2.78*sy,z)
+    key.width=3.2*sx
+    key.height=5.2*sz
+    softboxes.forEach((light,i)=>{
+      const [label,dx,dy,dz,width,height]=boxes[i]
+      light.position.set(x+dx*sx,y+dy*sy,z+dz*sz)
+      light.width=width*(label==='left'||label==='right'?sz:sx)
+      light.height=height*sy
+      light.lookAt(x,y+.56*sy,z)
+    })
+  }
+  coverVehicle()
   const {panel,place}=createSilk()
   const cyclorama=new Mesh(new PlaneGeometry(2,2),new ShaderMaterial({
     depthWrite:false, depthTest:false,
@@ -100,6 +114,10 @@ export async function createStudio(context, car) {
   setLook('A')
   return {
     setLook,resize:floor.resize,reflect:floor.reflect,invalidate:floor.invalidate,
+    setVehicle(next) {
+      floor.setVehicle(next)
+      coverVehicle()
+    },
     setChapter(chapter) {
       // The 48 s contour shot still has the full ceiling light.
       target=chapter==='radar'?lighting.radar:lighting.studio
