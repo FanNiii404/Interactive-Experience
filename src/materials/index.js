@@ -225,5 +225,5 @@ export async function createMaterials(root, { look = 'A' } = {}) {
     throw error
   }
   const { setCarColor, setWrap, setLook, update } = finish
-  return { materials, setCarColor, setWrap, setLook, update, dispose }
+  return { materials, setQuality:finish.setQuality, setCarColor, setWrap, setLook, update, dispose }
 }

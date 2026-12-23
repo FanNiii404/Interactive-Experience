@@ -1,3 +1,4 @@
+import { createOverrides } from './overrides.js'
 import { CHAPTERS } from '../shared/chapters.js'
 
 function subscribe(list, fn) {
@@ -15,6 +16,8 @@ function emit(list, ...args) {
 export function createPlatform({scene, renderer, camera}, shutdown) {
   const updates = new Set(), effects = new Map(), ready = new Set(), changes = new Set()
   let chapter = 'hero', vehicle, rig, studio, elapsed = 0, destroyed = false, look = 'A', paintTime = 0
+  let quality='normal'
+  const overrides=createOverrides(()=>studio?.invalidate())
   function needVehicle() {
     if (!vehicle) throw new Error('Wait for onVehicleReady()')
     return vehicle
@@ -44,6 +47,16 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
     getWheelPositions: () => vehicle ? Object.fromEntries(Object.entries(vehicle.wheels).map(([k,v])=>[k,v.clone()])) : null,
     getVehicleMaterials: () => vehicle?.finish.materials ?? null,
     getChapter: () => chapter, getElapsedTime: () => elapsed,
+    overrideVehicleMaterials(groups, priority=0) {
+      return overrides.apply(needVehicle().meshes,groups,priority)
+    },
+    getOriginalMaterial: mesh => overrides.original(mesh),
+    getQuality:()=>quality,
+    setQuality(value) {
+      needVehicle().finish.setQuality(value)
+      quality=value
+      studio?.invalidate()
+    },
     setCarColor(color, seconds=.65) {
       needVehicle().finish.setCarColor(color, seconds)
       paintTime=seconds
@@ -113,6 +126,7 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
       updates.clear()
       changes.clear()
       ready.clear()
+      overrides.clear()
       rig?.dispose()
       vehicle?.dispose()
       studio?.dispose()

@@ -15,6 +15,12 @@ export const PALETTE = Object.freeze({
 })
 
 // Match the metallic undercoat to each studio setup. No material swaps on changes.
+// Tangent flake strength, base roughness delta, clear layer texture.
+const pigments = {
+  cyan:[.046,-.014,.008], olive:[.032,.012,.010], silver:[.069,-.026,.007],
+  mauve:[.056,-.012,.009], pink:[.031,.016,.009], orange:[.039,-.008,.008],
+  yellow:[.021,.009,.007],
+}
 const finishes = {
   A: { metalness: 0.56, roughness: 0.285, clearcoat: 1, clearcoatRoughness: 0.105 },
   B: { metalness: 0.67, roughness: 0.23, clearcoat: 1, clearcoatRoughness: 0.072 },
@@ -57,14 +63,33 @@ function colorValue(value) {
 
 export function createFinish(textures) {
   const flakes = createFlakes()
+  const peel = flakes.clone()
+  peel.name = 'Paint / orange peel'
+  peel.repeat.setScalar(18)
+  const pigment = [...pigments.cyan]
+  let quality='normal'
+  const roughnessBias={value:0}
   const paint = new MeshPhysicalMaterial({
     color: PALETTE.cyan, ...finishes.A, ior: 1.5,
-    normalMap: flakes, normalScale: new Vector2(0.055, 0.055),
+    clearcoatNormalMap: peel, clearcoatNormalScale: new Vector2(), normalMap: flakes, normalScale: new Vector2(0.055, 0.055),
   })
+  function settle() {
+    const [flake,bias,peelSlope]=pigment
+    paint.normalScale.setScalar(flake*(quality==='high'?1:.75))
+    paint.clearcoatNormalScale.setScalar(quality==='high'?peelSlope:0)
+    roughnessBias.value=bias
+  }
+  function setQuality(value) {
+    if(!['normal','high'].includes(value)) throw new RangeError('Expected normal or high')
+    quality=value
+    settle()
+  }
+  settle()
   const wrap = { value: null }
   const mix = { value: 0 }
-  paint.customProgramCacheKey = () => 'huayra-paint-v1'
+  paint.customProgramCacheKey = () => 'huayra-paint-v2'
   paint.onBeforeCompile = shader => {
+    shader.uniforms.pigmentBias = roughnessBias
     shader.uniforms.coatingMap = wrap
     shader.uniforms.coatingWeight = mix
     shader.vertexShader = 'varying vec2 paintUV;\n' + shader.vertexShader.replace(
@@ -73,9 +98,10 @@ export function createFinish(textures) {
     shader.fragmentShader = `
       varying vec2 paintUV;
       uniform sampler2D coatingMap;
-      uniform float coatingWeight;
+      uniform float coatingWeight, pigmentBias;
     ` + shader.fragmentShader.replace('#include <normal_fragment_maps>', `
       #include <normal_fragment_maps>
+      roughnessFactor += mix(pigmentBias, 0.022, coatingWeight);
       if (coatingWeight > 0.0) {
         vec4 film = texture2D(coatingMap, paintUV);
         diffuseColor.rgb = mix(diffuseColor.rgb, film.rgb, coatingWeight * film.a);
@@ -93,6 +119,8 @@ export function createFinish(textures) {
     a.elapsed += Math.max(0, dt)
     const t = a.duration > 0 ? Math.min(1, a.elapsed / a.duration) : 1
     const weight = ease(t)
+    for(let i=0;i<3;i++) pigment[i]=a.source[i]+(a.target[i]-a.source[i])*weight
+    settle()
     paint.color.lerpColors(a.from, a.to, weight)
     mix.value = a.coating * (1 - weight)
     if (t === 1) {
@@ -103,6 +131,7 @@ export function createFinish(textures) {
   function setCarColor(color, duration = 0.65) {
     if (!Number.isFinite(duration) || duration < 0) throw new RangeError('Invalid paint duration')
     animation = {
+      source:[...pigment], target:Object.hasOwn(pigments,color)?pigments[color]:pigments.cyan,
       from: paint.color.clone(), to: colorValue(color), elapsed: 0,
       coating: mix.value, duration,
     }
@@ -111,7 +140,7 @@ export function createFinish(textures) {
   function setWrap(value) {
     const texture = value === 'wrap1' || value === 'wrap2' ? textures[value] : value
     if (texture !== null && !texture?.isTexture) throw new TypeError('Expected wrap1, wrap2, null or a Texture')
-    if (animation) paint.color.copy(animation.to)
+    if (animation) update(animation.duration)
     animation = undefined
     wrap.value = texture
     mix.value = texture ? 1 : 0
@@ -123,7 +152,8 @@ export function createFinish(textures) {
   function dispose() {
     animation = undefined
     wrap.value = null
+    peel.dispose()
     flakes.dispose()
   }
-  return { paint, setLook, setCarColor, setWrap, update, dispose }
+  return { paint, setQuality, setLook, setCarColor, setWrap, update, dispose }
 }

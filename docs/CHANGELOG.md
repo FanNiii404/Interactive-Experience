@@ -17,3 +17,9 @@
 `node scripts/surface-check.mjs` 通过。只在解码副本更新 616/5525 个漆面顶点法线，最大 0.631° 以内。保留 UV、接缝、硬边、四翼姿态与原 GLB。`node scripts/stage.mjs A09 side~A~cyan~yaw-0.32 frontLeft~A~cyan~yaw0.25 rear45 hood exhaust frontRight~A~cyan~yaw0.65` 六图通过。检查保险杠、前唇、盖板、进气道、轮拱、镜座、顶面、门缝、徽章、扩散器与排气。未发现需要全局重拓扑的破口，近看镜杆和翼边仍有原网格棱角。前盖大面积灰反光留 A11。
 
 [浏览器证据](../reference/refinement/A09/)
+
+## A10 分漆种微表面、漆膜与临时覆盖恢复
+
+`npm test`、`node scripts/override-check.mjs`、`node scripts/stage.mjs A10` 加 shots.json 所列九个参数通过。保留七色 sRGB 与原三套光学参数，新增独立微粒强度、粗糙度差和高档橘皮法线。模拟覆盖中改为橙色和 wrap2、叠加两层后恢复最新值。外部材质由调用者释放。待 B 的正式透视实测。
+
+[浏览器证据](../reference/refinement/A10/)
