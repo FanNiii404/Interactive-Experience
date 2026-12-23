@@ -2,7 +2,9 @@
 
 A 项目交付版。主车来自用户提供的 2014 Huayra FBX，运行时用 Three.js 和 WebGL 2 实时绘制。打开页面后拖动旋转，滚轮缩放。默认青蓝漆、左向侧视、候选棚灯 A。页面仅有车与摄影棚，导航、色板、章节按钮、特效和配角场景留给 B、C。
 
-![Pagani Huayra 左前机位](reference/screenshots/04_front45.png)
+[A22 交付报告](docs/DELIVERY_A22.md) · [实拍滑动对照](reference/refinement/A21/index.html) · [接手进度](docs/RESUME.md)
+
+![Pagani Huayra 左前机位](reference/refinement/A22/frontLeft.png)
 
 ## 启动
 
