@@ -17,7 +17,7 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
   const transitions=new Set()
   const updates = new Set(), effects = new Map(), ready = new Set(), changes = new Set()
   let chapter = 'hero', vehicle, rig, studio, elapsed = 0, destroyed = false, look = 'A', paintTime = 0
-  let quality='normal'
+  let quality='normal',level=1,details=[]
   const overrides=createOverrides(()=>studio?.invalidate())
   function needVehicle() {
     if (!vehicle) throw new Error('Wait for onVehicleReady()')
@@ -57,6 +57,7 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
       studio?.invalidate()
     },
     getLightsEnabled:()=>needVehicle().finish.getLightsEnabled(),
+    getDetailLevel:()=>level,
     getQuality:()=>quality,
     setQuality(value) {
       needVehicle().finish.setQuality(value)
@@ -108,6 +109,7 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
     attach(car, cameraRig, lighting) {
       if (vehicle || destroyed) throw new Error('Invalid attach')
       vehicle = car
+      details=car.meshes.filter(m=>m.userData?.detail)
       rig = cameraRig
       studio = lighting
       rig.onTransition?.(event=>emit(transitions,event))
@@ -123,6 +125,17 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
       if (destroyed) return
       elapsed += dt
       rig?.update(dt)
+      if (details.length) {
+        // Small separate fittings only. Keep the body silhouette, wheel centres
+        // and surface mesh stable for effects and annotation in every view.
+        const gap=vehicle.bounds.distanceToPoint(camera.position)
+        const next=gap<(level===0?1.92:1.68)?0:gap>12?2:1
+        if (level!==next || details[0].visible!==(next===0)) {
+          level=next
+          for(const mesh of details)mesh.visible=level===0
+          studio?.invalidate()
+        }
+      }
       vehicle?.finish.update(dt)
       if (paintTime>0) { paintTime-=dt; studio?.invalidate() }
       studio?.update(dt)
@@ -140,6 +153,7 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
       rig?.dispose()
       vehicle?.dispose()
       studio?.dispose()
+      details=[]
       vehicle = rig = studio = null
     }
   }

@@ -25,6 +25,7 @@ export function startRuntime(context,host,rig,studio) {
     const dt=Math.max(0,Math.min(.0667,ms*.001))
     renderer.info.reset()
     host.update(dt)
+    if (disposed) return
     studio.reflect()
     post.render(dt)
     // Ignore startup shader compilation, background pauses and isolated spikes.

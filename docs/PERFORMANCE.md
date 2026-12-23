@@ -59,3 +59,11 @@ node scripts/gpu.mjs
 ```
 
 默认访问 http://127.0.0.1:4173/ 。可以通过 URL 环境变量指定其他预览端口。复测会更新对应的 JSON，报告正文记录的是本次交付的样本。浏览器版本与 npm 锁文件对应，缺少本地测试浏览器时可用 `npx playwright install chromium`。
+
+## A19 复测
+
+[分档采样表](../reference/refinement/A19/metrics.md)包含三轮导航、七类场景、首个可操作回调和第一次帧提交、绘制和计时查询。基准机同样为 Apple M5。原 60 FPS 附近的水平保留，普通档运动 GPU P95 13.24 ms，在 16.67 ms 的名义预算内仅差约 3.4 ms 到上限。两档分次运行的先后和系统波动会改变结果，不把差值分配给正式特效。
+
+采用现有 Meshopt 和 mipmaps，保留共享 atlas，几何在载入时一次生成。近景（包围盒距离低于 1.68 m）启用四组附加几何，退到 1.92 m 以上隐藏。常规与超过 12 m 的远景共用原网格，未另做简化轮廓，以免表面特效跳变。保留帧时间驱动的 85% 分辨率回退。本次未触发。原贴图和 GLB 体积下暂未引入 Draco 或 KTX2 的解码路径。未测低端移动设备。
+
+在本地 4173 运行构建预览后，使用 `OUT=reference/refinement/A19/metrics.json node scripts/measure-performance.mjs` 和 `node scripts/performance-report.mjs reference/refinement/A19/metrics.json`。若要保留历史报告，请改用新输出文件名。

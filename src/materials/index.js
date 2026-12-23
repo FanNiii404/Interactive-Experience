@@ -197,7 +197,6 @@ export async function createMaterials(root, { look = 'A' } = {}) {
   const finish = createFinish(textures)
   const entries = catalogue(textures, finish.paint)
   const materials = {}
-  const source = new Set()
   const targets = []
   function dispose() {
     finish.dispose()
@@ -219,14 +218,12 @@ export async function createMaterials(root, { look = 'A' } = {}) {
       materials[group] ??= []
       if (!materials[group].includes(material)) materials[group].push(material)
       targets.push([mesh, material])
-      source.add(original)
     })
     if (materials.paint?.length !== 1) throw new Error('Invalid Huayra paint group')
     for (const [mesh, material] of targets) {
       mesh.material = material
       if (material.transparent) mesh.renderOrder = material.userData.group === 'glass' ? 3 : 2
     }
-    for (const original of source) original.dispose()
   } catch (error) {
     dispose()
     throw error

@@ -71,3 +71,9 @@
 `node scripts/camera-check.mjs` 4,332 条路径、`npm run test:browser` 原 1,200 条和 `node scripts/stage.mjs A18` 十三图通过。[相机验收](CAMERA_REFINEMENT.md)。首次浏览器测试捕获切色改动公开 normalScale，已把微粒参数移到独立 uniform，原断言未放宽，车衣恢复像素差为零。补记八个翼片侧耳的实测候选轴。
 
 [浏览器证据](../reference/refinement/A18/)
+
+## A19 附加几何按距离显示与双画质性能回归
+
+`npm test`、`npm run build`、`node scripts/measure-performance.mjs` 与生产 `stage.mjs A19 side cockpit engine radarWide` 通过。消除源材质二次释放，更新中销毁即停帧。两档共十四场景 59.66–60.09 FPS，三轮销毁后已跟踪 GPU 对象归零。[实测](../reference/refinement/A19/metrics.md)不代表正式三方余量。
+
+[浏览器证据](../reference/refinement/A19/)
