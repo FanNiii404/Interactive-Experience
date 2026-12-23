@@ -1,0 +1,111 @@
+import { CHAPTERS } from '../shared/chapters.js'
+
+function subscribe(list, fn) {
+  if (typeof fn !== 'function') throw new TypeError('A callback is required')
+  list.add(fn)
+  return () => list.delete(fn)
+}
+function emit(list, ...args) {
+  for (const fn of [...list]) {
+    try { fn(...args) } catch (error) { console.error(error) }
+  }
+}
+
+// One host owns all state. Extensions only see the frozen public facade.
+export function createPlatform({scene, renderer, camera}) {
+  const updates = new Set(), effects = new Map(), ready = new Set(), changes = new Set()
+  let chapter = 'hero', vehicle, rig, studio, elapsed = 0, destroyed = false, look = 'A'
+  function needVehicle() {
+    if (!vehicle) throw new Error('Wait for onVehicleReady()')
+    return vehicle
+  }
+  function registerEffect(name, effect) {
+    if (destroyed) throw new Error('Experience disposed')
+    if (typeof name !== 'string' || !name || effects.has(name)) throw new Error('Invalid or duplicate effect: ' + name)
+    const tick = dt => effect.update?.(dt)
+    const remove = () => {
+      if (!effects.delete(name)) return
+      updates.delete(tick)
+      effect.dispose?.()
+    }
+    effects.set(name, remove)
+    try {
+      effect.init?.(api)
+      updates.add(tick)
+    } catch (error) { remove(); throw error }
+    let active = true
+    return () => { if (active) { active = false; remove() } }
+  }
+  const api = Object.freeze({
+    getScene: () => scene, getRenderer: () => renderer, getCamera: () => camera,
+    getVehicle: () => vehicle?.root ?? null,
+    getVehicleBounds: () => vehicle?.bounds.clone() ?? null,
+    getVehicleMeshes: () => vehicle ? [...vehicle.meshes] : [],
+    getWheelPositions: () => vehicle ? Object.fromEntries(Object.entries(vehicle.wheels).map(([k,v])=>[k,v.clone()])) : null,
+    getVehicleMaterials: () => vehicle?.finish.materials ?? null,
+    getChapter: () => chapter, getElapsedTime: () => elapsed,
+    setCarColor: (...args) => needVehicle().finish.setCarColor(...args),
+    setWrap: texture => needVehicle().finish.setWrap(texture),
+    setChapter(next) {
+      if (!Object.hasOwn(CHAPTERS, next)) throw new RangeError('Unknown chapter: ' + next)
+      if (next === chapter) return
+      const previous = chapter
+      chapter = next
+      rig?.setCameraPreset(CHAPTERS[next])
+      studio?.setChapter(next)
+      emit(changes, next, previous)
+    },
+    setCameraPreset(name, seconds) { needVehicle(); rig.setCameraPreset(name, seconds) },
+    setControlsEnabled(enabled) { needVehicle(); rig.setControlsEnabled(Boolean(enabled)) },
+    registerUpdate: callback => subscribe(updates, callback),
+    registerEffect,
+    onVehicleReady(callback) {
+      if (vehicle) { callback(vehicle.root); return () => {} }
+      return subscribe(ready, callback)
+    },
+    onChapterChange: callback => subscribe(changes, callback),
+    setLook(next) {
+      if (!['A','B','C'].includes(next)) throw new RangeError('Expected A, B or C')
+      needVehicle().finish.setLook(next)
+      studio?.setLook(next)
+      look = next
+    },
+    getLook: () => look,
+  })
+  return {
+    api,
+    attach(car, cameraRig, lighting) {
+      if (vehicle || destroyed) throw new Error('Invalid attach')
+      vehicle = car
+      rig = cameraRig
+      studio = lighting
+      rig.fit(car.bounds, car.wheels, car.root)
+      if (chapter !== 'hero') {
+        rig.setCameraPreset(CHAPTERS[chapter], 0)
+        studio?.setChapter(chapter)
+      }
+      emit(ready, car.root)
+      ready.clear()
+    },
+    update(dt) {
+      if (destroyed) return
+      elapsed += dt
+      rig?.update(dt)
+      vehicle?.finish.update(dt)
+      studio?.update(dt)
+      emit(updates, dt, elapsed)
+    },
+    dispose() {
+      if (destroyed) return
+      destroyed = true
+      emit(new Set([...effects.values()].reverse()))
+      updates.clear()
+      changes.clear()
+      ready.clear()
+      rig?.dispose()
+      vehicle?.dispose()
+      studio?.dispose()
+      vehicle = rig = studio = null
+    }
+  }
+}
