@@ -37,3 +37,30 @@ test('20 original preset identifiers, palettes, film and historic evidence',()=>
   assert.equal(manifest.length,69)
   for(const {output} of manifest) assert.ok(existsSync('reference/'+output))
 })
+test('removed updates and destroyed hosts cannot reactivate',()=>{
+  const host=createPlatform({})
+  const api=host.api
+  let calls=0
+  const remove=api.registerUpdate(()=>{late();remove()})
+  const late=api.registerUpdate(()=>calls++)
+  host.update(.01)
+  host.dispose()
+  assert.equal(calls,0)
+  for(const key of ['registerUpdate','onChapterChange','onVehicleReady','onCameraTransition','onVehicleLoadProgress'])
+    assert.throws(()=>api[key](()=>{}),/disposed/)
+})
+test('shutdown inside a module or frame prevents later updates',()=>{
+  for (const duringInit of [true,false]){
+    const host=createPlatform({},()=>host.dispose())
+    let ticks=0,ends=0
+    const off=host.api.registerEffect('self',{
+      init(a){if(duringInit)a.dispose()},
+      update(){host.api.dispose()},
+      dispose(){ends++}
+    })
+    if(!duringInit)host.api.registerUpdate(()=>ticks++)
+    host.update(.016)
+    off()
+    assert.deepEqual([ticks,ends],[0,1])
+  }
+})

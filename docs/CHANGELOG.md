@@ -77,3 +77,9 @@
 `npm test`、`npm run build`、`node scripts/measure-performance.mjs` 与生产 `stage.mjs A19 side cockpit engine radarWide` 通过。消除源材质二次释放，更新中销毁即停帧。两档共十四场景 59.66–60.09 FPS，三轮销毁后已跟踪 GPU 对象归零。[实测](../reference/refinement/A19/metrics.md)不代表正式三方余量。
 
 [浏览器证据](../reference/refinement/A19/)
+
+## A20 三方公共接口、最小接入与跨平台核查
+
+新增深度、后期、投影、进度、环境组和卸载保护。`npm test`、`npm run test:browser`、`node scripts/integration-check.mjs`、`node scripts/post-check.mjs`、`node scripts/assets-check.mjs`、干净安装与生产实拍通过。[接入结果](INTEGRATION_TESTS.md)包含模拟性能及详细命令。真实 B/C、Windows 与远端状态尚未验证。
+
+[浏览器证据](../reference/refinement/A20/)

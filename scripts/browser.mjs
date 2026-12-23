@@ -1,7 +1,7 @@
 import { chromium } from 'playwright'
 export async function openBrowser() {
   return chromium.launch({headless: true, args: [
-    '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=metal',
+    '--enable-gpu', '--ignore-gpu-blocklist', ...(process.platform==='darwin'?['--use-angle=metal']:[]),
     '--disable-background-timer-throttling',
   ]})
 }

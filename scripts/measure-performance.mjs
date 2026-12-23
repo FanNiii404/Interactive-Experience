@@ -10,7 +10,7 @@ const { openBrowser, device } = await import(pathToFileURL(resolve('scripts/brow
 
 const env = process.env
 const url = env.URL || 'http://127.0.0.1:4173/'
-const output = env.OUT || '.work/perf/a19.json'
+const output = env.OUT || '.work/metrics.json'
 const viewport = { width: 1920, height: 1080 }, deviceScaleFactor = 1
 const cabin = (env.CABIN_PRESETS || 'cockpit,driver').split(',')
 const simulation = env.SIM_MODULE ? await import(pathToFileURL(resolve(env.SIM_MODULE))) : null

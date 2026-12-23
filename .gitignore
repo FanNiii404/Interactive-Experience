@@ -8,3 +8,11 @@ reference/*.zip
 __pycache__/
 *.py[cod]
 deliverables/
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx

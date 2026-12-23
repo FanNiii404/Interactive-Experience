@@ -1,8 +1,6 @@
-import { createPost } from './post.js'
-
 export function startRuntime(context,host,rig,studio) {
   const { renderer }=context, canvas=renderer.domElement
-  const post=createPost(context)
+  const post=context.post
   let previous, movingAverage=16.67, frames=0, scale=1, slow=0, fast=0
   let width,height,disposed=false
   function resize() {
@@ -48,6 +46,5 @@ export function startRuntime(context,host,rig,studio) {
     disposed=true
     renderer.setAnimationLoop(null)
     observer.disconnect()
-    post.dispose()
   }
 }

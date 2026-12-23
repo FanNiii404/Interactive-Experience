@@ -1,11 +1,11 @@
-import { HalfFloatType, WebGLRenderTarget, Vector2 } from 'three'
+import { DepthTexture, HalfFloatType, WebGLRenderTarget, Vector2 } from 'three'
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 
 export function createPost({renderer,scene,camera}) {
   const target=new WebGLRenderTarget(1,1,{
-    type:HalfFloatType, samples:Math.min(4,renderer.capabilities.maxSamples)
+    depthTexture:new DepthTexture(1,1), type:HalfFloatType, samples:Math.min(4,renderer.capabilities.maxSamples)
   })
   const composer=new EffectComposer(renderer,target)
   const render=new RenderPass(scene,camera), output=new OutputPass()
@@ -28,9 +28,25 @@ export function createPost({renderer,scene,camera}) {
       gl_FragColor.rgb+=halo*.007;`)
   composer.addPass(render)
   composer.addPass(output)
+  const extensions=new Map()
+  function register(name,pass,priority=0) {
+    if(!name||extensions.has(name)||!Number.isFinite(priority)||!pass?.render||!pass?.setSize)
+      throw new TypeError('Expected a unique post pass name, Pass and finite priority')
+    const entry={pass,priority}
+    const index=1+[...extensions.values()].filter(p=>p.priority<=priority).length
+    composer.insertPass(pass,index)
+    extensions.set(name,entry)
+    return ()=>{
+      if(extensions.get(name)!==entry)return
+      composer.removePass(pass)
+      extensions.delete(name)
+    }
+  }
+  let depth=composer.readBuffer.depthTexture
   return {
+    register,getDepth:()=>depth,
     resize(w,h) { composer.setSize(w,h); output.uniforms.pixel.value.set(1/w,1/h) },
-    render(dt) { composer.render(dt) },
-    dispose() { output.dispose(); render.dispose(); composer.dispose() }
+    render(dt) { depth=composer.readBuffer.depthTexture; composer.render(dt) },
+    dispose() { extensions.clear(); output.dispose(); render.dispose(); composer.dispose() }
   }
 }

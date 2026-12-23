@@ -1,25 +1,33 @@
+import {Group,Vector3} from 'three'
 import { createOverrides } from './overrides.js'
 import { CHAPTERS } from '../shared/chapters.js'
 
-function subscribe(list, fn) {
+function listen(list, fn) {
   if (typeof fn !== 'function') throw new TypeError('A callback is required')
   list.add(fn)
   return () => list.delete(fn)
 }
 function emit(list, ...args) {
   for (const fn of [...list]) {
+    if(!list.has(fn))continue
     try { fn(...args) } catch (error) { console.error(error) }
   }
 }
 
 // One host owns all state. Extensions only see the frozen public facade.
-export function createPlatform({scene, renderer, camera}, shutdown) {
+export function createPlatform({scene, renderer, camera, post}, shutdown) {
+  const environment=new Group(), progressEvents=new Set()
+  environment.name='C • environment'
+  scene?.add?.(environment)
+  const assertLive=()=>{if(destroyed)throw new Error('Experience disposed')}
+  function subscribe(list,fn){assertLive();return listen(list,fn)}
   const transitions=new Set()
   const updates = new Set(), effects = new Map(), ready = new Set(), changes = new Set()
   let chapter = 'hero', vehicle, rig, studio, elapsed = 0, destroyed = false, look = 'A', paintTime = 0
   let quality='normal',level=1,details=[]
   const overrides=createOverrides(()=>studio?.invalidate())
   function needVehicle() {
+    assertLive()
     if (!vehicle) throw new Error('Wait for onVehicleReady()')
     return vehicle
   }
@@ -35,13 +43,30 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
     effects.set(name, remove)
     try {
       effect.init?.(api)
-      updates.add(tick)
+      if(!destroyed) updates.add(tick)
     } catch (error) { remove(); throw error }
     let active = true
     return () => { if (active) { active = false; remove() } }
   }
   const api = Object.freeze({
     getScene: () => scene, getRenderer: () => renderer, getCamera: () => camera,
+    getEnvironmentGroup:()=>environment,
+    getVehicleAnchors() {
+      if(!vehicle)return null
+      return {...api.getWheelPositions(),center:vehicle.bounds.getCenter(new Vector3())}
+    },
+    projectToScreen(point) {
+      const v=point.clone().project(camera)
+      const {left,top,width,height}=renderer.domElement.getBoundingClientRect()
+      return {x:left+(v.x+1)*width/2,y:top+(1-v.y)*height/2,
+        visible:Math.max(Math.abs(v.x),Math.abs(v.y),Math.abs(v.z))<=1}
+    },
+    getDepthInfo:()=>({near:camera.near,far:camera.far,texture:post?.getDepth()??null}),
+    registerPostPass(name,pass,priority=0) {
+      assertLive()
+      return post.register(name,pass,priority)
+    },
+    onVehicleLoadProgress:fn=>subscribe(progressEvents,fn),
     getVehicle: () => vehicle?.root ?? null,
     getVehicleBounds: () => vehicle?.bounds.clone() ?? null,
     getVehicleMeshes: () => vehicle ? [...vehicle.meshes] : [],
@@ -75,6 +100,7 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
       studio?.invalidate()
     },
     setChapter(next) {
+      assertLive()
       if (!Object.hasOwn(CHAPTERS, next)) throw new RangeError('Unknown chapter: ' + next)
       if (next === chapter) return
       const previous = chapter
@@ -90,6 +116,7 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
     registerUpdate: callback => subscribe(updates, callback),
     registerEffect,
     onVehicleReady(callback) {
+      assertLive()
       if (vehicle) { callback(vehicle.root); return () => {} }
       return subscribe(ready, callback)
     },
@@ -106,6 +133,9 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
   })
   return {
     api,
+    progress(progress,id='pagani-huayra-2014') {
+      if(!destroyed)emit(progressEvents,Object.freeze({id,progress}))
+    },
     attach(car, cameraRig, lighting) {
       if (vehicle || destroyed) throw new Error('Invalid attach')
       vehicle = car
@@ -145,6 +175,8 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
       if (destroyed) return
       destroyed = true
       emit(new Set([...effects.values()].reverse()))
+      progressEvents.clear()
+      environment.removeFromParent()
       updates.clear()
       transitions.clear()
       changes.clear()

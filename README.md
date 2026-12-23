@@ -47,7 +47,7 @@ window.pagani.setCameraPreset('radarTop')
 
 GLB 保存几何、法线、UV、遮蔽与材质槽。完整外观需要使用配套的 src/materials、public/textures 和棚灯。将 GLB 单独拖入通用查看器不会得到网页的最终材质。原始 ZIP 和 MP4 只在本地 reference 中保留，不随交接包和站点分发。
 
-## 复验
+## 原基线复验（重新生成图片会覆盖原记录，请用副本）
 
 ```sh
 npm test
@@ -62,3 +62,19 @@ npm run compare
 ```
 
 浏览器复测需要与锁文件配套的 Playwright Chromium。对照图脚本还需要 ffmpeg。现有帧已附在 reference/frames 内。如需重提取，在原片放入 reference 后执行 `sh scripts/frames.sh reference/*.mp4`。模型离线转换见审计报告。
+
+## A7–A20 精修接入
+
+原始 24 个网格保留，运行时叠加四组局部细节，近距离显示。新增 18 个机位和三种棚光。历史截图、性能和网格数以对应提交为准。操作示例在浏览器控制台执行。
+
+```js
+const p = window.pagani
+p.onVehicleReady(() => {
+  p.setQuality('high')
+  p.setLook('balanced')
+  p.setCameraPreset('cockpit', .95)
+})
+// 返回用 p.setCameraPreset('side')，恢复旧棚灯用 p.setLook('A')
+```
+
+[运行与测试](AGENTS.md) · [兼容协议](docs/API_CONTRACT.md) · [B 接入](docs/B_HANDOFF.md) · [C 接入](docs/C_HANDOFF.md) · [性能](docs/PERFORMANCE.md) · [已知限制](docs/KNOWN_ISSUES.md) · [续跑](docs/RESUME.md)

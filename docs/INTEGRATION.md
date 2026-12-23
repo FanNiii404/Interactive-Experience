@@ -1,34 +1,56 @@
-# B、C 接入指南
+# B、C 接入与复验
 
-在项目根目录执行 `npm ci` 和 `npm run dev`。使用 Node 22.12+ 或项目实测的 Node 24。页面只承载 A 的全屏 WebGL 画布，默认 hero。禁止在扩展里新建渲染器、主相机、渲染循环或独立计时器。
+使用包含 `public/models`、`public/textures` 和依赖锁文件的完整仓库。Node 24，JavaScript ESM，Vite、Three.js、WebGL 2、GSAP 及 Meshopt。先读[协作规则](../AGENTS.md)和[团队职责](TEAM_ROLES.md)。A 维护共享宿主。B 的特效和 C 的页面作为独立模块接入同一个场景、主相机、控制器、后期和时钟。
 
-从 `src/main.js` 导入 `api`，调试时可用 `window.pagani`。入口在模型下载前即暴露。模块如需访问车辆请等待 onVehicleReady，异步资源由模块负责取消或释放。示例可放在独立接入模块中，从入口完成初始化后调用 mount(api)。
+## 从空依赖目录启动
 
-```js
-export function mount(api) {
-  let offReady, offChapter
-  return api.registerEffect('team/module', {
-    init(shared) {
-      offReady = shared.onVehicleReady(root => {
-        console.log(root.name, shared.getChapter(), shared.getWheelPositions())
-      })
-      offChapter = shared.onChapterChange((next, previous) => console.log(previous, next))
-    },
-    update(deltaTime) { /* 秒。用共享相机和场景更新自己的对象 */ },
-    dispose() { offReady(); offChapter() }
-  })
-}
+在仓库根目录执行以下命令。保持开发服务器运行，在另一终端执行浏览器测试。
+
+```sh
+npm ci
+npm test
+npm run dev
 ```
 
-- B 将自己的 Object3D 加入 getScene()。每帧由 A 先更新相机、材质与灯光，再驱动注册模块。使用 getElapsedTime() 同步绝对相位。若独立订阅 registerUpdate(fn)，回调得到 (deltaTime, elapsed)，注销函数需在 dispose 调用。不要重复订阅同一业务逻辑。
-- C 在 DOM 层管理界面。在 onVehicleReady 后调用 setChapter、setCarColor、setWrap、setCameraPreset。标注用世界坐标副本投影到 getCamera()，以 getRenderer().domElement.getBoundingClientRect() 的 CSS 尺寸换算。
-- 章节依次为 hero、dimensions、aerodynamics、radar。setChapter 同步发送事件并触发预设，重复值不派发。hero 使用 side，其余同名。没有自动播放或导航。B、C 均可以 getChapter() 读取初值。
-- registerEffect 的名字须唯一，生命周期 init(api)、update(deltaTime)、dispose() 均为同步钩子。返回函数幂等卸载。卸载仅释放自己的资源，A 的对象为借用。外部相机过渡交给 setCameraPreset。不要手动 render 或覆盖 renderer 输出设置。
+打开终端显示的开发地址，通常为 [http://127.0.0.1:5173/](http://127.0.0.1:5173/)。页面提供全屏画布和 `window.pagani`。生产装配从 [src/main.js](../src/main.js) 取得导出的 `api` 并传给模块。开发示例采用动态导入，不作为正式业务模块自动启动。
 
-参阅 [接口](VEHICLE_API.md)、[坐标](SCENE_COORDINATES.md)、[布局](PROJECT_STRUCTURE.md)。
+## 浏览器控制台最小接入
 
-## 灯光与释放
+```js
+const api = window.pagani
+const { createB } = await import('/examples/b.js')
+const { createC } = await import('/examples/c.js')
+const b = createB()
+const c = createC()
+const removeB = api.registerEffect('mock-b', b)
+const removeC = api.registerEffect('mock-c', c)
+const cancel = api.onVehicleReady(() => c.requestView('frontLeft', 0.8))
+```
 
-`api.setLightingPreset('studio' | 'speed' | 'flow' | 'radar')` 只过渡棚灯，不切换章节，不创建 B 的视觉效果。比如在 aerodynamics 先用默认亮棚展示白色等高线，再调用 flow 压暗车身。拍摄时序建议见 [LIGHTING.md](LIGHTING.md)。radarTop 是车头向上的额外机位，和章节 radar 的斜俯视有区别。A 的地面是单独网格，名称为 `Studio • satin floor`。接入道路时可由 C 在自身生命周期中暂时隐藏，离开时恢复。
+等待几帧后读取 `b.frames`、`c.frames`、`c.screen`。B 临时替换玻璃，C 更新投影点并挂入一个空环境组。退出时依次执行 `cancel()`、`removeC()`、`removeB()`。可以再次运行各注销函数。两份示例只验证接线和资源归属，不包含正式光轨、雷达、道路或网页控件。
 
-`api.dispose()` 用于整页卸载，调用后会停止主循环，逆序卸载模块并释放场景资源。单个扩展只调用 registerEffect 返回的卸载函数。整页销毁后需要重新装配。禁止模块在反射预留图层 1 上放置对象或覆写场景背景。
+## 章节映射
+
+| `setChapter` 参数 | 请求机位 | 默认棚灯 |
+|---|---|---|
+| `hero` | `side` | `studio` |
+| `dimensions` | `dimensions` | `studio` |
+| `aerodynamics` | `aerodynamics` | `studio` |
+| `radar` | `radar` | `radar` |
+
+初始章节为 `hero`。读取 `getChapter()` 获取现态，使用 `onChapterChange` 监听下一次变化。重复章节不会重置机位。需要俯视雷达时单独请求 `radarTop`。`setLightingPreset('flow')` 可在空气动力学章节压暗棚灯，不触发 B 的气流效果。不要直接改写相机矩阵、渲染器输出、场景背景或图层 1。
+
+## 回归命令
+
+```sh
+npm run test:browser
+node scripts/camera-check.mjs
+node scripts/integration-check.mjs
+npm run build
+```
+
+首次运行若缺 Chromium，可执行 `npx playwright install chromium`。`integration-check.mjs` 使用开发服务器的 `/examples/`，不能直接在只含构建产物的预览服运行。端口变化时设置 `URL` 环境变量，macOS 可执行 `URL=http://127.0.0.1:5174/ node scripts/integration-check.mjs`，PowerShell 先执行 `$env:URL = 'http://127.0.0.1:5174/'` 再运行脚本。
+
+检查 A 独立、A+B、A+C 和 A+B+C 模拟，覆盖延迟 GLB、重复挂卸、同时覆盖、控制权切换和整页退出。真实团队模块的 GPU 成本需要在正式代码接入后另行实测。正式分支整合与发布由负责人决定。不要推送未核实分发许可的车辆资产。
+
+[接口签名](VEHICLE_API.md) · [事件契约](API_CONTRACT.md) · [B 指南](B_HANDOFF.md) · [C 指南](C_HANDOFF.md) · [场景坐标](SCENE_COORDINATES.md)
