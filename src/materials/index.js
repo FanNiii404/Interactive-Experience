@@ -41,15 +41,24 @@ function useBakedOcclusion(material) {
 
 function resin(t) {
   const carbon = physical({
-    color: gray(2.8), map: t.carbon, normalMap: t.carbonNormal, normalScale: scale(0.32),
-    metalness: 0.32, roughness: 0.37, clearcoat: 0.85, clearcoatRoughness: 0.16,
+    color: gray(1.48), map: t.carbon, normalMap: t.carbonNormal, normalScale: scale(0.44),
+    metalness: 0.43, roughness: 0.325, clearcoat: 0.46, clearcoatRoughness: 0.122,
+    anisotropy: 0.32, anisotropyRotation: Math.PI/4, specularIntensity: 0.56, envMapIntensity: 0.76,
   })
   // Reuse measured weave contrast for a small roughness variation under the resin.
-  carbon.customProgramCacheKey = () => 'huayra-resin-v1'
+  carbon.customProgramCacheKey = () => 'huayra-resin-v2'
   carbon.onBeforeCompile = shader => {
     shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', `
       #include <roughnessmap_fragment>
-      roughnessFactor += 0.03 - 0.075 * smoothstep(0.001, 0.012, sampledDiffuseColor.g);
+      // ~37 mm per UV island repeat, 16 bundles. Suppress subpixel highlights.
+      float weave = smoothstep(0.0007, 0.011, sampledDiffuseColor.g);
+      float footprint = max(fwidth(vMapUv).x, fwidth(vMapUv).y)*16.0;
+      float resolve = 1.0-smoothstep(0.35, 1.0, footprint);
+      diffuseColor.rgb *= 1.0 + (weave - 0.45)*0.84*resolve;
+      roughnessFactor += (0.045 - 0.105*weave)*resolve;
+    `).replace('#include <normal_fragment_maps>', `
+      #include <normal_fragment_maps>
+      normal = normalize(mix(nonPerturbedNormal, normal, resolve));
     `)
   }
   return carbon
@@ -133,7 +142,7 @@ function catalogue(t, paint) {
   rearLens.emissiveIntensity = 0.46
   return [
     [/2014Paint_Material1$/, 'paint', paint],
-    [/^C2$/, 'trim', physical({ color: 0xbfc3c4, metalness: 0.85, roughness: 0.27, clearcoat: 0.6 })],
+    [/^C2$/, 'trim', physical({ color: 0xc4c7ca, metalness: 0.92, roughness: 0.24, clearcoat: 0.28, anisotropy: 0.42 })],
     [/2014Carbon1_/, 'carbon', resin(t)],
     [/2014Window_/, 'glass', glazing(0x0a151b, 0.38, 0.085)],
     [/^Light_glass$/, 'lights', glazing(0x25303d, 0.13, 0.06)],
@@ -150,8 +159,8 @@ function catalogue(t, paint) {
       map: t.engine, normalMap: t.engineNormal, normalScale: scale(0.68),
       metalness: 0.75, roughness: 0.34, alphaTest: 0.32,
     })],
-    [/_Exhaust$/, 'exhaust', standard({ map: t.trim, color: new Color(1.5, 1.44, 1.38), metalness: 0.87, roughness: 0.28 })],
-    [/_Mirror$/, 'mirrors', standard({ color: 0xbac0c4, metalness: 1, roughness: 0.055 })],
+    [/_Exhaust$/, 'exhaust', physical({ map:t.trim, color:new Color(1.32,1.23,1.14), metalness:.94, roughness:.31, anisotropy:.36 })],
+    [/_Mirror$/, 'mirrors', standard({ color: 0xd9dee1, metalness: 1, roughness: 0.042 })],
     [/2014Coloured_/, 'trim', standard({ map: t.trim, metalness: 0.56, roughness: 0.27 })],
     [/2014Base_/, 'base', standard({ color: 0x111316, metalness: 0.08, roughness: 0.72 })],
     [/2014Grille1A_/, 'grille', standard({
@@ -160,7 +169,7 @@ function catalogue(t, paint) {
     })],
     [/2014BadgeA_/, 'badges', standard({
       map: t.badge, normalMap: t.badgeNormal, normalScale: scale(0.52), alphaTest: 0.38,
-      metalness: 0.58, roughness: 0.26, polygonOffset: true, polygonOffsetFactor: -1,
+      metalness: 0.76, roughness: 0.205, polygonOffset: true, polygonOffsetFactor: -1,
     })],
     [/2014ManufacturerPlateA_/, 'badges', standard({
       map: t.plate, color: 0xdadada, metalness: 0.2, roughness: 0.39,

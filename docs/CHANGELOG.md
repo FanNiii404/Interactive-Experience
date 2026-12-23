@@ -23,3 +23,9 @@
 `npm test`、`node scripts/override-check.mjs`、`node scripts/stage.mjs A10` 加 shots.json 所列九个参数通过。保留七色 sRGB 与原三套光学参数，新增独立微粒强度、粗糙度差和高档橘皮法线。模拟覆盖中改为橙色和 wrap2、叠加两层后恢复最新值。外部材质由调用者释放。待 B 的正式透视实测。
 
 [浏览器证据](../reference/refinement/A10/)
+
+## A11 碳纤维树脂、编织滤波及分区金属
+
+`node scripts/stage.mjs A11 hood carbon frontLeft rear45 exhaust wheel` 通过。实测 Carbon1 边长与 UV 比的中位数为 37.36 mm/重复，保留原方向与镜像中缝，每束约 2.34 mm。降低树脂灰反光，按像素足迹衰减微法线和粗糙度起伏。外露前唇、侧裙、顶面、扩散器、镜壳与内舱碳件沿用原分区。镜面镀铬、银饰拉丝、尾管暖钛色及徽标分开。不能由图集判断真实合金，机舱和内饰金属留给 A15–16。
+
+[浏览器证据](../reference/refinement/A11/)
