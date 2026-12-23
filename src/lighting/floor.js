@@ -17,7 +17,7 @@ export async function createFloor({scene,camera,renderer}, car, strength, halo) 
   const material = new ShaderMaterial({
     uniforms:{
       shadowMapFloor:{value:occlusion}, mirrorImage:{value:target.texture}, strength, halo,
-      floorBrightness:{value:1}, reflectivity:{value:1}, sizeBias:{value:0}
+      floorBrightness:{value:1}, reflectivity:{value:1}, sizeBias:{value:0}, satin:{value:1.6}
     },
     vertexShader:`
       varying vec3 world;
@@ -32,7 +32,7 @@ export async function createFloor({scene,camera,renderer}, car, strength, halo) 
       varying vec3 world;
       varying vec4 projected;
       uniform sampler2D shadowMapFloor, mirrorImage;
-      uniform float strength, reflectivity, floorBrightness, sizeBias, halo;
+      uniform float strength, reflectivity, floorBrightness, sizeBias, halo, satin;
       ${backdrop}
       float hash(vec2 uv){
         vec3 v=fract(vec3(uv.xyx)*vec3(.1031,.1030,.0973));
@@ -50,9 +50,9 @@ export async function createFloor({scene,camera,renderer}, car, strength, halo) 
         float edge=length(max(abs(p)-vec2(1.05,2.22),0.));
         float grain=hash(gl_FragCoord.xy)-.5;
         // Mip-filtered rough reflection. Widen the footprint away from the tyres.
-        float blur=clamp(1.6+edge*1.45+sizeBias,.25,3.45);
-        vec2 warp=vec2(hash(floor(p*200.))-.5,grain)*vec2(.0015,.0032)*min(1.,edge*2.);
-        vec2 d=vec2(.0028,.0058)*min(1.,.24+edge);
+        float blur=clamp(satin+1.87*(1.-exp(-edge*1.43))+sizeBias,.25,3.55);
+        vec2 warp=vec2(hash(floor(p*200.))-.5,grain)*vec2(.0011,.0021)*min(1.,edge*2.);
+        vec2 d=vec2(.0029,.0051)*min(1.,.17+edge);
         vec3 refl=textureLod(mirrorImage,uv+warp,blur).rgb*.28;
         refl+=.18*textureLod(mirrorImage,uv+warp+d,blur-.7).rgb;
         refl+=.18*textureLod(mirrorImage,uv+warp-d,blur-.7).rgb;
@@ -60,7 +60,7 @@ export async function createFloor({scene,camera,renderer}, car, strength, halo) 
         refl+=.18*textureLod(mirrorImage,uv+warp+d,blur-.7).rgb;
         refl+=.18*textureLod(mirrorImage,uv+warp-d,blur-.7).rgb;
         float fresnel=.18+.82*pow(1.-clamp(view.y,0.,1.),3.);
-        float visibility=exp(-edge*.31)*(.40+.6*smoothstep(.5,2.,height));
+        float visibility=exp(-edge*.359)*(.40+.6*smoothstep(.5,2.,height));
         float offset=(height-1.44)*1.55;
         float pool=exp(-offset*offset)*broad;
         float diffuse=.005+.030*broad+.020*direct+.039*pool;
@@ -111,7 +111,8 @@ export async function createFloor({scene,camera,renderer}, car, strength, halo) 
   }
   return {
     reflect, invalidate(){dirty=true},
-    setLook({ground,mirror}) {
+    setLook({ground,mirror,blur=1.6}) {
+      material.uniforms.satin.value=blur
       material.uniforms.floorBrightness.value=ground
       material.uniforms.reflectivity.value=mirror
       dirty=true

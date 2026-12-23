@@ -8,7 +8,7 @@ const floor = new Color(0x111215)
 
 // Coordinates and radius are in mm from the original decal planes.
 // Convert at construction so vehicle-local output remains in metres.
-export function socketHead(out, point, axis, radius, height) {
+export function socketHead(out, point, axis, radius, height, depth = 1.25) {
   const origin = new Vector3(...point).multiplyScalar(.001)
   const up = new Vector3(...axis).normalize()
   const ref = Math.abs(up.x) > .8 ? new Vector3(0, 1, 0) : new Vector3(1, 0, 0)
@@ -32,7 +32,7 @@ export function socketHead(out, point, axis, radius, height) {
       out.quad(a[i], a[next], b[next], b[i])
     }
   }
-  join(ring(radius, -.25, 16, recess), ring(radius, height * .72, 4, steel))
+  join(ring(radius, -depth, 16, recess), ring(radius, height * .72, 4, steel))
   join(ring(radius, height * .72, 1.6, steel), ring(radius * .87, height, .32, bevel))
   join(ring(radius * .87, height, .05, steel), ring(radius * .49, height, -.08, steel, true))
   join(ring(radius * .49, height, -.8, bevel, true), ring(radius * .41, height * .84, -3, recess, true))

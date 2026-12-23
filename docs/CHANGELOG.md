@@ -59,3 +59,9 @@
 `node scripts/details-check.mjs hardware bay`、`node scripts/stage.mjs A16 engine exhaust rear45 rear top` 通过。按模型点位添加 17 个紧固件及四个管线套圈，共 2,884 面，分开暖色肋板和冷色支架。[机械审计](MECHANICAL.md)标明翼片连通域和门盖候选方向。无枢轴与行程证据，保留闭合车身与原翼片姿态。
 
 [浏览器证据](../reference/refinement/A16/)
+
+## A17 三套增量棚光、接触倒影及机械缝隙复检
+
+`node scripts/stage.mjs A17` 按 shots.json 十三图通过。新增 4 块实际矩形补光，调整可见顶板亮度和地板模糊，A/B/C 仍可选。[候选对照](STUDIO.md)供负责人定版。换光复查机舱和换挡座后加深螺帽埋入区以覆盖原贴片空隙，`node scripts/details-check.mjs hardware bay` 复测通过。
+
+[浏览器证据](../reference/refinement/A17/)

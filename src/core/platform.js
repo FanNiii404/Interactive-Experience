@@ -91,7 +91,7 @@ export function createPlatform({scene, renderer, camera}, shutdown) {
     },
     onChapterChange: callback => subscribe(changes, callback),
     setLook(next) {
-      if (!['A','B','C'].includes(next)) throw new RangeError('Expected A, B or C')
+      if (!['A','B','C','reference','studio','balanced'].includes(next)) throw new RangeError('Unknown studio look')
       needVehicle().finish.setLook(next)
       studio?.setLook(next)
       look = next

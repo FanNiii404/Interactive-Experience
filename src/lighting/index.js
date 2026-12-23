@@ -11,7 +11,13 @@ const lighting = Object.freeze({ studio:1, speed:.12, flow:.18, radar:.27 })
 const looks = {
   A: {env:1.0, key:.64, ground:1.15, mirror:1.22, exposure:.92, rotation:0},
   B: {env:.79, key:1.29, ground:.9, mirror:1.12, exposure:.90, rotation:.24},
-  C: {env:1.19, key:.36, ground:1.18, mirror:.92, exposure:.91, rotation:-.16}
+  C: {env:1.19, key:.36, ground:1.18, mirror:.92, exposure:.91, rotation:-.16},
+  reference: {env:.82,key:.87,ground:1.14,mirror:1.55,exposure:.91,rotation:-.09,
+    panel:3.2,softbox:[.44,.44,.26,.67],blur:1.06},
+  studio: {env:.71,key:1.24,ground:.78,mirror:.94,exposure:.94,rotation:.31,
+    panel:1.54,softbox:[1.33,.68,.83,1.58],blur:1.20},
+  balanced: {env:.86,key:.95,ground:1.02,mirror:1.26,exposure:.915,rotation:.085,
+    panel:2.23,softbox:[.89,.58,.46,1.07],blur:1.12},
 }
 
 async function lightProbe(renderer) {
@@ -38,6 +44,20 @@ export async function createStudio(context, car) {
   key.rotation.x=-Math.PI/2
   key.layers.enable(1)
   key.name='Studio • key'
+  const softboxes=[
+    ['left',3.36,1.68,-.3,5.4,.36,0xe3f0ff],
+    ['right',-3.2,1.48,.25,5.2,.46,0xfffaf6],
+    ['fill',0,1.53,4.16,3.14,1.06,0xfff7ec],
+    ['rim',0,2.25,-3.84,3.55,.49,0xdcecff]
+  ].map(([label,x,y,z,w,h,color])=>{
+    const light=new RectAreaLight(color,0,w,h)
+    light.name='Studio • '+label
+    light.position.set(x,y,z)
+    light.lookAt(0,.56,0)
+    light.layers.enable(1)
+    scene.add(light)
+    return light
+  })
   const {panel,place}=createSilk()
   const cyclorama=new Mesh(new PlaneGeometry(2,2),new ShaderMaterial({
     depthWrite:false, depthTest:false,
@@ -64,6 +84,10 @@ export async function createStudio(context, car) {
     const x=strength.value
     scene.environmentIntensity=config.env*x
     key.intensity=config.key*x
+    softboxes.forEach((light,i)=>{
+      light.visible=Boolean(config.softbox)
+      light.intensity=(config.softbox?.[i]??0)*x
+    })
     floor.invalidate()
   }
   function setLook(name) {
@@ -90,11 +114,12 @@ export async function createStudio(context, car) {
         if (Math.abs(strength.value-target)<.001) strength.value=target
         illuminate()
       }
-      halo.value=place(camera,strength.value)
+      halo.value=place(camera,strength.value,config.panel)
     },
     dispose() {
       scene.remove(key,panel,cyclorama)
       scene.environment=null
+      for(const light of softboxes){light.removeFromParent();light.dispose()}
       key.dispose()
       for (const name of ['LTC_FLOAT_1','LTC_FLOAT_2','LTC_HALF_1','LTC_HALF_2']) {
         UniformsLib[name]?.dispose()

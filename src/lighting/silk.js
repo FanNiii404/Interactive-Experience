@@ -12,7 +12,7 @@ export function createSilk() {
   const yAxis=new Vector3(0,1,0)
   xRotation.setFromAxisAngle(new Vector3(1,0,0),Math.PI/2)
   const clamp=x=>Math.max(0,Math.min(1,x))
-  function place(camera,power) {
+  function place(camera,power,level=5.5) {
     const e=camera.matrixWorld.elements
     const horizontal=Math.hypot(e[8],e[10]) || 1
     const range=(camera.position.x*e[8]+camera.position.z*e[10])/horizontal
@@ -29,7 +29,7 @@ export function createSilk() {
     yawRotation.setFromAxisAngle(yAxis,-yaw)
     panel.quaternion.copy(camera.quaternion).multiply(yawRotation).multiply(xRotation)
     panel.material.opacity=fade
-    panel.material.color.setScalar(5.5*power*power*fade)
+    panel.material.color.setScalar(level*power*power*fade)
     return fade
   }
   return {panel,place}

@@ -41,15 +41,15 @@ function ferrule(out, point, axis, radius, width, color) {
 
 export function addBay(car) {
   const out = new DetailGeometry()
-  for (const [x,y,z,a,b,c] of plate) socketHead(out, [x,y,z], [a,b,c], 4.0, 1.83)
+  for (const [x,y,z,a,b,c] of plate) socketHead(out, [x,y,z], [a,b,c], 4.0, 1.83, 6)
   for (const s of [-1, 1]) {
     // Two ribbed side plates, two central straps and the badge end.
     socketHead(out, [s*102.543,812.782,-1003.563], [-s*.0528,.9977,-.0424], 4.60, 2.15)
     socketHead(out, [s*80.568,816.027,-899.717], [-s*.0929,.9948,-.0423], 4.55, 2.15)
-    socketHead(out, [s*29.085,766.384,-979.134], [s*.5771,.7733,-.2626], 4.75, 2.14)
-    socketHead(out, [s*29.927,792.360,-896.980], [s*.5134,.8194,-.2551], 4.30, 2.06)
+    socketHead(out, [s*29.085,766.384,-979.134], [s*.5771,.7733,-.2626], 4.75, 2.14, 1.7)
+    socketHead(out, [s*29.927,792.360,-896.980], [s*.5134,.8194,-.2551], 4.30, 2.06, 2.55)
     socketHead(out, [s*18.791,762.074,-1015.286], [s*.4562,.8567,-.2406], 3.05, 1.64)
-    // Factory cable path starts at the upper socket. Retain its bend and length.
+    // The model cable starts at the upper socket. Retain its bend and length.
     ferrule(out, [s*180.38,870.78,-824.85], [s*.083,.028,.996], 6.46, 4.1, new Color(0x676866))
   }
   // Both lips on the pipe union are present on the source 16-sided cylinder.

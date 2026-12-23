@@ -22,6 +22,9 @@ const pigments = {
   yellow:[.021,.009,.007],
 }
 const finishes = {
+  reference: { metalness:.53,roughness:.274,clearcoat:.94,clearcoatRoughness:.118 },
+  studio: { metalness:.65,roughness:.24,clearcoat:1,clearcoatRoughness:.082 },
+  balanced: { metalness:.59,roughness:.267,clearcoat:1,clearcoatRoughness:.098 },
   A: { metalness: 0.56, roughness: 0.285, clearcoat: 1, clearcoatRoughness: 0.105 },
   B: { metalness: 0.67, roughness: 0.23, clearcoat: 1, clearcoatRoughness: 0.072 },
   C: { metalness: 0.51, roughness: 0.33, clearcoat: 0.94, clearcoatRoughness: 0.145 },
