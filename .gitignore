@@ -5,3 +5,6 @@ dist/
 reference/*.mp4
 reference/*.zip
 *.log
+__pycache__/
+*.py[cod]
+deliverables/

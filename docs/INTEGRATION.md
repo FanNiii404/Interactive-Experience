@@ -26,3 +26,9 @@ export function mount(api) {
 - registerEffect 的名字须唯一，生命周期 init(api)、update(deltaTime)、dispose() 均为同步钩子。返回函数幂等卸载。卸载仅释放自己的资源，A 的对象为借用。外部相机过渡交给 setCameraPreset。不要手动 render 或覆盖 renderer 输出设置。
 
 参阅 [接口](VEHICLE_API.md)、[坐标](SCENE_COORDINATES.md)、[布局](PROJECT_STRUCTURE.md)。
+
+## 灯光与释放
+
+`api.setLightingPreset('studio' | 'speed' | 'flow' | 'radar')` 只过渡棚灯，不切换章节，不创建 B 的视觉效果。比如在 aerodynamics 先用默认亮棚展示白色等高线，再调用 flow 压暗车身。拍摄时序建议见 [LIGHTING.md](LIGHTING.md)。radarTop 是车头向上的额外机位，和章节 radar 的斜俯视有区别。A 的地面是单独网格，名称为 `Studio • satin floor`。接入道路时可由 C 在自身生命周期中暂时隐藏，离开时恢复。
+
+`api.dispose()` 用于整页卸载，调用后会停止主循环，逆序卸载模块并释放场景资源。单个扩展只调用 registerEffect 返回的卸载函数。整页销毁后需要重新装配。禁止模块在反射预留图层 1 上放置对象或覆写场景背景。

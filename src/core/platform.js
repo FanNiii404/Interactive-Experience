@@ -12,9 +12,9 @@ function emit(list, ...args) {
 }
 
 // One host owns all state. Extensions only see the frozen public facade.
-export function createPlatform({scene, renderer, camera}) {
+export function createPlatform({scene, renderer, camera}, shutdown) {
   const updates = new Set(), effects = new Map(), ready = new Set(), changes = new Set()
-  let chapter = 'hero', vehicle, rig, studio, elapsed = 0, destroyed = false, look = 'A'
+  let chapter = 'hero', vehicle, rig, studio, elapsed = 0, destroyed = false, look = 'A', paintTime = 0
   function needVehicle() {
     if (!vehicle) throw new Error('Wait for onVehicleReady()')
     return vehicle
@@ -44,8 +44,16 @@ export function createPlatform({scene, renderer, camera}) {
     getWheelPositions: () => vehicle ? Object.fromEntries(Object.entries(vehicle.wheels).map(([k,v])=>[k,v.clone()])) : null,
     getVehicleMaterials: () => vehicle?.finish.materials ?? null,
     getChapter: () => chapter, getElapsedTime: () => elapsed,
-    setCarColor: (...args) => needVehicle().finish.setCarColor(...args),
-    setWrap: texture => needVehicle().finish.setWrap(texture),
+    setCarColor(color, seconds=.65) {
+      needVehicle().finish.setCarColor(color, seconds)
+      paintTime=seconds
+      studio?.invalidate()
+    },
+    setWrap(texture) {
+      needVehicle().finish.setWrap(texture)
+      paintTime=0
+      studio?.invalidate()
+    },
     setChapter(next) {
       if (!Object.hasOwn(CHAPTERS, next)) throw new RangeError('Unknown chapter: ' + next)
       if (next === chapter) return
@@ -71,6 +79,8 @@ export function createPlatform({scene, renderer, camera}) {
       look = next
     },
     getLook: () => look,
+    setLightingPreset(name) { needVehicle(); studio.setLightingPreset(name) },
+    dispose: () => shutdown?.(),
   })
   return {
     api,
@@ -92,6 +102,7 @@ export function createPlatform({scene, renderer, camera}) {
       elapsed += dt
       rig?.update(dt)
       vehicle?.finish.update(dt)
+      if (paintTime>0) { paintTime-=dt; studio?.invalidate() }
       studio?.update(dt)
       emit(updates, dt, elapsed)
     },

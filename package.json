@@ -7,8 +7,11 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node --test tests/*.test.js",
-    "capture": "node scripts/capture.mjs"
+    "test": "node --test tests/*.test.js && node scripts/model-check.mjs && node scripts/material-check.mjs",
+    "capture": "node scripts/capture.mjs",
+    "test:browser": "node scripts/probe.mjs && node scripts/interactions.mjs",
+    "benchmark": "node scripts/performance.mjs",
+    "compare": "node scripts/compare.mjs"
   },
   "dependencies": {
     "gsap": "3.13.0",

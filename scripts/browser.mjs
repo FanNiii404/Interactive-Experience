@@ -2,7 +2,7 @@ import { chromium } from 'playwright'
 export async function openBrowser() {
   return chromium.launch({headless: true, args: [
     '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=metal',
-    '--no-sandbox', '--disable-background-timer-throttling',
+    '--disable-background-timer-throttling',
   ]})
 }
 export function device() {
