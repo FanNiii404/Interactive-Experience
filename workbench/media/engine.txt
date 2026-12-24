@@ -17,3 +17,6 @@ TvdL Films, Pagani Huayra BC Roadster Loud Accelerations while Test Driving! Tit
 该录音来自 BC Roadster，其排气配置与 2014 标准版有差异。录音副本页面标记外部来源许可待复核。
 
 本版供内部看样。公开发布或商用前请核实各项录音授权，保留原作署名、许可链接和改编说明。
+
+InEx 启动音效 · 13.2 秒立体声
+字标的切光和收束使用 Sound 生成的音效，结合本项目已有风声、机械拟音及上列实车启动、掠过、加速和怠速录音重新剪辑混音。未使用录屏的音轨、音乐或人声。

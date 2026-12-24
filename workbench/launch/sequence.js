@@ -1,8 +1,17 @@
 import {Vector3} from 'three'
+import {launchSound} from './sound.js'
 import {drawEmblem} from './wordmark.js'
 import {createReveal} from './reveal.js'
 
-const seconds=10.8
+const seconds=13.2
+// Normalized key times shared by the camera and the stage shader.
+function stageTime(t){
+ if(t<5.3)return t*.583018868
+ if(t<9.1)return 3.09+(t-5.3)*3.35/3.8
+ if(t<10.6)return 6.44+(t-9.1)*1.24/1.5
+ if(t<11.22)return 7.68+(t-10.6)*.48/.62
+ return 8.16+(t-11.22)*2.64/1.98
+}
 const s=(a,b,t)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)}
 const blend=(a,b,f)=>a+(b-a)*f
 const logBlend=(a,b,f)=>a*Math.pow(b/a,f)
@@ -27,20 +36,22 @@ function makeMove(api,camera) {
  return t=>{
   if(side.aspect!==camera.aspect)frame()
   const move=s(3.14,6.65,t)
-  const dive=s(6.43,7.49,t),pull=s(7.97,9.67,t),settle=s(9.04,10.74,t)
+  const dive=s(6.43,7.49,t),pull=s(8.01,10.03,t),settle=s(9.17,10.72,t)
   const close=dive*(1-pull)
-  const detailYaw=wheel ? .195-.34*s(6.93,8.69,t):.79-.44*s(6.89,8.6,t)
-  const yaw=blend(-.066+.102*move,detailYaw,dive)+(wheel ? .96 : .54)*s(8.03,9.34,t)
-  const rise=blend(.093-.031*move,(wheel ? .035 : .116)+.109*s(7.46,9.53,t),dive)
-  aim.copy(hero).lerp(detail,close)
-  const wide=distance*blend(1.36,1.015,move)*(1+.11*(1-s(.54,1.46,camera.aspect)))
+  const detailYaw=wheel ? .026-.048*s(7.25,8.46,t):.63-.23*s(6.89,8.6,t)
+  const yaw=blend(.003-.006*move,detailYaw,dive)+(wheel ? .48 : .29)*s(8.16,9.59,t)
+  const rise=blend(.101-.026*move,(wheel ? .009 : .1)+.116*s(8.04,9.66,t),dive)
+  aim.copy(hero)
+  aim.y+=size.y*.203*(1-dive)
+  aim.lerp(detail,close)
+  const wide=distance*blend(1.47,1.07,move)*(1+.11*(1-s(.54,1.46,camera.aspect)))
   const aperture=Math.max(1,1.15/camera.aspect)
-  const near=wheel ? 2.08*aperture : Math.max(size.z*.93,size.y*2.34)*aperture
+  const near=wheel ? (1.61+.13*s(7.49,8.14,t))*aperture : Math.max(size.z*.93,size.y*2.34)*aperture
   const r=logBlend(wide,near,close)*blend(1.,1.045,pull)
   eye.set(Math.cos(yaw)*r,r*rise,Math.sin(yaw)*r).add(aim)
   camera.position.copy(eye)
   camera.lookAt(aim)
-  camera.rotateZ(-.024*Math.sin(Math.PI*close)-.058*close*(1-s(7.18,8.2,t)))
+  camera.rotateZ(-.035*Math.sin(Math.PI*close)-.074*close*(1-s(6.94,7.62,t)))
   camera.position.lerp(side.position,settle)
   camera.quaternion.slerp(side.quaternion,settle)
   camera.near=side.near
@@ -49,11 +60,13 @@ function makeMove(api,camera) {
  }
 }
 
-export function createLaunch({api,camera,post,app,cover}){
+export function createLaunch({api,camera,post,audio,app,cover}){
+ const sound=launchSound(audio)
  let scene,logo,canvas,last=0,time=0,active=false,fadeTimer
  const guard=e=>{
   if(!active)return
   if(e.type==='keydown'&&(e.metaKey||e.ctrlKey||e.altKey||e.key.startsWith('F')&&e.key.length>1))return
+  if(e.type==='keydown')sound.unlock(e)
   e.preventDefault();e.stopImmediatePropagation()
  }
  const events=['pointerdown','keydown','drop','dragover','wheel','contextmenu']
@@ -61,6 +74,7 @@ export function createLaunch({api,camera,post,app,cover}){
  function end(){
   if(!active)return
   active=false
+  sound.stop()
   scene?.fx.dispose()
   scene=logo=null
   canvas?.remove();canvas=null
@@ -90,18 +104,20 @@ export function createLaunch({api,camera,post,app,cover}){
    logo=drawEmblem(canvas);logo(0)
    scene={move:makeMove(api,camera),fx:createReveal(api,post,camera)}
    scene.fx.update(0)
+   sound.play()
   }catch(e){console.warn('InEx',e);end()}
  }
  function update(now){
   if(!active)return
-  if(!document.hidden&&last)time+=Math.min(.16,Math.max(0,(now-last)*.001))
+  if(!document.hidden)time=sound.tick(time,last?Math.min(.16,Math.max(0,(now-last)*.001)):0)
   last=now
-  if(time>=seconds){end();return}
+  if(time>=seconds-.00001){end();return}
   try{
-   if(time<3.57)logo(time)
+   if(time<5.81)logo(time)
    else if(canvas){canvas.remove();logo=canvas=null;cover.hidden=true}
-   scene.move(time);scene.fx.update(time)
+   const phase=stageTime(time)
+   scene.move(phase);scene.fx.update(phase)
   }catch(e){console.warn('InEx',e);end()}
  }
- return {play,update,get hideFixture(){return active&&time<8.78}}
+ return {play,update,get hideFixture(){return active&&stageTime(time)<8.78}}
 }

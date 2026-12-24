@@ -81,7 +81,7 @@ let time=0,elapsed=0,prev=0,distance=0,lights=false,level=0,flame=0,start=Infini
 let streaks,orbitStart=0
 let press=null,hover='',hoverPos=null,hoverTime=0,manualOrbit=false
 const carName=$('name'),intro=$('intro'),panel=$('panel'),choices=$('choices')
-const launch=createLaunch({api,camera,post,app:$('app'),cover:intro})
+const launch=createLaunch({api,camera,post,audio,app:$('app'),cover:intro})
 const ray=new Raycaster(),ndc=new Vector2(),p=new Vector3()
 function size(){
  const ratio=Math.min(Math.max(1.25,devicePixelRatio),1.8,Math.sqrt(3686400/(innerWidth*innerHeight)))

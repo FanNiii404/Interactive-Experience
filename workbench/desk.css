@@ -154,3 +154,6 @@ header,#rail,#detail{z-index:2}
 #app.immersion>:is(header,#rail,#choices,#bottom,#detail,#hints,#speed,#heading){opacity:0!important;pointer-events:none!important}
 #app.immersion :is(header,#rail,#choices,#bottom) *{pointer-events:none!important}
 #app.immersion #stage{cursor:none}
+/* Only present before frame zero when the browser requires user activation. */
+.ignition{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:34px;background:radial-gradient(ellipse 29% 20% at 50% 46%,#081137 0%,#03040d 50%,#020206 100%);cursor:pointer;font-size:clamp(12px,1vw,17px);font-weight:400;letter-spacing:.22em;color:#d8dfef;outline:none;touch-action:manipulation}
+.ignition span{width:60px;height:52px;transform:skew(-30deg);background:linear-gradient(90deg,#40c7ff 31%,transparent 31% 34%,#174bfa 34% 65%,transparent 65% 68%,#f91632 68%);box-shadow:0 0 46px #2251ff59}
