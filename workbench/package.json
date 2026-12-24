@@ -1,0 +1,17 @@
+{
+  "name": "huayra-atelier",
+  "private": true,
+  "type": "module",
+  "version": "2.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node check.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.13.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

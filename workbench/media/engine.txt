@@ -1,0 +1,19 @@
+Huayra · 工作台音效说明
+
+发动机、怠速、加速、掠过与三次回火来自已剪辑的实车录音和拟音混合，另合成风声、雷达提示和机械声。播放时依据模式和模拟车速调整音调、音量与声像，并非车厂实测音频模型。取样与重混片段来源如下。
+
+实车声来源与署名
+
+标准版 Huayra 启动及怠速取自蔚蓝峯上传的《帕加尼 huayra冷启动》，约 12–14 秒及 15.6–21.24 秒。
+https://www.bilibili.com/video/BV1bT4y1i7Mo/
+
+行驶与掠过声另取自天龙拳上传的《最好的帕加尼Huayra - V12排气声音!听听这声浪》，使用约 60–62.5、67–68.5、138–139.6、175.5–177.1、209.5–211.8 秒的短片段。无法独立验证各段车辆的具体年款及原始录音者。
+https://www.bilibili.com/video/BV18r4y1b7mi/
+
+TvdL Films, Pagani Huayra BC Roadster Loud Accelerations while Test Driving! Titanium Exhaust, 2019. Excerpts edited, retimed, equalized and mixed for this interactive demo. CC BY 3.0.
+原视频 https://www.youtube.com/watch?v=FbglaI_pVV8
+录音副本 https://commons.wikimedia.org/wiki/File:Pagani_Huayra_-_engine_and_exhaust_sound_%28YouTube_FbglaI_pVV8%29.opus
+许可 https://creativecommons.org/licenses/by/3.0/
+该录音来自 BC Roadster，其排气配置与 2014 标准版有差异。录音副本页面标记外部来源许可待复核。
+
+本版供内部看样。公开发布或商用前请核实各项录音授权，保留原作署名、许可链接和改编说明。

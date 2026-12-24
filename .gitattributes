@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bin binary
+*.glb binary
+*.hdr binary
+*.png binary
+*.jpg binary
+*.wav binary
+Huayra-Lab01.html binary

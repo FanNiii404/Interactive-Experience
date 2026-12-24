@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090b"><title>HUAYRA · 互动工作台</title>
+<style>@@CSS@@</style><body>
+<main id="app">
+<canvas id="stage" aria-label="拖动旋转，滚轮缩放，左键长按空白处高速行驶，右键长按等高线"></canvas>
+<canvas id="marks"></canvas>
+<header>
+<button id="library" class="frost" title="选择、导入或导出车模" aria-label="模型库"><i data-icon="garage"></i>模型库</button>
+<div class="row"><button id="mute" class="round" title="静音" aria-label="静音"><i data-icon="volume"></i></button><button id="help" class="round" title="操作说明" aria-label="操作说明"><i data-icon="help"></i></button><button id="wide" class="round" title="全屏" aria-label="全屏"><i data-icon="wide"></i></button></div>
+</header>
+<div id="heading"><h1 id="name">PAGANI HUAYRA</h1><div id="sub">2014 / Coupé</div></div>
+<div id="story"><small>「 外观设计 」</small><h2>风塑车身，曲线延伸至车尾</h2><p>低伏的车头与水滴形座舱相接，腰线绕过后轮拱。<br>鸥翼车门沿车顶中脊向上展开。</p></div>
+<div id="detail"><div id="en"></div><h2 id="zh"></h2><div id="extra"></div></div>
+<nav id="rail"><button data-mode="hero" class="active">车型</button><button data-mode="dimensions">车身</button><button data-mode="aerodynamics">风阻</button><button data-mode="radar">雷达</button></nav>
+<div id="bottom">
+<div id="left"><button id="tools" class="frost" aria-expanded="false">车辆操作 <i data-icon="plus"></i></button><button class="round" id="bank" title="开合与行驶" aria-label="开合与行驶" aria-expanded="false"><i data-icon="all"></i><span>开合与行驶</span></button></div>
+<nav id="panel" class="frost" aria-label="车辆操作" hidden></nav>
+<div id="center"><div id="finish"></div><div id="palette" class="frost"></div></div>
+<div id="right"><button id="reset" class="round" title="复位" aria-label="复位"><i data-icon="reset"></i><span>复位</span></button><button id="replay" title="重播机位巡览" aria-label="重播机位巡览"><i><svg viewBox="0 0 24 24"><path d="M3 5v14M13 6l-8 6 8 6V6zm8 0-8 6 8 6V6z"/></svg></i><span>重播</span></button></div>
+</div>
+<div id="hints"><span><b>左键长按空白处</b> 高速行驶</span><span><b>右键长按</b> 等高线</span></div>
+<div id="speed"><strong id="km"></strong><small>km/h</small><span id="gear"></span><div id="tach"><i></i></div></div>
+<div id="choices" class="frost" hidden></div>
+<div id="tip" hidden></div><div id="hold" hidden></div>
+<div id="toast" role="status"></div>
+<div id="intro"><span>PAGANI HUAYRA</span><i></i></div>
+</main>
+<dialog id="drawer"><div class="caps"><span>MODEL LIBRARY</span><button class="close" aria-label="关闭">×</button></div>
+<h2>模型库</h2><p class="note">导入的车模保存在当前浏览器中。选中基础车后，可将当前车漆和贴图导出为静态 GLB。</p><div id="list"></div>
+<input hidden type="file" id="file" accept=".glb,.gltf,.obj,.fbx">
+<button id="add">＋　导入车模</button><p class="note">支持 GLB、内嵌资源的 glTF、OBJ、FBX。也可以把文件拖到展厅内。</p>
+<p id="libraryInfo" role="status"></p></dialog>
+<dialog id="guide"><div class="caps"><span>CONTROLS</span><button class="close" aria-label="关闭">×</button></div>
+<h2>操作指南</h2>
+<dl><dt>旋转与缩放</dt><dd>拖动车身环视，滚轮或双指缩放。</dd><dt>开合与点火</dt><dd>点车门、前后舱盖、大灯或排气口。「车辆操作」切换八个机位，点击旁边的开合图标可控制车门与舱盖。点击「车灯」或「排气」再次触发效果。L 切换车灯，F 点火。</dd><dt>左键长按</dt><dd>在车型页的空白处按住不动，进入高速环拍，松开返回。也可从「开合与行驶」进入。</dd><dt>右键长按</dt><dd>展开车身等高线并缓慢环绕，拖动可自行控制。触控板也可以按住 Control 再长按，或在「开合与行驶」选择「等高线」。</dd><dt>风阻</dt><dd>气流经过车身后自动进入透视状态，可在两种视图间切换。</dd><dt>雷达</dt><dd>在模拟高速公路上追踪周围车辆，切换跟车、俯视及侧后机位。分区弧线从浅灰逐级亮至银白，越近亮起的弧线越多。数字显示模拟车身净距。</dd><dt>调色</dt><dd>选择彩色圆盘，拖动色板或输入六位色值，确认后应用到车身。</dd><dt>巡览</dt><dd>点击重播依次浏览八个机位，操作屏幕即可中止。</dd><dt>模型库</dt><dd>支持导入、导出和删除。基础模型受保护。外部模型支持环视、缩放、车漆与尺寸预览。</dd></dl>
+<p class="note">尺寸来自三维模型。气流、车速及雷达为演示效果。按 Esc 返回或关闭。</p></dialog>
+<dialog id="confirm"><h2>删除车模？</h2><p id="which"></p><div class="row"><button id="cancel">取消</button><button id="erase">确认删除</button></div></dialog>
+<script>
+(()=>{const data=@@ASSETS@@;window.asset=p=>data[p];window.bytes=p=>{const s=atob(data[p].split(',')[1]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a.buffer}})()
+</script><script>@@APP@@</script><script type="text/plain" id="credits">@@CREDITS@@</script></body></html>
