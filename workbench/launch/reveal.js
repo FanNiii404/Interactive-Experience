@@ -1,6 +1,7 @@
 // Screen-space lighting is calculated from the live depth buffer. All distances
-// for the plinth and the scan front follow the selected model's local bounds.
+// for the floor lighting and scan front follow the selected model's local bounds.
 import {DataTexture, RedFormat, LinearFilter, Vector3, Matrix4} from 'three'
+import {backdrop} from '../coreapp/lighting/backdrop.js'
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js'
 
 // Sample the actual roof line along +Z, including cars without named parts.
@@ -47,6 +48,7 @@ const vert=`
 const frag=`
  varying vec2 vUv;
  uniform sampler2D tDiffuse,depthMap,profile;
+ ${backdrop}
  uniform vec3 eye,foot,span;
  uniform vec4 hub;
  uniform mat4 worldFromClip;
@@ -95,7 +97,8 @@ const frag=`
    c+=mix(red,vec3(1.,.65,.57),step(.965,r)*.83+.14*hot)*level*(core+glow);
   }
   float arch=y-contour-.009;
-  c+=red*(.46*exp(-abs(arch)*49.)+.85*gauss(arch*209.))*smoothstep(.01,.17,contour)*smoothstep(.0,.3,t-3.61-z);
+  float body=smoothstep(-.04,.06,z)*(1.-smoothstep(.95,1.04,z));
+  c+=red*(.46*exp(-abs(arch)*49.)+.85*gauss(arch*209.))*body*smoothstep(.0,.3,t-3.61-z);
   return c*amp*(1.-.815*sweep)*wide*(1.-smoothstep(.035,.861,z)*.874);
  }
  void main(){
@@ -112,94 +115,38 @@ const frag=`
   float live=smoothstep(3.1,3.42,t);
   float build=smoothstep(3.41,4.36,t);
   float sweep=mix(-.28,1.29,smoothstep(4.68,6.37,t));
-  float outStage=smoothstep(6.53,6.96,t);
+  float outStage=smoothstep(5.95,6.44,t);
 
   float lens=smoothstep(7.05,7.48,t)*(1.-smoothstep(7.95,8.86,t));
   float grain=hash(gl_FragCoord.xy)-.5;
   vec3 color=raw;
-  // Intersect the camera ray with the stage and back wall.
-  if(t<6.97){
+  // Illuminate the same seamless sweep used by the live studio.
+  if(t<6.44){
    vec3 ground=org-slope*(org.y/min(-.00001,slope.y));
-   float dist=max(abs(ground.x)/.835,abs(ground.z)/.612);
-   float fw=max(.0003,min(.05,fwidth(dist)));
-   float inside=(1.-smoothstep(1.-fw,1.+fw,dist))*step(slope.y,0.);
-   float rim=line(dist-1.,.004,fw);
-   float reach=smoothstep(.0,.35,t-3.04-.26*abs(ground.z));
    float front=.5-rel.z;
    float delta=sweep-front-.022*sin(rel.y*14.+.5)-.073*(rel.y-.32);
    float resolved=smoothstep(-.018,.086,delta);
-   float fill=smoothstep(-.23,.09,(t-4.06)*1.01-front);
+   float fill=smoothstep(-.21,.16,(t-3.97)*1.01-front);
    float burning=gauss(delta*18.);
    float source=smoothstep(3.23,3.8,t);
-   float screen=gauss(q.x*1.46)*gauss((q.y+.102)*2.77);
+   float settle=smoothstep(5.38,6.43,t);
+   float scan=build*(1.-settle);
    vec3 wall=org+slope*((-1.26-org.x)/min(-.00001,slope.x));
-   float height=wall.y;
-   float y=height-.12;
-   float glow=exp(-abs(y)*.66);
-   float vign=1.-.66*dot(q,q);
-   vec3 bg=vec3(.003,.0035,.005)+cool*(.004*screen+.012*source*glow+build*(.019+.34*glow+.091*screen)*vign);
-   bg+=vec3(1.,.86,.85)*.095*build*exp(-abs(height)*11.);
-   float trim=abs(abs(wall.z)-.71);
-   float fillet=exp(-abs(height-.58)*2.54);
-   bg+=cool*fillet*(.036*exp(-abs(trim)*23.)+.12*line(trim-.071,.001,.00092));
-   bg+=cool*build*gauss((abs(wall.z)-.69)*11.)*gauss(height-.39)*.068;
-   bg+=red*.029*glow*build*(1.-smoothstep(5.3,6.44,t));
-   bg-=vec3(.013)*build*line(height-1.44,.005,.004);
-   bg*=1.-.11*build*step(1.44,height);
-   bg+=cool*(.013*exp(-trim*19.)+.047*line(trim,.0011,.00085))*build;
-   bg*=1.-.085*step(.71,abs(wall.z))*build;
-   // A perspective lattice expands from the vanishing point behind the car.
-   // The moving frames use the same vanishing point as the overhead softbox.
-   float advance=smoothstep(3.53,4.96,t);
-   vec2 bay=vec2(q.x,q.y-.045);
-   float spread=max(abs(bay.x),abs(bay.y)*1.96);
-   float corner=abs(bay.y)-abs(bay.x)*.51;
-   float frameGlow=.0;
-   for(int i=0;i<4;i++){
-     float edge=.009+.36*advance*(1.+.091*float(i));
-     frameGlow+=line(spread-edge,.00082,.0011)*(.22-.039*float(i));
-   }
-   float tracer=1.-smoothstep(.1,.38,spread);
-   float ignition=gauss((t-3.64)*23.);
-   bg+=cool*(.023+.105*ignition)*line(bay.y,.00091,.0013)*tracer;
-   bg+=cool*ignition*.89*gauss(72.*spread);
-   bg+=cool*(frameGlow+.125*gauss(330.*corner)*tracer+.024*gauss(44.*corner)*tracer)
-       *smoothstep(3.54,3.71,t)*(1.-.57*smoothstep(4.3,5.43,t));
-   // The luminous panels unfold in perspective across the upper stage.
-   float unfold=smoothstep(3.58,4.4,t);
-   float roofY=.263-.025*smoothstep(4.68,6.4,t);
-   float halfPanel=.312*unfold*(1.+.114*smoothstep(4.12,6.5,t));
-   float u=abs(q.x)/max(.008,halfPanel+(q.y-roofY)*.716*unfold);
-   float area=smoothstep(roofY-.002,roofY,q.y)*(1.-smoothstep(.998,1.003,u));
-   float join=abs(fract((1.+u)*2.5)-.5);
-   float panel=mix(.54,.84,unfold)*(1.-line(join,.004,.007)*.46);
-   panel*=.93+.07*cos(floor(u*2.5+.5)*3.14);
-   bg=mix(bg,vec3(.97,.976,1.)*panel,area*smoothstep(.0,.13,unfold));
-   bg+=cool*unfold*gauss((q.y-roofY)*28.)*(1.-smoothstep(.8,1.17,u))*.045;
-   // Satin contact shadows, white lightbox and the plinth's illuminated lips.
-   float revealGround=smoothstep(-.34,.08,sweep-(.5-ground.z));
-   float shadow=exp(-pow(length(ground.xz*vec2(1.58,1.96)),3.3)*2.);
-   vec3 platter=mix(vec3(.083),vec3(.379,.41,.47),build)*(1.-shadow*.97*revealGround);
-   platter+=cool*vec3(.038*build)*exp(-abs(dist-.993)*84.);
-   platter+=raw*(.33+.88*build)*revealGround;
-   platter*=1.-.19*build*pow(sat(dist),3.);
-   platter+=cool*.083*gauss((dist-.958)*273.);
-   platter+=red*gauss((dist-.986)*398.)*.38;
-   platter+=red*.27*exp(-abs(ground.z-.5+sweep)*14.)*gauss((ground.x-.32)*1.8);
-   float edge=ground.x-.835;
-   float lip=step(0.,edge)*step(edge,.206)*step(abs(ground.z),.62);
-   float dark=smoothstep(.81,1.04,ground.x)*step(slope.y,0.);
-   vec3 apron=org+slope*((.835-org.x)/min(-.00001,slope.x));
-   float skirt=step(apron.y,0.)*step(-.136,apron.y)*step(abs(apron.z),.613);
-   bg=mix(bg,vec3(.006,.006,.009)+raw*.107*revealGround,dark);
-   bg=mix(bg,vec3(.009,.011,.012)+cool*.042*gauss(edge*21.),lip);
-   bg=mix(bg,platter,inside);
-   bg+=rim*mix(cool,red,.41*gauss(delta*15.))*(.52+.62*build)*reach;
-   bg+=cool*gauss((dist-1.)*47.)*.081*reach;
-   bg+=cool*(.009*exp(-abs(edge)*3.)+.057*line(edge-.138,.0056,fw))*(1.-inside)*step(abs(ground.z),.611)*step(0.,edge)*source;
-   float upright=line(abs(apron.z)-.61,.002,.0013)*.38;
-   float strip=.092*line(apron.y+.13,.003,.003)+upright;
-   bg=mix(bg,vec3(.006,.006,.009)+cool*(strip+.031*exp(min(0.,apron.y)*33.)),skirt);
+   float wash=gauss((wall.y-.48)*.87)*gauss(wall.z*1.24);
+   vec3 bg=backdrop(dir)*(.22+.78*source)+cool*.12*wash*scan;
+
+   // Feather the pool of light into the studio floor. As the scan moves,
+   // hand each patch back to its real contact shadow and rough reflection.
+   float floorMask=step(slope.y,0.)*(1.-smoothstep(1.15,3.6,length(ground.xz*vec2(.85,1.4))));
+   float pool=gauss(ground.x*.93)*gauss(ground.z*1.48);
+   float travel=.5-ground.z;
+   float revealed=smoothstep(-.21,.14,sweep-travel);
+   vec3 floorLight=bg+cool*(.024*source+.13*build)*pool;
+   float spill=gauss((travel-sweep)*6.)*gauss((ground.x-.28)*1.65);
+   floorLight=mix(floorLight,raw,max(revealed,settle));
+   floorLight+=red*.23*spill*scan;
+   bg=mix(bg,floorLight,floorMask);
+
    // A travelling line study is reconstructed from the real body, wheels and glass.
    vec2 s=pixel*1.4;
    float depthX=texture2D(depthMap,uv+vec2(s.x,0.)).x;
@@ -212,7 +159,7 @@ const frag=`
    float wire=fill*(.88*ridge+.57*detail+foil);
    vec3 ghost=mix(bg,cool*(.15+.26*lum),.32*fill)+vec3(1.,.94,.91)*wire*1.8;
    ghost+=red*.17*fill*ridge;
-   vec3 lacquer=raw*(1.27+burning*.6)+red*(.31*exp(-abs(delta)*8.)+.013*max(.0,rel.y));
+   vec3 lacquer=raw*(1.+.14*scan+burning*.5)+red*.22*exp(-abs(delta)*8.);
    vec3 model=mix(ghost,lacquer,resolved)+burning*(red*.79+vec3(1.,.88,.8)*wire);
    vec3 slice=org+slope*((.325-org.x)/min(-.00001,slope.x));
    // Transparent panes intentionally do not write depth. Catch their real
@@ -223,16 +170,16 @@ const frag=`
                *smoothstep(.001,.037,abs(lum-.015));
    vec3 stage=mix(mix(bg,raw+.06*bg,.82*glass),model,inBox);
    vec2 field=vec2(.5-slice.z,slice.y);
-   float amplitude=smoothstep(3.45,3.93,t)*(1.-smoothstep(6.16,6.68,t));
+   float amplitude=smoothstep(3.45,3.93,t)*(1.-outStage);
    float wide=1.-smoothstep(.565,.713,abs(slice.z));
-   vec3 beams=stream(field,amplitude*2.31,smoothstep(-.12,.06,sweep-field.x),wide);
+   vec3 beams=stream(field,amplitude*1.82,smoothstep(-.12,.06,sweep-field.x),wide);
    beams+=red*amplitude*.14*gauss((field.x+.042)*6.5)*gauss((field.y-.31)*3.65);
    float drop=1.-exp(-max(beams.r-beams.g,0.)*2.6);
    stage=stage*(1.-drop*vec3(.24,.95,.93))+beams;
    stage+=red*amplitude*gauss((field.y-.28)*2.2)*gauss((field.x-.035)*8.)*.14;
-   stage+=red*gauss(4.*(field.y-.4))*amplitude*.042;
+   stage+=red*gauss(4.*(field.y-.4))*amplitude*.028*wide;
 
-   stage*=live*(.99+grain*.026);
+   stage*=live*(1.+grain*.016);
    color=mix(stage,raw,outStage);
   }
   // Isolate the actual hub in the moving lens. A model without named
@@ -300,7 +247,7 @@ const frag=`
   }
   float film=1.-smoothstep(8.26,10.19,t);
   color*=1.-film*.54*dot(q,q);
-  color+=vec3(grain*.004*film);
+  color+=vec3(grain*.0018*film);
   float border=min(.052,.097*aspect)*film;
   color*=smoothstep(border,border+pixel.y*1.2,min(uv.y,1.-uv.y));
   gl_FragColor=vec4(max(vec3(0.),color),1.);

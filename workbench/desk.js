@@ -76,7 +76,7 @@ ctx.post=createPost(ctx)
 const {renderer,camera,post,scene}=ctx,host=createPlatform(ctx,()=>{}),manager=createVehicleManager(host)
 host.connect(manager)
 const api=window.pagani=host.api,marks=overlay($('marks'),api)
-let st,rig,base,other=null,fx,contours,parts,spin,power,road,studio,ceiling
+let st,rig,base,other=null,fx,contours,parts,spin,power,road,studio
 let time=0,elapsed=0,prev=0,distance=0,lights=false,level=0,flame=0,start=Infinity,nextFire=Infinity,blast=-99,paint=2,basePaint=2,wind='auto',xr=0,mode='hero',shot='side',traffic=new Set(),near=new Set(),speed=0,live=false
 let streaks,orbitStart=0
 let press=null,hover='',hoverPos=null,hoverTime=0,manualOrbit=false
@@ -86,13 +86,6 @@ const ray=new Raycaster(),ndc=new Vector2(),p=new Vector3()
 function size(){
  const ratio=Math.min(Math.max(1.25,devicePixelRatio),1.8,Math.sqrt(3686400/(innerWidth*innerHeight)))
  const w=Math.round(innerWidth*ratio),h=Math.round(innerHeight*ratio)
- // Keep the fixture at one height for each display shape, independent of orbit.
- const lamp=scene.getObjectByName('Studio • overhead silk')
- if(lamp){
-  const aspect=innerWidth/innerHeight
-  lamp.position.y=2.424+Math.max(0,1.69-aspect)*1.10
-  lamp.scale.z=aspect<.86?.745:.89
- }
  renderer.setSize(w,h,false);rig.resize(w,h);post.resize(w,h);st.resize(w,h);marks.resize(w,h)
 }
 function fly(pose,d=.8){shot=pose;api.setCameraPreset(pose,d)}
@@ -465,24 +458,6 @@ function tick(now){
  host.update(dt)
  if(mode==='run'&&shot==='cruise'&&!manualOrbit&&elapsed>=orbitStart)rig.sweep(elapsed-orbitStart)
  streaks.update(dt,mode==='run',speed)
- if(driving||launch.hideFixture)ceiling.visible=false
- if(mode==='run'&&elapsed<.342&&ceiling.position.y>camera.position.y+.08)ceiling.visible=true
- if(ceiling.visible){
-  camera.updateMatrixWorld()
-  const cy=ceiling.position.y
-  let bottom=0
-  for(const x of [-1.32,1.32])for(const z of [-2.30,2.30]){
-   p.set(x,cy-.02,z).project(camera);bottom=Math.max(bottom,(1-p.y)*.5)
-  }
-  const caption=mode==='dimensions'?$('story'):!$('heading').hidden?$('heading'):null
-  if(caption){
-   const edge=caption.offsetTop-caption.offsetHeight*.5
-   if(bottom*innerHeight>edge-8){
-    const top=caption.offsetTop+caption.offsetHeight*.5
-    if(innerWidth/innerHeight>.8||bottom*innerHeight<top+50||mode!=='hero')ceiling.visible=false
-   }
-  }
- }
  if(!other){
   if(parts.update(dt))st.invalidate()
   if(time>=start){blast=time;start=Infinity;audio.play('pop',driving?.75:.99)}
@@ -508,7 +483,7 @@ manager.start(async car=>{
   parts=createParts(api);spin=setupWheels(car)
   car.root.traverse(o=>{if(o.isMesh)o.layers.enable(1)})
   fx=createExhibitFX(api);power=createPower(api);road=createMotorway(api);contours=createContours(api)
-  studio=['Studio • black cyclorama','Studio • satin floor'].map(s=>scene.getObjectByName(s));ceiling=scene.getObjectByName('Studio • overhead silk')
+  studio=['Studio • black cyclorama','Studio • satin floor'].map(s=>scene.getObjectByName(s))
   // Keep the light count constant so the paint and glass reuse their compiled shaders.
   const sun=[]
   road.group.traverse(o=>{if(o.isDirectionalLight)sun.push(o)})

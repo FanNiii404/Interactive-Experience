@@ -53,7 +53,7 @@ function contactMask(data,frame,wheels) {
   return data
 }
 
-export async function createFloor({scene,camera,renderer}, car, strength, halo) {
+export async function createFloor({scene,camera,renderer}, car, strength) {
 
   const baked = new Uint8Array(window.bytes('models/pagani/contact.bin'))
   if (baked.length !== 256*384) throw new Error('Invalid vehicle shadow')
@@ -65,7 +65,7 @@ export async function createFloor({scene,camera,renderer}, car, strength, halo) 
   })
   const material = new ShaderMaterial({
     uniforms:{
-      shadowMapFloor:{value:occlusion}, mirrorImage:{value:target.texture}, strength, halo,
+      shadowMapFloor:{value:occlusion}, mirrorImage:{value:target.texture}, strength,
       groundFrame:{value:new Vector4(0,0,1,1)},
       floorBrightness:{value:1}, reflectivity:{value:1}, sizeBias:{value:0}, satin:{value:1.6}
     },
@@ -83,7 +83,7 @@ export async function createFloor({scene,camera,renderer}, car, strength, halo) 
       varying vec4 projected;
       uniform sampler2D shadowMapFloor, mirrorImage;
       uniform vec4 groundFrame;
-      uniform float strength, reflectivity, floorBrightness, sizeBias, halo, satin;
+      uniform float strength, reflectivity, floorBrightness, sizeBias, satin;
       ${backdrop}
       float hash(vec2 uv){
         vec3 v=fract(vec3(uv.xyx)*vec3(.1031,.1030,.0973));
@@ -115,7 +115,7 @@ export async function createFloor({scene,camera,renderer}, car, strength, halo) 
         refl+=.18*textureLod(mirrorImage,uv+warp+d,blur-.7).rgb;
         refl+=.18*textureLod(mirrorImage,uv+warp-d,blur-.7).rgb;
         float fresnel=.18+.82*pow(1.-clamp(view.y,0.,1.),3.);
-        float visibility=exp(-edge*.359)*(.40+.6*smoothstep(.5,2.,height));
+        float visibility=exp(-edge*.54)*(.40+.6*smoothstep(.5,2.,height));
         float offset=(height-1.44)*1.55;
         float pool=exp(-offset*offset)*broad;
         float diffuse=.005+.030*broad+.020*direct+.039*pool;
@@ -124,8 +124,10 @@ export async function createFloor({scene,camera,renderer}, car, strength, halo) 
         float ambient=1.-.988*shadow;
         vec3 result=vec3(diffuse*floorBrightness*(1.+grain*.052))*ambient;
         result+=refl*visibility*fresnel*reflectivity*(1.-shadow*.94);
-        float fog=smoothstep(4.5,11.,length(p));
-        vec3 ambientFog=backdrop(projected.xy/projected.w,halo);
+        // Let the rear floor curve into the sweep before it reaches the horizon.
+        float rear=smoothstep(.6,5.2,-height)*(1.-shadow);
+        float fog=max(smoothstep(4.5,11.,length(p)),.86*rear);
+        vec3 ambientFog=backdrop(-view);
         gl_FragColor=vec4(mix(result,ambientFog,fog)*strength,1.);
       }
     `

@@ -85,11 +85,6 @@ export function createStreaks(scene) {
  scene.add(mesh)
  const key=scene.getObjectByName('Studio • key')
  const keyWhite=key.color.clone()
- const fixture=scene.getObjectByName('Studio • overhead silk')
- const tonesAtRest=new Map()
- fixture.traverse(node=>{
-  if(node.isMesh&&!tonesAtRest.has(node.material))tonesAtRest.set(node.material,node.material.color.clone())
- })
  let f=0
  return {
   update(dt,on,speed){
@@ -99,14 +94,6 @@ export function createStreaks(scene) {
    mesh.visible=f>0
    uniforms.amount.value=k
    uniforms.travel.value+=dt*(on?speed:44*k)
-   // Turn the overhead panel down before its silhouette disappears. Its two
-   // luminous materials are reset by the studio as the environment changes.
-   const visibility=1-Math.min(1,f*1.97)
-   for(const [material,color] of tonesAtRest){
-     if(color.r<.99)material.color.copy(color)
-     material.color.multiplyScalar(visibility*visibility)
-   }
-   if(visibility===0)fixture.visible=false
    const s=Math.sin(uniforms.travel.value*.184)
    key.color.copy(keyWhite).multiplyScalar(1+k*(.49+.31*s))
    key.color.r*=1-.24*k

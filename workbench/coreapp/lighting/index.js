@@ -1,5 +1,5 @@
 import {
-  Mesh, PlaneGeometry, PMREMGenerator, RectAreaLight, ShaderMaterial, UniformsLib
+  Mesh, PlaneGeometry, PMREMGenerator, ShaderMaterial, UniformsLib
 } from 'three'
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js'
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js'
@@ -9,15 +9,16 @@ import { createFloor } from './floor.js'
 
 const lighting = Object.freeze({ studio:1, speed:.125, flow:.265, radar:.29, blackout:.052, moon:.34, outline:.56, night:.09 })
 const looks = {
-  A: {env:1.0, key:.64, ground:1.15, mirror:1.22, exposure:.92, rotation:0},
+  A: {env:.92, key:.86, ground:.96, mirror:.81, exposure:.92, rotation:0,
+    softbox:[.36,.46,.16,.62],blur:1.48},
   B: {env:.79, key:1.29, ground:.9, mirror:1.12, exposure:.90, rotation:.24},
   C: {env:1.19, key:.36, ground:1.18, mirror:.92, exposure:.91, rotation:-.16},
   reference: {env:.82,key:.87,ground:1.14,mirror:1.55,exposure:.91,rotation:-.09,
-    panel:3.2,softbox:[.44,.44,.26,.67],blur:1.06},
+    softbox:[.44,.44,.26,.67],blur:1.06},
   studio: {env:.71,key:1.24,ground:.78,mirror:.94,exposure:.94,rotation:.31,
-    panel:1.54,softbox:[1.33,.68,.83,1.58],blur:1.20},
+    softbox:[1.33,.68,.83,1.58],blur:1.20},
   balanced: {env:.86,key:.95,ground:1.02,mirror:1.26,exposure:.915,rotation:.085,
-    panel:2.23,softbox:[.89,.58,.46,1.07],blur:1.12},
+    softbox:[.89,.58,.46,1.07],blur:1.12},
 }
 
 async function lightProbe(renderer) {
@@ -28,9 +29,9 @@ async function lightProbe(renderer) {
 }
 
 export async function createStudio(context, car) {
-  const {scene,renderer,camera}=context
-  const strength={value:1}, halo={value:1}
-  const [hdr,ground]=await Promise.allSettled([lightProbe(renderer),createFloor(context,car,strength,halo)])
+  const {scene,renderer}=context
+  const strength={value:1}
+  const [hdr,ground]=await Promise.allSettled([lightProbe(renderer),createFloor(context,car,strength)])
   if (hdr.status==='rejected' || ground.status==='rejected') {
     hdr.value?.dispose()
     ground.value?.dispose()
@@ -39,59 +40,32 @@ export async function createStudio(context, car) {
   const probe=hdr.value, floor=ground.value
   scene.environment=probe.texture
   RectAreaLightUniformsLib.init()
-  const key=new RectAreaLight(0xfffefe,1,3.2,5.2)
-  key.rotation.x=-Math.PI/2
-  key.layers.enable(1)
-  key.name='Studio • key'
-  const boxes=[
-    ['left',3.36,1.68,-.3,5.4,.36,0xe3f0ff],
-    ['right',-3.2,1.48,.25,5.2,.46,0xfffaf6],
-    ['fill',0,1.53,4.16,3.14,1.06,0xfff7ec],
-    ['rim',0,2.25,-3.84,3.55,.49,0xdcecff]
-  ]
-  const softboxes=boxes.map(([label,,,,w,h,color])=>{
-    const light=new RectAreaLight(color,0,w,h)
-    light.name='Studio • '+label
-    light.layers.enable(1)
-    scene.add(light)
-    return light
-  })
-  // Scale the physical emitters about the vehicle contact plane.
-  function coverVehicle() {
-    const {x,y,z,sx,sy,sz}=floor.frame
-    key.position.set(x,y+2.415*sy,z)
-    key.width=3.2*sx
-    key.height=5.2*sz
-    softboxes.forEach((light,i)=>{
-      const [label,dx,dy,dz,width,height]=boxes[i]
-      light.position.set(x+dx*sx,y+dy*sy,z+dz*sz)
-      light.width=width*(label==='left'||label==='right'?sz:sx)
-      light.height=height*sy
-      light.lookAt(x,y+.56*sy,z)
-    })
-  }
-  coverVehicle()
-  const {panel,place}=createSilk()
+  const {key,softboxes,coverVehicle}=createSilk(scene)
+  coverVehicle(floor.frame)
   const cyclorama=new Mesh(new PlaneGeometry(2,2),new ShaderMaterial({
     depthWrite:false, depthTest:false,
-    uniforms:{strength,halo},
+    uniforms:{strength},
     vertexShader:`
-      varying vec2 pos;
-      void main(){pos=position.xy;gl_Position=vec4(position.xy,1.,1.);}
+      varying vec3 ray;
+      void main(){
+        vec2 lens=vec2(projectionMatrix[0][0],projectionMatrix[1][1]);
+        ray=vec3(position.xy/lens,-1.)*mat3(viewMatrix);
+        gl_Position=vec4(position.xy,1.,1.);
+      }
     `,
     fragmentShader:`
-      uniform float strength, halo;
-      varying vec2 pos;
+      uniform float strength;
+      varying vec3 ray;
       ${backdrop}
       void main(){
-        gl_FragColor=vec4(backdrop(pos,halo)*strength,1.);
+        gl_FragColor=vec4(backdrop(normalize(ray))*strength,1.);
       }
     `
   }))
   cyclorama.frustumCulled=false
   cyclorama.renderOrder=-10000
   cyclorama.name='Studio • black cyclorama'
-  scene.add(cyclorama,key,panel)
+  scene.add(cyclorama)
   let config=looks.A, target=1
   function illuminate() {
     const x=strength.value
@@ -115,10 +89,9 @@ export async function createStudio(context, car) {
     setLook,resize:floor.resize,reflect:floor.reflect,invalidate:floor.invalidate,
     setVehicle(next) {
       floor.setVehicle(next)
-      coverVehicle()
+      coverVehicle(floor.frame)
     },
     setChapter(chapter) {
-      // The 48 s contour shot still has the full ceiling light.
       target=chapter==='radar'?lighting.radar:lighting.studio
     },
     setLightingPreset(name) {
@@ -131,20 +104,17 @@ export async function createStudio(context, car) {
         if (Math.abs(strength.value-target)<.001) strength.value=target
         illuminate()
       }
-      halo.value=place(camera,strength.value,config.panel)
     },
     dispose() {
-      scene.remove(key,panel,cyclorama)
+      scene.remove(key,cyclorama)
       scene.environment=null
       for(const light of softboxes){light.removeFromParent();light.dispose()}
       key.dispose()
       for (const name of ['LTC_FLOAT_1','LTC_FLOAT_2','LTC_HALF_1','LTC_HALF_2']) {
         UniformsLib[name]?.dispose()
       }
-      for (const m of [panel,cyclorama]) {
-        m.geometry.dispose()
-        m.material.dispose()
-      }
+      cyclorama.geometry.dispose()
+      cyclorama.material.dispose()
       probe.dispose()
       floor.dispose()
     }

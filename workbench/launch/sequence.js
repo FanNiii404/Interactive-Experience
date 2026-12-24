@@ -119,5 +119,5 @@ export function createLaunch({api,camera,post,audio,app,cover}){
    scene.move(phase);scene.fx.update(phase)
   }catch(e){console.warn('InEx',e);end()}
  }
- return {play,update,get hideFixture(){return active&&stageTime(time)<8.78}}
+ return {play,update}
 }
