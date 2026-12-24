@@ -1,3 +1,4 @@
+import {createLaunch} from './launch/sequence.js'
 import {createPalette} from './palette.js'
 import {Raycaster,Vector2,Vector3} from 'three'
 import {createVehicleManager} from './coreapp/vehicle/manager.js'
@@ -80,6 +81,7 @@ let time=0,elapsed=0,prev=0,distance=0,lights=false,level=0,flame=0,start=Infini
 let streaks,orbitStart=0
 let press=null,hover='',hoverPos=null,hoverTime=0,manualOrbit=false
 const carName=$('name'),intro=$('intro'),panel=$('panel'),choices=$('choices')
+const launch=createLaunch({api,camera,post,app:$('app'),cover:intro})
 const ray=new Raycaster(),ndc=new Vector2(),p=new Vector3()
 function size(){
  const ratio=Math.min(Math.max(1.25,devicePixelRatio),1.8,Math.sqrt(3686400/(innerWidth*innerHeight)))
@@ -286,6 +288,7 @@ function switchCar(car,name){
  custom=null;picker.sync(null);paint=-1;$('finish').textContent='原车涂装'
  if(!other){if(baseCustom)applyHex(baseCustom,true);else tint(basePaint,true);api.getVehicleMaterials().paint[0].metalness=.338}
  select('hero',true)
+ launch.play()
 }
 function pick(x,y){
  if(other||mode!=='hero')return ''
@@ -458,10 +461,11 @@ function tick(now){
   if(iso)rig.nudge(-36*dt*ease((elapsed-1.05)/1.1),0)
   if(air&&xr>.99)rig.nudge(28*dt*ease((elapsed-3.15)/1.72),0)
  }
+ launch.update(now)
  host.update(dt)
  if(mode==='run'&&shot==='cruise'&&!manualOrbit&&elapsed>=orbitStart)rig.sweep(elapsed-orbitStart)
  streaks.update(dt,mode==='run',speed)
- if(driving)ceiling.visible=false
+ if(driving||launch.hideFixture)ceiling.visible=false
  if(mode==='run'&&elapsed<.342&&ceiling.position.y>camera.position.y+.08)ceiling.visible=true
  if(ceiling.visible){
   camera.updateMatrixWorld()
@@ -518,8 +522,7 @@ manager.start(async car=>{
   road.group.visible=true;road.update(0,32,true);power.update(0,1,.7,32)
   contours.update(0,.5,.5);fx.update('aerodynamics',0,.5)
   st.reflect();post.render(0)
-  select('hero',true);power.update(0,0,0,0);live=true;tick(performance.now());prev=0
+  select('hero',true);power.update(0,0,0,0);live=true;launch.play();tick(performance.now());prev=0
   window.atelierState=()=>({mode,shot,elapsed,level,flame,speed,travel:distance,wheel:spin.axles[0].rotation.x,wind,xr,targets:road.targets.map(t=>({...t})),sound:audio.state,open:panels.filter(k=>parts.isOpen(k)),paint,custom,bank,tour:!!tour,hover,other:!!other,frames:renderer.info.render.frame})
-  intro.style.opacity='0';setTimeout(()=>intro.hidden=true,570)
  }
 }).catch(error=>{console.error(error);intro.textContent='工作台加载失败 · '+error.message})

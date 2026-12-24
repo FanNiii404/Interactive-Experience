@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090b"><title>HUAYRA · 互动工作台</title>
 <style>@@CSS@@</style><body>
-<main id="app">
+<main id="app" class="launching" inert>
 <canvas id="stage" aria-label="拖动旋转，滚轮缩放，左键长按空白处高速行驶，右键长按等高线"></canvas>
 <canvas id="marks"></canvas>
 <header>
@@ -22,7 +22,7 @@
 <div id="choices" class="frost" hidden></div>
 <div id="tip" hidden></div><div id="hold" hidden></div>
 <div id="toast" role="status"></div>
-<div id="intro"><span>PAGANI HUAYRA</span><i></i></div>
+<div id="intro"></div>
 </main>
 <dialog id="drawer"><div class="caps"><span>MODEL LIBRARY</span><button class="close" aria-label="关闭">×</button></div>
 <h2>模型库</h2><p class="note">导入的车模保存在当前浏览器中。选中基础车后，可将当前车漆和贴图导出为静态 GLB。</p><div id="list"></div>

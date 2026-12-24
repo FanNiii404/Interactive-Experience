@@ -60,7 +60,15 @@ h1{font-size:clamp(19px,2.03vw,42px);font-weight:500;letter-spacing:.218em;text-
 #toast{bottom:23%;opacity:0;transition:opacity .25s;padding:9px 18px;border:1px solid #fff2;border-radius:22px;background:#111419e6;font-size:13px}
 #toast.on{opacity:1}
 #intro{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#18191b,#060608 65%);z-index:12;flex-direction:column;gap:24px;transition:opacity .55s}
-#intro span{letter-spacing:.32em}#intro i{width:170px;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:load 1.6s infinite}
+#app.launching{cursor:none}
+#app.launching ~ dialog[open],#app.launching ~ dialog::backdrop{display:none!important}
+#app.launching > :not(#stage,#intro),#app.launching > :not(#stage,#intro) *{visibility:hidden!important;pointer-events:none!important}
+#app.launching #stage{cursor:none;pointer-events:none}
+#app.launching #intro{background:#040407;transition:none}
+#app.launching #intro:has(canvas){background:transparent}
+#app.launching > #heading{animation:none}
+#app.entering > :is(header,#rail,#hints,#bottom){animation:inex-ui .68s cubic-bezier(.21,.6,.26,1) both}
+@keyframes inex-ui{from{opacity:0}}
 dialog{border-radius:24px;max-width:94vw;max-height:86dvh;width:490px;padding:22px 26px 26px;margin:auto;color:#f4f5f5;background-color:#151617ef;box-shadow:0 30px 110px #0008}
 dialog[open]{animation:fade .2s}dialog::backdrop{background:#0102049c;backdrop-filter:blur(6px)}
 .caps{display:flex;align-items:center;justify-content:space-between}

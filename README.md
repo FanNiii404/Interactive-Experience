@@ -1,8 +1,10 @@
 # Pagani Huayra · LAB 01
 
+**InEx 启动版**　解压后直接打开本目录的 `Huayra-Lab01.html`。首次进入或在模型库成功换车时，先播放 10.8 秒实时动画，之后显示操作界面。无轮轴标记的车模会按车身比例取景。
+
 2014 Huayra Coupé 的离线 3D 互动展厅。打开鸥翼门，切入驾驶舱，试一款车漆，或在展厅里长按空白处进入高速环拍。
 
-[下载即用版 HTML](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/download/lab01-v1.0.0/Huayra-Lab01.html) · [下载源码和网页 ZIP](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/download/lab01-v1.0.0/Huayra-Lab01-Source.zip) · [下载 1440p 无配乐宣传片](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/download/lab01-v1.0.0/Huayra-Lab01-SFX-1440p.mp4)
+旧版下载（无 InEx 动画） · [即用版 HTML](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/download/lab01-v1.0.0/Huayra-Lab01.html) · [下载源码和网页 ZIP](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/download/lab01-v1.0.0/Huayra-Lab01-Source.zip) · [下载 1440p 无配乐宣传片](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/download/lab01-v1.0.0/Huayra-Lab01-SFX-1440p.mp4)
 
 ![珍珠白 Huayra 停在展厅内](docs/showroom.jpg)
 
