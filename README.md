@@ -4,7 +4,21 @@
 
 2014 Huayra Coupé 的离线 3D 互动展厅。打开鸥翼门，切入驾驶舱，试一款车漆，或在展厅里长按空白处进入高速环拍。
 
-旧版下载（无 InEx 动画） · [即用版 HTML](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/download/lab01-v1.0.0/Huayra-Lab01.html) · [下载源码和网页 ZIP](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/download/lab01-v1.0.0/Huayra-Lab01-Source.zip) · [下载 1440p 无配乐宣传片](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/download/lab01-v1.0.0/Huayra-Lab01-SFX-1440p.mp4)
+## 协作与下载
+
+[InEx 交互包、源码和视频](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/tag/lab01-v2.0.0) · [Agent 开发交接](AGENTS.md)
+
+要接着开发，请用有仓库权限的 GitHub 账号克隆前端分支。默认分支可能只显示仓库简介。
+
+```sh
+git clone --branch feature/frontend https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience.git
+cd Pagani-Huayra-Interactive-Experience
+git switch -c feat/my-change
+```
+
+可把这句话直接交给开发 Agent：
+
+> 先读根目录 AGENTS.md 和两份 README，确认基于 origin/feature/frontend，检查工作区，再用 Node 24 复现构建和测试。按本次需求改 workbench 源码，重新生成根目录 HTML，在浏览器离线验收并汇报。保留其他成员改动。
 
 ![珍珠白 Huayra 停在展厅内](docs/showroom.jpg)
 
@@ -28,7 +42,9 @@
 
 ## 视频和源码
 
-[完整宣传片与下载列表](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/tag/lab01-v1.0.0) · 75.20 秒 · 2560 × 1440 · 25 fps · 立体声。影片保留引擎、制动与操作音效，工作台从第 23.68 秒开始。视频单独下载，源码包不含 MP4。
+新版竖屏实机演示为 90 秒。Release 中 Demo-CN 含中文配音和音乐，Demo-SFX 含配音与操作声，Demo-Captions 为音乐字幕版。
+
+[旧版宣传片与下载列表](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/tag/lab01-v1.0.0) · 75.20 秒 · 2560 × 1440 · 25 fps · 立体声。影片保留引擎、制动与操作音效，工作台从第 23.68 秒开始。视频单独下载，源码包不含 MP4。
 
 工作台的可编辑源码和资源在 [workbench](workbench/) 内。只有修改后重新打包时才需要 Node.js 24 和 npm。在解压后的根目录运行以下命令。
 
