@@ -119,5 +119,5 @@ export function createLaunch({api,camera,post,audio,app,cover}){
    scene.move(phase);scene.fx.update(phase)
   }catch(e){console.warn('InEx',e);end()}
  }
- return {play,update}
+ return {play,update,get smoothLines(){return active && time>=5.81 && time<9.1}}
 }

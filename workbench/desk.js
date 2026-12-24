@@ -1,3 +1,4 @@
+import {setupHud} from './hud.js'
 import {createLaunch} from './launch/sequence.js'
 import {createPalette} from './palette.js'
 import {Raycaster,Vector2,Vector3} from 'three'
@@ -434,8 +435,10 @@ function motorway(dt){
  }else if(time>=nextFire){start=time;nextFire=time+360/70}
  return rpm
 }
+let updateHud
 function tick(now){
  const dt=prev?Math.max(0,Math.min(.1,(now-prev)/1000)):.016;prev=now;time+=dt;elapsed+=dt
+ updateHud(dt)
  if(press&&press.timer&&!press.drag&&!press.holding){
   const amount=clamp((now-press.down-135)/325)
   $('hold').hidden=amount===0;$('hold').style.background='conic-gradient(#fff '+(amount*360)+'deg,#ffffff33 0deg)'
@@ -472,7 +475,7 @@ function tick(now){
  audio.update(time,speed,air,iso?1:0,radar,rpm)
  if(driving&&renderer.info.render.frame%3===0)st.invalidate()
  st.reflect()
- post.render(dt);marks.draw(mode,ease((elapsed-.34)/.69),other,road.targets)
+ post.render(dt,launch.smoothLines);marks.draw(mode,ease((elapsed-.34)/.69),other,road.targets)
  requestAnimationFrame(tick)
 }
 manager.start(async car=>{
@@ -490,7 +493,7 @@ manager.start(async car=>{
   for(const light of sun)scene.add(light)
   road.dark=()=>{for(const light of sun)light.intensity=0}
   streaks=createStreaks(scene)
-  actionButtons();setupColor();bind();setupLibrary({switchCar,toast,api,getWrap:()=>paint>=7?colors[paint][0]:null})
+  actionButtons();setupColor();bind();updateHud=setupHud($('app'),$('palette'),$('toggleHud'),$('finish'));setupLibrary({switchCar,toast,api,getWrap:()=>paint>=7?colors[paint][0]:null})
   api.getVehicleMaterials().paint[0].metalness=.338
   tint(2,true);select('hero',true)
   // Prewarm the roadway, transparent shells, and jets behind the loading cover.

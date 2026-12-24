@@ -1,18 +1,38 @@
+<div align="center">
+
 # Pagani Huayra · LAB 01
 
-**一个可以离线打开的 3D 汽车交互展厅。** 以 2014 Pagani Huayra Coupé 为展示对象，观众可以绕车查看外观，打开鸥翼门，从驾驶座观察仪表和内饰，再切换车漆或进入高速环拍。模型、贴图、环境光和音效打包在一个 HTML 文件里，适合现场演示、车型讲解和外观方案评审。
+### 从展厅走进驾驶舱
 
-[下载离线体验包](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/download/lab01-v2.1.0/InEx-Offline.zip) · [下载开发包](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/download/lab01-v2.1.0/InEx-DevKit.zip) · [查看 v2.1.0 发布说明](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/tag/lab01-v2.1.0)
+**2014 Pagani Huayra Coupé 离线 3D 交互展厅**
+
+绕车观察漆面反光，打开鸥翼门坐进驾驶座，或切换到高速环拍视角。
+
+<p>
+  <a href="https://github.com/FanNiii404/Interactive-Experience/releases/tag/lab01-v2.1.0"><img src="https://img.shields.io/badge/LAB_01-v2.1.0-B52B35?style=for-the-badge" alt="LAB 01 v2.1.0" /></a>
+  <img src="https://img.shields.io/badge/Renderer-Three.js-252932?style=for-the-badge" alt="Three.js 渲染" />
+  <img src="https://img.shields.io/badge/Desktop-WebGL_2-246B72?style=for-the-badge" alt="桌面浏览器需支持 WebGL 2" />
+</p>
+
+[快速开始](#-快速开始) · [交互指南](#-交互指南) · [光影与开场](#-光影与开场) · [技术实现](#-技术实现) · [开发与验证](#-开发与验证) · [发布与授权](#-发布与授权)
 
 ![珍珠白 Huayra 停在深灰色展厅中，底部提供车漆选择，右侧为展示章节](docs/showroom.jpg)
 
-## 打开展厅
+[下载离线体验包](https://github.com/FanNiii404/Interactive-Experience/releases/download/lab01-v2.1.0/InEx-Offline.zip) · [下载开发包](https://github.com/FanNiii404/Interactive-Experience/releases/download/lab01-v2.1.0/InEx-DevKit.zip)
 
-1. 下载并解压离线体验包，也可以直接下载 [Huayra-Lab01.html](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/download/lab01-v2.1.0/Huayra-Lab01.html)。已经克隆仓库的用户可直接打开根目录的同名文件。
+</div>
+
+---
+
+## 🚀 快速开始
+
+模型、贴图、环境光和音效都已打包进一个 HTML 文件。下载后即可离线体验。
+
+1. 下载并解压离线体验包，也可以直接下载 [Huayra-Lab01.html](https://github.com/FanNiii404/Interactive-Experience/releases/download/lab01-v2.1.0/Huayra-Lab01.html)。已经克隆仓库的用户可直接打开根目录的同名文件。
 2. 使用支持 WebGL 2 的桌面浏览器打开 HTML，建议开启硬件加速。体验时无需安装 Node.js、启动服务器或联网。GitHub 文件预览页无法直接运行展厅。
 3. 如果浏览器拦截自动播放，点击画面或按空格、回车启动。13.2 秒开场结束后即可操控车辆。
 
-## 可以用它做什么
+## 🎮 交互指南
 
 | 场景 | 体验方式 |
 | --- | --- |
@@ -24,7 +44,7 @@
 
 「风阻」用流线和透视展示车身轮廓，「雷达」根据模拟邻车的相对距离点亮提示。气流、车速、雷达和尺寸数据仅用于可视化演示，不能作为风洞、道路测试或工程测量结果。更多操作见[工作台指南](workbench/README.md)。
 
-## v2.1.0 的光影与开场
+## 🌅 光影与开场
 
 开场和交互展厅共用同一套背景光照。红色扫描线沿当前车辆的轮廓推进，地面逐步显出轮胎接触阴影和车身倒影。镜头拉回侧视时，用户直接接管同一个 3D 场景。
 
@@ -32,7 +52,7 @@
 
 ![开场实机画面，红色光线从车头扫向车尾，左侧车身已显色，右侧保留轮廓线](docs/opening.jpg)
 
-## 技术实现
+## 🔧 技术实现
 
 | 模块 | 技术与用途 | 源码入口 |
 | --- | --- | --- |
@@ -46,13 +66,13 @@
 
 外部模型需自带全部资源，暂不支持 Draco、外链贴图或外部缓冲文件。车门转轴、轮轴、灯位和喷火位置按基础车标定，导入车仅提供适用功能。清除浏览器数据或更换设备前，请先导出需要保留的模型。
 
-## 从源码构建
+## 🛠 开发与验证
 
 `main` 提供当前交付版本。使用 Node.js 24 和 npm，在终端执行以下命令。
 
 ```sh
-git clone -b main https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience.git
-cd Pagani-Huayra-Interactive-Experience/workbench
+git clone -b main https://github.com/FanNiii404/Interactive-Experience.git
+cd Interactive-Experience/workbench
 npm ci
 npm run build
 npm test
@@ -62,8 +82,8 @@ npm test
 
 `npm test` 核对内嵌资源与源文件是否一致，并检查文件名和跨平台路径。交互变更还需在浏览器中断网打开 HTML，检查开场、机位、换漆和模型切换。协作分工见 [AGENTS.md](AGENTS.md)。
 
-## 交付与素材
+## 📦 发布与授权
 
-[本版发布页](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/tag/lab01-v2.1.0) 提供单文件网页、离线包、含源码与资源的开发包，以及 SHA-256 校验清单。此前的配音、字幕和开场视频保留在 [v2.0.0](https://github.com/FanNiii404/Pagani-Huayra-Interactive-Experience/releases/tag/lab01-v2.0.0)，画面对应旧版。
+[本版发布页](https://github.com/FanNiii404/Interactive-Experience/releases/tag/lab01-v2.1.0) 提供单文件网页、离线包、含源码与资源的开发包，以及 SHA-256 校验清单。此前的配音、字幕和开场视频保留在 [v2.0.0](https://github.com/FanNiii404/Interactive-Experience/releases/tag/lab01-v2.0.0)，画面对应旧版。
 
 本项目供团队内部演示。请保留[第三方组件声明](workbench/media/THIRD_PARTY.txt)和[录音来源与署名](workbench/media/engine.txt)。车模、纹理和部分录音的再分发授权尚待核实，公开发布或商用前需确认相关许可。
